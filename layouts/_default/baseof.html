@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ if not .IsHome }}{{ .Title }} · {{ end }}{{ site.Title }}</title>
+  <link rel="stylesheet" href="{{ "style.css" | relURL }}">
+</head>
+<body>
+  <header><nav aria-label="Main navigation">
+    <a href="{{ site.Home.RelPermalink }}">Portfolio home</a>
+    <span>Grinnell College · Fall 2026</span>
+  </nav></header>
+  <main>{{ block "main" . }}{{ end }}</main>
+  <footer>Brian Ho · CSC 324</footer>
+</body>
+</html>

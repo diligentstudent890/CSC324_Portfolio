@@ -1,0 +1,17 @@
+{{ define "main" }}
+<section class="hero">
+  <p class="eyebrow">CSC 324 / Software Design and Development</p>
+  <h1>Campus Heatmap<span>Portfolio</span></h1>
+  <p class="byline">Brian Ho</p>
+</section>
+{{ range site.Sections.ByWeight }}
+<section>
+  <h2>{{ .Title }}</h2>
+  <ul class="cards">
+    {{ range .Pages.ByWeight }}
+    <li><a href="{{ .RelPermalink }}"><small>{{ .Params.category }}</small><strong>{{ .Title }}</strong><span aria-hidden="true">↗</span></a></li>
+    {{ end }}
+  </ul>
+</section>
+{{ end }}
+{{ end }}

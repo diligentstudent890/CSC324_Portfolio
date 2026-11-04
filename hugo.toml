@@ -1,0 +1,5 @@
+baseURL = 'https://example.org/'
+languageCode = 'en-us'
+title = 'Campus Heatmap Portfolio'
+relativeURLs = true
+disableKinds = ['taxonomy', 'term', 'RSS', 'sitemap']
