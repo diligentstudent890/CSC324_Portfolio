@@ -4,14 +4,14 @@ category = "Design"
 weight = 6
 +++
 
-## Project evidence
+## How I generated alternatives
 
-*To complete.*
+I started my mind map with Sophie's question about finding a room for her friends. I drew branches for places, data sources, what a student would see, actions they could take and ways the system could fail. Following different branches produced three proposals: an HSSC room finder with QR check-in, a gym and dining-hall forecast, and an opt-in friends map. Mapping failure cases alongside features exposed a weakness in check-in: one forgotten checkout could hide an empty room for hours.
 
-## My contribution
+My teammates used two other techniques. In the World's Worst Idea exercise, putting an occupancy mark on a whiteboard inside a room exposed the cost of interrupting its occupants. In SCAMPER, reversing the reporting action suggested marking a room free when leaving, and shrinking the scope suggested a one-building pilot. I used those alternatives to judge what an HSSC finder would need to earn a place in a student's routine.
 
-*To complete.*
+## What the room finder must do
 
-## Reflection
-
-*To complete.*
+- **Identify a usable room.** Show the room, floor, type and whether it is open, occupied or locked. A student organizing a group needs a specific destination before asking friends to walk there.
+- **Make the search short.** Let a student narrow the list by floor, room type and open status. These choices mirror the decisions students were already making as they crossed HSSC from wing to wing.
+- **Show how recent the information is.** A last-updated time helps a student decide whether to trust the trip. For a student-reported version, a quick correction at the door and a way to expire old reports are also design requirements. QR check-in and automatic expiry were proposals in the mind map. The implemented list shows filters, room status and refresh information.
