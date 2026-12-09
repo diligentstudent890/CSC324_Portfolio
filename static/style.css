@@ -24,3 +24,18 @@ h1 { font-size: clamp(2.15rem, 7vw, 5rem); line-height: 1.04; letter-spacing: -.
 article { max-width: 49rem; }
 article h2 { margin-top: 2rem; }
 footer { border-top: 1px solid #cbd4c8; padding-block: 1.25rem; }
+.competency-sample { line-height: 1.5; overflow-wrap: anywhere; }
+.competency-sample pre { max-width: 100%; overflow-x: auto; padding: .85rem 1rem; }
+.competency-sample table { width: 100%; border-collapse: collapse; }
+.competency-sample th, .competency-sample td {
+  padding: .5rem .6rem;
+  border-bottom: 1px solid #cbd4c8;
+  text-align: start;
+  vertical-align: top;
+}
+.competency-sample th { background: #e7efdf; }
+.sample-repository, .sample-figure figcaption { color: #40554b; font-size: .9rem; }
+.sample-figure { margin: 1.25rem 0; }
+.sample-figure img { display: block; max-width: 100%; height: auto; border: 1px solid #cbd4c8; }
+.sample-figure.wireframe img { width: min(100%, 28rem); }
+.sample-figure figcaption p { margin: .4rem 0; }

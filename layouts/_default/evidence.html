@@ -1,0 +1,72 @@
+{{ define "main" }}
+{{ $page := . }}
+{{ $data := resources.Get "project-evidence.json" | transform.Unmarshal }}
+<link rel="stylesheet" href="evidence.css">
+<div class="evidence-library">
+  <section id="evidence-index" class="evidence-index">
+    <h1>Project evidence</h1>
+    <p><a href="../required/index.html">Required competencies</a></p>
+    {{ range $data.groups }}
+      <h2>{{ . }}</h2>
+      <ul>
+        {{ range where $data.records "kind" . }}
+          <li><a href="#{{ .id }}">{{ .title }}</a></li>
+        {{ end }}
+      </ul>
+    {{ end }}
+  </section>
+
+  {{ range $data.records }}
+    {{ $record := . }}
+    <article id="{{ .id }}" class="evidence-record" aria-labelledby="title-{{ .id }}">
+      <p class="eyebrow">{{ .kind }}</p>
+      <h1 id="title-{{ .id }}">{{ .title }}</h1>
+      <div class="evidence-citations">
+        <span>Cited in</span>
+        {{ range .citedIn }}<a href="../required/{{ .slug }}/index.html#project-evidence">{{ .title }}</a>{{ end }}
+      </div>
+      <dl class="evidence-metadata">
+        {{ if ne .kind "React Tech Talk" }}<dt>Repository</dt><dd>{{ $data.repository }}</dd>{{ end }}
+        {{ range .facts }}<dt>{{ .label }}</dt><dd>{{ .value }}</dd>{{ end }}
+      </dl>
+
+      {{ with .lines }}
+        <pre class="source-lines" tabindex="0" aria-label="Numbered source excerpt"><code>{{ range $i, $line := . }}<span class="source-line"><span class="line-number" aria-hidden="true">{{ add (int $record.first) $i }}</span>{{ $line }}</span>{{ end }}</code></pre>
+      {{ end }}
+      {{ with .body }}<div class="evidence-body">{{ $page.RenderString (dict "display" "block") . }}</div>{{ end }}
+      {{ range .comments }}
+        <h2>Comment by {{ .author }}</h2>
+        <div class="evidence-body">{{ $page.RenderString (dict "display" "block") .text }}</div>
+      {{ end }}
+      {{ with .files }}
+        <h2>Changed files</h2>
+        <ul>{{ range . }}<li><code>{{ . }}</code></li>{{ end }}</ul>
+      {{ end }}
+      {{ with .patch }}
+        <h2>Selected file diff</h2>
+        <pre class="diff-excerpt" tabindex="0"><code>{{ . }}</code></pre>
+      {{ end }}
+      {{ with .slideText }}
+        <h2>Slide text</h2>
+        {{ range . }}<p>{{ . }}</p>{{ end }}
+      {{ end }}
+      {{ with .slideCode }}<pre class="diff-excerpt" tabindex="0"><code>{{ . }}</code></pre>{{ end }}
+
+      {{ with .pdf }}<p><a href="{{ . }}">{{ $record.pdfLabel }}</a></p>{{ end }}
+      {{ range .pages }}
+        <figure>
+          <figcaption>Page {{ .number }}</figcaption>
+          <img src="{{ .image }}" alt="{{ .alt }}" width="{{ .width }}" height="{{ .height }}" loading="lazy">
+        </figure>
+        {{ with .text }}<details><summary>Page text</summary><p>{{ . }}</p></details>{{ end }}
+      {{ end }}
+
+      <details class="evidence-origin">
+        <summary>Original source address</summary>
+        <code>{{ .origin }}</code>
+      </details>
+      <a href="#evidence-index">Browse all evidence</a>
+    </article>
+  {{ end }}
+</div>
+{{ end }}

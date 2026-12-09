@@ -8,7 +8,7 @@
 </head>
 <body>
   <header><nav aria-label="Main navigation">
-    <a href="{{ site.Home.RelPermalink }}">Portfolio home</a>
+    <a href="{{ site.Home.RelPermalink | replaceRE "/$" "/index.html" }}">Portfolio home</a>
     <span>Grinnell College · Fall 2026</span>
   </nav></header>
   <main>{{ block "main" . }}{{ end }}</main>

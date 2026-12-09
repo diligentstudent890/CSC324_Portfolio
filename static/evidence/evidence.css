@@ -1,0 +1,91 @@
+.evidence-library {
+  max-width: 58rem;
+}
+.evidence-index ul {
+  line-height: 1.7;
+}
+.evidence-record {
+  display: none;
+  max-width: 58rem;
+  scroll-margin-top: 1.25rem;
+}
+.evidence-record:target {
+  display: block;
+}
+.evidence-library:has(.evidence-record:target) .evidence-index {
+  display: none;
+}
+.evidence-record h1 {
+  font-size: clamp(1.9rem, 5vw, 3.25rem);
+}
+.evidence-record h2 {
+  font-size: 1.3rem;
+}
+.evidence-citations {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .25rem .75rem;
+  align-items: baseline;
+}
+.evidence-metadata {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: .4rem 1.1rem;
+  border-block: 1px solid #cbd4c8;
+  padding-block: 1rem;
+  margin-block: 1.5rem;
+}
+.evidence-metadata dt {
+  font-weight: 650;
+}
+.evidence-metadata dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.evidence-body, .evidence-record details {
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+.evidence-record summary {
+  cursor: pointer;
+}
+.source-lines, .diff-excerpt {
+  max-width: 100%;
+  overflow-x: auto;
+  border: 1px solid #cbd4c8;
+  border-radius: .45rem;
+  background: white;
+  padding: .9rem 1rem;
+  line-height: 1.55;
+  tab-size: 4;
+}
+.source-line {
+  display: block;
+  min-height: 1.55em;
+}
+.line-number {
+  display: inline-block;
+  min-width: 3.7em;
+  padding-right: 1.1em;
+  text-align: right;
+  color: #53675d;
+  user-select: none;
+}
+.evidence-record figure {
+  margin: 1.5rem 0 .5rem;
+}
+.evidence-record figcaption {
+  margin-bottom: .5rem;
+  font-weight: 650;
+}
+.evidence-record img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid #cbd4c8;
+}
+.evidence-origin {
+  border-top: 1px solid #cbd4c8;
+  margin-top: 2rem;
+  padding-block: 1rem;
+}

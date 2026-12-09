@@ -1,7 +1,11 @@
 {{ define "main" }}
-<article>
+<article{{ if eq .Section "required" }} class="competency-sample"{{ end }}>
   <p class="eyebrow">{{ .Params.category }}</p>
   <h1>{{ .Title }}</h1>
+  {{ if eq .Section "required" -}}
+    {{ $archive := resources.Get "project-evidence.json" | transform.Unmarshal -}}
+    <p class="sample-repository">Project repository · <code>{{ $archive.repository }}</code></p>
+  {{ end -}}
   {{ .Content }}
 </article>
 {{ end }}

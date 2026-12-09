@@ -1,0 +1,2625 @@
+{
+  "repository": "grinnell-csc324-fall-2026/room-reserve",
+  "groups": [
+    "Code and documentation",
+    "Pull requests",
+    "Issues",
+    "Commits",
+    "GitHub Actions",
+    "Research and sprint documents",
+    "React Tech Talk"
+  ],
+  "records": [
+    {
+      "id": "frontend-src-app-jsx-248dc74-l150-167",
+      "kind": "Code and documentation",
+      "title": "App.jsx · lines 150–167",
+      "origin": "https://github.com/grinnell-csc324-fall-2026/room-reserve/blob/248dc74b457346cb23b80d923e831015e871b838/frontend/src/App.jsx#L150-L167",
+      "facts": [
+        {
+          "label": "File",
+          "value": "frontend/src/App.jsx"
+        },
+        {
+          "label": "Revision",
+          "value": "248dc74b457346cb23b80d923e831015e871b838"
+        }
+      ],
+      "first": 150,
+      "lines": [
+        "  useEffect(() => {",
+        "    if (loading) return;",
+        "    setFilters((current) => {",
+        "      let building = current.building;",
+        "      let floor = current.floor;",
+        "      if (",
+        "        building !== 'All' &&",
+        "        (!isBuildingAvailable(building) || !campus.buildings.some((item) => item.name === building))",
+        "      ) {",
+        "        building = 'All';",
+        "      }",
+        "      const availableFloors = getBuildingFloors(building, rooms);",
+        "      if (floor !== 'All' && !availableFloors.includes(Number(floor))) floor = 'All';",
+        "      return building === current.building && floor === current.floor",
+        "        ? current",
+        "        : { ...current, building, floor };",
+        "    });",
+        "  }, [loading, rooms, campus.buildings]);"
+      ],
+      "citedIn": [
+        {
+          "slug": "self-learning",
+          "title": "Self-learning"
+        }
+      ]
+    },
+    {
+      "id": "frontend-src-app-jsx-de3e60b-l245-260",
+      "kind": "Code and documentation",
+      "title": "App.jsx · lines 245–260",
+      "origin": "https://github.com/grinnell-csc324-fall-2026/room-reserve/blob/de3e60bd38188dd84d4d7efd6f106c2a9fdfd72f/frontend/src/App.jsx#L245-L260",
+      "facts": [
+        {
+          "label": "File",
+          "value": "frontend/src/App.jsx"
+        },
+        {
+          "label": "Revision",
+          "value": "de3e60bd38188dd84d4d7efd6f106c2a9fdfd72f"
+        }
+      ],
+      "first": 245,
+      "lines": [
+        "  const {",
+        "    reservation,",
+        "    loading: reservationLoading,",
+        "    pending: reservationPending,",
+        "    loadError: reservationLoadError,",
+        "    refresh: refreshReservation,",
+        "    clear: clearReservation,",
+        "    reserve: reserveRoom,",
+        "    end: endReservation,",
+        "  } = useReservation({",
+        "    account,",
+        "    campusUpdatedAt: lastUpdated,",
+        "    onExpiry: handleExpiry,",
+        "    refreshRooms: refresh,",
+        "    applyRoom: updateRoom,",
+        "  });"
+      ],
+      "citedIn": [
+        {
+          "slug": "medium-scale-abstraction",
+          "title": "Medium-scale abstraction"
+        }
+      ]
+    },
+    {
+      "id": "frontend-src-app-jsx-de3e60b-l813-826",
+      "kind": "Code and documentation",
+      "title": "App.jsx · lines 813–826",
+      "origin": "https://github.com/grinnell-csc324-fall-2026/room-reserve/blob/de3e60bd38188dd84d4d7efd6f106c2a9fdfd72f/frontend/src/App.jsx#L813-L826",
+      "facts": [
+        {
+          "label": "File",
+          "value": "frontend/src/App.jsx"
+        },
+        {
+          "label": "Revision",
+          "value": "de3e60bd38188dd84d4d7efd6f106c2a9fdfd72f"
+        }
+      ],
+      "first": 813,
+      "lines": [
+        "            <RoomReservationControls",
+        "              key={currentRoom.room_id}",
+        "              room={currentRoom}",
+        "              reservation={reservation}",
+        "              reservedRoom={reservedRoom}",
+        "              pending={reservationPending || authLoading}",
+        "              loading={reservationLoading}",
+        "              onReserve={(minutes) =>",
+        "                changeReservation(currentRoom.room_id, () =>",
+        "                  reserveRoom(currentRoom.room_id, minutes),",
+        "                )",
+        "              }",
+        "              onEnd={handleEndReservation}",
+        "              onViewRoom={setSelectedRoom}"
+      ],
+      "citedIn": [
+        {
+          "slug": "medium-scale-abstraction",
+          "title": "Medium-scale abstraction"
+        }
+      ]
+    },
+    {
+      "id": "frontend-integration-md-248dc74-l21-25",
+      "kind": "Code and documentation",
+      "title": "INTEGRATION.md · lines 21–25",
+      "origin": "https://github.com/grinnell-csc324-fall-2026/room-reserve/blob/248dc74b457346cb23b80d923e831015e871b838/frontend/INTEGRATION.md#L21-L25",
+      "facts": [
+        {
+          "label": "File",
+          "value": "frontend/INTEGRATION.md"
+        },
+        {
+          "label": "Revision",
+          "value": "248dc74b457346cb23b80d923e831015e871b838"
+        }
+      ],
+      "first": 21,
+      "lines": [
+        "## Database partner: summary counts",
+        "",
+        "In `db/src/queries.py`, `update_status()` decrements `open_count` for any change to a non-Open state. Taken → Locked should not change the number of open rooms. The add/remove helpers also do not reconcile building summary counts. The frontend calculates counts from the returned room rows and does not reject inventory because a stored summary counter is negative or stale.",
+        "",
+        "HSSC inventory uses NHSSC / AHSSC / SHSSC. The frontend keeps those names in requests and room data while grouping them under HSSC for navigation. All three floors and Common Room filtering are supported."
+      ],
+      "citedIn": [
+        {
+          "slug": "collaboration",
+          "title": "Collaboration"
+        },
+        {
+          "slug": "medium-scale-architecture",
+          "title": "Medium-scale architecture"
+        }
+      ]
+    },
+    {
+      "id": "frontend-integration-md-248dc74-l31-44",
+      "kind": "Code and documentation",
+      "title": "INTEGRATION.md · lines 31–44",
+      "origin": "https://github.com/grinnell-csc324-fall-2026/room-reserve/blob/248dc74b457346cb23b80d923e831015e871b838/frontend/INTEGRATION.md#L31-L44",
+      "facts": [
+        {
+          "label": "File",
+          "value": "frontend/INTEGRATION.md"
+        },
+        {
+          "label": "Revision",
+          "value": "248dc74b457346cb23b80d923e831015e871b838"
+        }
+      ],
+      "first": 31,
+      "lines": [
+        "## Repository owner: existing CI",
+        "",
+        "The existing workflow runs `npm ci` and `npm test` at the repository root. The root has no npm lockfile and its test script deliberately exits with an error. That workflow was left unchanged because it is outside `frontend/`.",
+        "",
+        "Frontend validation is available independently:",
+        "",
+        "```sh",
+        "cd frontend",
+        "npm ci",
+        "npm test",
+        "npm run build",
+        "```",
+        "",
+        "The workflow owner can point installation, cache lookup, build, and test steps at `frontend/` and its `package-lock.json`."
+      ],
+      "citedIn": [
+        {
+          "slug": "collaboration",
+          "title": "Collaboration"
+        },
+        {
+          "slug": "process",
+          "title": "Process"
+        },
+        {
+          "slug": "testing-infrastructure",
+          "title": "Testing infrastructure"
+        }
+      ]
+    },
+    {
+      "id": "frontend-integration-md-248dc74-l5-13",
+      "kind": "Code and documentation",
+      "title": "INTEGRATION.md · lines 5–13",
+      "origin": "https://github.com/grinnell-csc324-fall-2026/room-reserve/blob/248dc74b457346cb23b80d923e831015e871b838/frontend/INTEGRATION.md#L5-L13",
+      "facts": [
+        {
+          "label": "File",
+          "value": "frontend/INTEGRATION.md"
+        },
+        {
+          "label": "Revision",
+          "value": "248dc74b457346cb23b80d923e831015e871b838"
+        }
+      ],
+      "first": 5,
+      "lines": [
+        "## Backend partner: startup blocker",
+        "",
+        "`backend/src/app.py` moved into `backend/src`, but its path setup still assumes its previous location:",
+        "",
+        "- Lines 14–15 calculate `REPO_ROOT` as `backend/`, rather than the repository root.",
+        "- Line 25 imports `from db import queries`, while the current query module lives at `db/src/queries.py`.",
+        "- Line 24 changes into `backend/`, so relative `room-reserve.db` lookups would use the wrong directory even after correcting the import.",
+        "",
+        "A read-only import check using Python's no-bytecode option reproduced `ModuleNotFoundError: No module named 'db'`. No server, migration, or seed operation was run for this check. Please correct the import/root/database path handling on the backend side. The frontend's proxy matches the backend's current port 5000 and can be overridden with `ROOMRESERVE_API_URL`."
+      ],
+      "citedIn": [
+        {
+          "slug": "infrastructure",
+          "title": "Infrastructure"
+        }
+      ]
+    },
+    {
+      "id": "frontend-src-components-loginpage-jsx-de3e60b-l225-251",
+      "kind": "Code and documentation",
+      "title": "LoginPage.jsx · lines 225–251",
+      "origin": "https://github.com/grinnell-csc324-fall-2026/room-reserve/blob/de3e60bd38188dd84d4d7efd6f106c2a9fdfd72f/frontend/src/components/LoginPage.jsx#L225-L251",
+      "facts": [
+        {
+          "label": "File",
+          "value": "frontend/src/components/LoginPage.jsx"
+        },
+        {
+          "label": "Revision",
+          "value": "de3e60bd38188dd84d4d7efd6f106c2a9fdfd72f"
+        }
+      ],
+      "first": 225,
+      "lines": [
+        "                    }",
+        "                    onChange={",
+        "                      creating",
+        "                        ? (event) => setSignupProblems(passwordProblems(event.currentTarget.value))",
+        "                        : undefined",
+        "                    }",
+        "                    required",
+        "                  />",
+        "                </div>",
+        "                {creating && (",
+        "                  <ul",
+        "                    id={`${id}-password-rules`}",
+        "                    className=\"account-password-rules\"",
+        "                    role=\"list\"",
+        "                    aria-label=\"Password requirements\"",
+        "                    aria-live=\"polite\"",
+        "                  >",
+        "                    {PASSWORD_RULES.map(({ label, message }) => {",
+        "                      const met = !signupProblems.includes(message);",
+        "                      return (",
+        "                        <li key={message}>",
+        "                          <span className={met ? 'rule-met' : undefined}>",
+        "                            {met ? 'Met' : 'Missing'}",
+        "                          </span>{' '}",
+        "                          {label}",
+        "                        </li>",
+        "                      );"
+      ],
+      "citedIn": [
+        {
+          "slug": "testing-strategies",
+          "title": "Testing strategies"
+        }
+      ]
+    },
+    {
+      "id": "readme-md-de3e60b-l14-20",
+      "kind": "Code and documentation",
+      "title": "README.md · lines 14–20",
+      "origin": "https://github.com/grinnell-csc324-fall-2026/room-reserve/blob/de3e60bd38188dd84d4d7efd6f106c2a9fdfd72f/README.md#L14-L20",
+      "facts": [
+        {
+          "label": "File",
+          "value": "README.md"
+        },
+        {
+          "label": "Revision",
+          "value": "de3e60bd38188dd84d4d7efd6f106c2a9fdfd72f"
+        }
+      ],
+      "first": 14,
+      "lines": [
+        "The app has three parts:",
+        "",
+        "| Folder | What it is | Built with |",
+        "| --- | --- | --- |",
+        "| `frontend/` | The website students use | React and Vite (JavaScript) |",
+        "| `backend/` | The server the website talks to (the API) | Python and Flask |",
+        "| `db/` | The tables, sample data and queries for rooms and buildings | MySQL |"
+      ],
+      "citedIn": [
+        {
+          "slug": "medium-scale-architecture",
+          "title": "Medium-scale architecture"
+        }
+      ]
+    },
+    {
+      "id": "readme-md-de3e60b-l161-179",
+      "kind": "Code and documentation",
+      "title": "README.md · lines 161–179",
+      "origin": "https://github.com/grinnell-csc324-fall-2026/room-reserve/blob/de3e60bd38188dd84d4d7efd6f106c2a9fdfd72f/README.md#L161-L179",
+      "facts": [
+        {
+          "label": "File",
+          "value": "README.md"
+        },
+        {
+          "label": "Revision",
+          "value": "de3e60bd38188dd84d4d7efd6f106c2a9fdfd72f"
+        }
+      ],
+      "first": 161,
+      "lines": [
+        "# Generative AI statement",
+        "",
+        "Generative AI (Claude) was used in this project. For the backend, Claude Code helped write and",
+        "test the Flask API routes, the code that changes a room's status, and the tests for connecting",
+        "the frontend's status buttons to that API. An AI agent also read the HSSC blueprints to draft the",
+        "list of rooms. That list still needs to be checked against Grinnell's official room-booking",
+        "information. Claude also helped diagnose git problems. Generative AI was also used to develop the",
+        "frontend and worked with the team on the look of the app.",
+        "",
+        "Later in the semester, Claude Code also helped with the backend's logins (Grinnell email with an",
+        "emailed code), reservations, password hashing, the move to MySQL, the tests and CI workflows, the",
+        "Lean proofs, and the threat model, and with the frontend's accessibility mode and map. All code",
+        "was reviewed, run and tested before it was merged.",
+        "",
+        "# Contributors",
+        "",
+        "- **Myles Bohrer-Purnell:** database (`db/`)",
+        "- **Mitch Paiva:** backend (`backend/`) and CI",
+        "- **Brian He:** frontend (`frontend/`)"
+      ],
+      "citedIn": [
+        {
+          "slug": "evaluation",
+          "title": "Evaluation"
+        },
+        {
+          "slug": "infrastructure",
+          "title": "Infrastructure"
+        },
+        {
+          "slug": "medium-scale-abstraction",
+          "title": "Medium-scale abstraction"
+        },
+        {
+          "slug": "medium-scale-architecture",
+          "title": "Medium-scale architecture"
+        },
+        {
+          "slug": "self-learning",
+          "title": "Self-learning"
+        },
+        {
+          "slug": "testing-infrastructure",
+          "title": "Testing infrastructure"
+        },
+        {
+          "slug": "testing-strategies",
+          "title": "Testing strategies"
+        }
+      ]
+    },
+    {
+      "id": "frontend-readme-md-248dc74-l22-29",
+      "kind": "Code and documentation",
+      "title": "README.md · lines 22–29",
+      "origin": "https://github.com/grinnell-csc324-fall-2026/room-reserve/blob/248dc74b457346cb23b80d923e831015e871b838/frontend/README.md#L22-L29",
+      "facts": [
+        {
+          "label": "File",
+          "value": "frontend/README.md"
+        },
+        {
+          "label": "Revision",
+          "value": "248dc74b457346cb23b80d923e831015e871b838"
+        }
+      ],
+      "first": 22,
+      "lines": [
+        "Build or test from this directory:",
+        "",
+        "```sh",
+        "npm test",
+        "npm run build",
+        "```",
+        "",
+        "Build output is `dist/`. A production host must proxy same-origin `/api` requests to the backend; the Vite development proxy is not part of the static build."
+      ],
+      "citedIn": [
+        {
+          "slug": "infrastructure",
+          "title": "Infrastructure"
+        }
+      ]
+    },
+    {
+      "id": "frontend-src-components-roomlist-jsx-248dc74-l12-24",
+      "kind": "Code and documentation",
+      "title": "RoomList.jsx · lines 12–24",
+      "origin": "https://github.com/grinnell-csc324-fall-2026/room-reserve/blob/248dc74b457346cb23b80d923e831015e871b838/frontend/src/components/RoomList.jsx#L12-L24",
+      "facts": [
+        {
+          "label": "File",
+          "value": "frontend/src/components/RoomList.jsx"
+        },
+        {
+          "label": "Revision",
+          "value": "248dc74b457346cb23b80d923e831015e871b838"
+        }
+      ],
+      "first": 12,
+      "lines": [
+        "export default function RoomList({ rooms, saved, onSave, onSelect }) {",
+        "  return (",
+        "    <div className=\"room-list\">",
+        "      {rooms.map((room) => {",
+        "        const key = roomKey(room);",
+        "        const isSaved = saved.includes(key);",
+        "        return (",
+        "          <article className={`room-row room-row-${room.status.toLowerCase()}`} key={key}>",
+        "            <button",
+        "              className=\"room-main\"",
+        "              onClick={() => onSelect(room)}",
+        "              aria-label={`View room ${room.room_number}, ${room.building}, ${floorLabel(room.floor)}, ${room.status}`}",
+        "            >"
+      ],
+      "citedIn": [
+        {
+          "slug": "self-learning",
+          "title": "Self-learning"
+        }
+      ]
+    },
+    {
+      "id": "db-src-abstractqueries-py-de3e60b-l35-47",
+      "kind": "Code and documentation",
+      "title": "abstractQueries.py · lines 35–47",
+      "origin": "https://github.com/grinnell-csc324-fall-2026/room-reserve/blob/de3e60bd38188dd84d4d7efd6f106c2a9fdfd72f/db/src/abstractQueries.py#L35-L47",
+      "facts": [
+        {
+          "label": "File",
+          "value": "db/src/abstractQueries.py"
+        },
+        {
+          "label": "Revision",
+          "value": "de3e60bd38188dd84d4d7efd6f106c2a9fdfd72f"
+        }
+      ],
+      "first": 35,
+      "lines": [
+        "class AbstractQueries(DatabaseRepository):",
+        "    VALID_STATUSES = {\"Open\", \"Taken\", \"Locked\"}",
+        "",
+        "    # Initialize the query connection by defining the MySQL database that should be used",
+        "    def __init__(self, dbhost, dbuser, dbname, dbpassword):",
+        "        self.conn = pymysql.connect(",
+        "            host=dbhost,",
+        "            user=dbuser,",
+        "            password=dbpassword,",
+        "            database=dbname,",
+        "            cursorclass=pymysql.cursors.DictCursor,",
+        "        )",
+        "        self.cursor = self.conn.cursor()"
+      ],
+      "citedIn": [
+        {
+          "slug": "medium-scale-architecture",
+          "title": "Medium-scale architecture"
+        }
+      ]
+    },
+    {
+      "id": "db-src-abstractqueries-py-de3e60b-l64-74",
+      "kind": "Code and documentation",
+      "title": "abstractQueries.py · lines 64–74",
+      "origin": "https://github.com/grinnell-csc324-fall-2026/room-reserve/blob/de3e60bd38188dd84d4d7efd6f106c2a9fdfd72f/db/src/abstractQueries.py#L64-L74",
+      "facts": [
+        {
+          "label": "File",
+          "value": "db/src/abstractQueries.py"
+        },
+        {
+          "label": "Revision",
+          "value": "de3e60bd38188dd84d4d7efd6f106c2a9fdfd72f"
+        }
+      ],
+      "first": 64,
+      "lines": [
+        "    def get_buildings(self):",
+        "        # Gets all building entries from .db file",
+        "        self.cursor.execute(\"SELECT * FROM building\")",
+        "        return list(self.cursor.fetchall())",
+        "",
+        "    # Returns list of room dicts from the specified building",
+        "    def get_rooms(self, building):",
+        "        # Gets all rooms from specified building (JRC, HSSC, Noyce)",
+        "        self.cursor.execute(\"SElECT * FROM room WHERE building=%s\", (building,))",
+        "        rooms_info = self.cursor.fetchall()",
+        "        return list(rooms_info)"
+      ],
+      "citedIn": [
+        {
+          "slug": "medium-scale-architecture",
+          "title": "Medium-scale architecture"
+        }
+      ]
+    },
+    {
+      "id": "frontend-src-lib-api-js-248dc74-l101-109",
+      "kind": "Code and documentation",
+      "title": "api.js · lines 101–109",
+      "origin": "https://github.com/grinnell-csc324-fall-2026/room-reserve/blob/248dc74b457346cb23b80d923e831015e871b838/frontend/src/lib/api.js#L101-L109",
+      "facts": [
+        {
+          "label": "File",
+          "value": "frontend/src/lib/api.js"
+        },
+        {
+          "label": "Revision",
+          "value": "248dc74b457346cb23b80d923e831015e871b838"
+        }
+      ],
+      "first": 101,
+      "lines": [
+        "    // Group HSSC wings only in navigation; room records and API paths keep their raw names.",
+        "    const summaries = new Map();",
+        "    names.forEach((rawName, index) => {",
+        "      const name = displayBuildingName(rawName);",
+        "      const summary = summaries.get(name) ?? { name, room_count: 0, open_count: 0 };",
+        "      summary.room_count += roomLists[index].length;",
+        "      summary.open_count += roomLists[index].filter((room) => room.status === 'Open').length;",
+        "      summaries.set(name, summary);",
+        "    });"
+      ],
+      "citedIn": [
+        {
+          "slug": "collaboration",
+          "title": "Collaboration"
+        }
+      ]
+    },
+    {
+      "id": "frontend-src-lib-api-js-de3e60b-l69-95",
+      "kind": "Code and documentation",
+      "title": "api.js · lines 69–95",
+      "origin": "https://github.com/grinnell-csc324-fall-2026/room-reserve/blob/de3e60bd38188dd84d4d7efd6f106c2a9fdfd72f/frontend/src/lib/api.js#L69-L95",
+      "facts": [
+        {
+          "label": "File",
+          "value": "frontend/src/lib/api.js"
+        },
+        {
+          "label": "Revision",
+          "value": "de3e60bd38188dd84d4d7efd6f106c2a9fdfd72f"
+        }
+      ],
+      "first": 69,
+      "lines": [
+        "export async function loadCampus({ signal } = {}) {",
+        "  try {",
+        "    return await withApiTimeout(signal, async (requestSignal) => {",
+        "      const options = { signal: requestSignal };",
+        "      const names = validateBuildings(await fetchApi('/api/buildings', options));",
+        "      const roomLists = await Promise.all(",
+        "        names.map(async (name) => {",
+        "          if (!isBuildingAvailable(name)) return [];",
+        "          const rooms = await fetchApi(`/api/buildings/${encodeURIComponent(name)}/rooms`, options);",
+        "          return validateRooms(rooms, name);",
+        "        }),",
+        "      );",
+        "      const rooms = roomLists.flat();",
+        "      if (new Set(rooms.map((room) => room.room_id)).size !== rooms.length) {",
+        "        throw new Error('Duplicate room identifiers');",
+        "      }",
+        "",
+        "      // Group HSSC wings only in navigation; room records and API paths keep their raw names.",
+        "      const summaries = new Map();",
+        "      names.forEach((rawName, index) => {",
+        "        const name = displayBuildingName(rawName);",
+        "        const summary = summaries.get(name) ?? { name, room_count: 0, open_count: 0 };",
+        "        summary.room_count += roomLists[index].length;",
+        "        summary.open_count += roomLists[index].filter((room) => room.status === 'Open').length;",
+        "        summaries.set(name, summary);",
+        "      });",
+        "      return { rooms, buildings: [...summaries.values()], source: 'api' };"
+      ],
+      "citedIn": [
+        {
+          "slug": "medium-scale-architecture",
+          "title": "Medium-scale architecture"
+        }
+      ]
+    },
+    {
+      "id": "frontend-tests-api-test-js-248dc74-l145-158",
+      "kind": "Code and documentation",
+      "title": "api.test.js · lines 145–158",
+      "origin": "https://github.com/grinnell-csc324-fall-2026/room-reserve/blob/248dc74b457346cb23b80d923e831015e871b838/frontend/tests/api.test.js#L145-L158",
+      "facts": [
+        {
+          "label": "File",
+          "value": "frontend/tests/api.test.js"
+        },
+        {
+          "label": "Revision",
+          "value": "248dc74b457346cb23b80d923e831015e871b838"
+        }
+      ],
+      "first": 145,
+      "lines": [
+        "test('drifting building counters do not prevent loading authoritative room rows', async (t) => {",
+        "  replaceFetch(t, async (path) =>",
+        "    jsonResponse(",
+        "      path === '/api/buildings'",
+        "        ? [{ name: 'NHSSC', room_count: 999, open_count: -2 }]",
+        "        : [northCommon],",
+        "    ),",
+        "  );",
+        "",
+        "  const result = await loadCampus();",
+        "",
+        "  assert.deepEqual(result.buildings, [{ name: 'HSSC', room_count: 1, open_count: 1 }]);",
+        "  assert.deepEqual(result.rooms, [northCommon]);",
+        "});"
+      ],
+      "citedIn": [
+        {
+          "slug": "collaboration",
+          "title": "Collaboration"
+        }
+      ]
+    },
+    {
+      "id": "backend-src-app-py-de3e60b-l198-217",
+      "kind": "Code and documentation",
+      "title": "app.py · lines 198–217",
+      "origin": "https://github.com/grinnell-csc324-fall-2026/room-reserve/blob/de3e60bd38188dd84d4d7efd6f106c2a9fdfd72f/backend/src/app.py#L198-L217",
+      "facts": [
+        {
+          "label": "File",
+          "value": "backend/src/app.py"
+        },
+        {
+          "label": "Revision",
+          "value": "de3e60bd38188dd84d4d7efd6f106c2a9fdfd72f"
+        }
+      ],
+      "first": 198,
+      "lines": [
+        "@app.route(\"/api/buildings\")",
+        "def list_buildings():",
+        "    \"\"\"GET /api/buildings: every building, with its room_count and open_count.\"\"\"",
+        "    # The database also stores building_id and floor_count. The API has always sent",
+        "    # just these three fields, and the frontend checks for exactly them.",
+        "    return jsonify(",
+        "        [",
+        "            {\"name\": b[\"name\"], \"room_count\": b[\"room_count\"], \"open_count\": b[\"open_count\"]}",
+        "            for b in rooms().get_buildings()",
+        "        ]",
+        "    )",
+        "",
+        "",
+        "@app.route(\"/api/buildings/<name>/rooms\")",
+        "def list_rooms(name):",
+        "    \"\"\"GET /api/buildings/<name>/rooms: the rooms in one building, or 404.\"\"\"",
+        "    building = find_building(name)",
+        "    if not building:",
+        "        return json_error(\"Building not found\", 404)",
+        "    return jsonify([public_room(room) for room in rooms().get_rooms(building)])"
+      ],
+      "citedIn": [
+        {
+          "slug": "medium-scale-architecture",
+          "title": "Medium-scale architecture"
+        }
+      ]
+    },
+    {
+      "id": "backend-src-app-py-ecf6d84-l9-23",
+      "kind": "Code and documentation",
+      "title": "app.py · lines 9–23",
+      "origin": "https://github.com/grinnell-csc324-fall-2026/room-reserve/blob/ecf6d84cb4a8315b641f7bdcba21ca2774ffeea4/backend/src/app.py#L9-L23",
+      "facts": [
+        {
+          "label": "File",
+          "value": "backend/src/app.py"
+        },
+        {
+          "label": "Revision",
+          "value": "ecf6d84cb4a8315b641f7bdcba21ca2774ffeea4"
+        }
+      ],
+      "first": 9,
+      "lines": [
+        "# This file is backend/src/app.py, so the repo root is two folders up.",
+        "SRC_DIR = os.path.dirname(os.path.abspath(__file__))",
+        "REPO_ROOT = os.path.dirname(os.path.dirname(SRC_DIR))",
+        "DB_SRC = os.path.join(REPO_ROOT, \"db\", \"src\")",
+        "DB_FILE = \"room-reserve.db\"",
+        "",
+        "# queries.py and seed.py live in db/src and import each other by plain name,",
+        "# so that folder goes on the import path.",
+        "sys.path.insert(0, DB_SRC)",
+        "",
+        "# They also open \"room-reserve.db\" by a relative name, so always run from the",
+        "# repo root, whichever folder Flask was started in.",
+        "os.chdir(REPO_ROOT)",
+        "",
+        "import queries as data"
+      ],
+      "citedIn": [
+        {
+          "slug": "infrastructure",
+          "title": "Infrastructure"
+        }
+      ]
+    },
+    {
+      "id": "github-workflows-frontend-yml-de3e60b-l18-43",
+      "kind": "Code and documentation",
+      "title": "frontend.yml · lines 18–43",
+      "origin": "https://github.com/grinnell-csc324-fall-2026/room-reserve/blob/de3e60bd38188dd84d4d7efd6f106c2a9fdfd72f/.github/workflows/frontend.yml#L18-L43",
+      "facts": [
+        {
+          "label": "File",
+          "value": ".github/workflows/frontend.yml"
+        },
+        {
+          "label": "Revision",
+          "value": "de3e60bd38188dd84d4d7efd6f106c2a9fdfd72f"
+        }
+      ],
+      "first": 18,
+      "lines": [
+        "jobs:",
+        "  frontend:",
+        "    runs-on: ubuntu-latest",
+        "    strategy:",
+        "      matrix:",
+        "        # The two Node versions still supported (LTS) as of late 2026.",
+        "        node-version: [22.x, 24.x]",
+        "    steps:",
+        "      - uses: actions/checkout@v5",
+        "",
+        "      - uses: actions/setup-node@v5",
+        "        with:",
+        "          node-version: ${{ matrix.node-version }}",
+        "          cache: npm",
+        "          cache-dependency-path: frontend/package-lock.json",
+        "",
+        "      # A clean install of exactly the versions in package-lock.json.",
+        "      - name: Install",
+        "        run: npm ci",
+        "",
+        "      - name: Run tests",
+        "        run: npm test",
+        "",
+        "      # Fails if the app does not compile for production.",
+        "      - name: Build",
+        "        run: npm run build"
+      ],
+      "citedIn": [
+        {
+          "slug": "infrastructure",
+          "title": "Infrastructure"
+        },
+        {
+          "slug": "testing-infrastructure",
+          "title": "Testing infrastructure"
+        }
+      ]
+    },
+    {
+      "id": "github-workflows-frontend-yml-de3e60b-l6-16",
+      "kind": "Code and documentation",
+      "title": "frontend.yml · lines 6–16",
+      "origin": "https://github.com/grinnell-csc324-fall-2026/room-reserve/blob/de3e60bd38188dd84d4d7efd6f106c2a9fdfd72f/.github/workflows/frontend.yml#L6-L16",
+      "facts": [
+        {
+          "label": "File",
+          "value": ".github/workflows/frontend.yml"
+        },
+        {
+          "label": "Revision",
+          "value": "de3e60bd38188dd84d4d7efd6f106c2a9fdfd72f"
+        }
+      ],
+      "first": 6,
+      "lines": [
+        "on:",
+        "  push:",
+        "  pull_request:",
+        "",
+        "# The build only needs to read the code.",
+        "permissions:",
+        "  contents: read",
+        "",
+        "defaults:",
+        "  run:",
+        "    working-directory: frontend"
+      ],
+      "citedIn": [
+        {
+          "slug": "testing-infrastructure",
+          "title": "Testing infrastructure"
+        }
+      ]
+    },
+    {
+      "id": "frontend-package-json-de3e60b-l6-11",
+      "kind": "Code and documentation",
+      "title": "package.json · lines 6–11",
+      "origin": "https://github.com/grinnell-csc324-fall-2026/room-reserve/blob/de3e60bd38188dd84d4d7efd6f106c2a9fdfd72f/frontend/package.json#L6-L11",
+      "facts": [
+        {
+          "label": "File",
+          "value": "frontend/package.json"
+        },
+        {
+          "label": "Revision",
+          "value": "de3e60bd38188dd84d4d7efd6f106c2a9fdfd72f"
+        }
+      ],
+      "first": 6,
+      "lines": [
+        "  \"scripts\": {",
+        "    \"dev\": \"vite --host 0.0.0.0\",",
+        "    \"build\": \"vite build\",",
+        "    \"test\": \"node --test tests/*.test.js\",",
+        "    \"preview\": \"vite preview --host 0.0.0.0\",",
+        "    \"format\": \"prettier --write src vite.config.js index.html\""
+      ],
+      "citedIn": [
+        {
+          "slug": "infrastructure",
+          "title": "Infrastructure"
+        },
+        {
+          "slug": "testing-infrastructure",
+          "title": "Testing infrastructure"
+        }
+      ]
+    },
+    {
+      "id": "frontend-src-lib-passwordrules-js-de3e60b-l1-41",
+      "kind": "Code and documentation",
+      "title": "passwordRules.js · lines 1–41",
+      "origin": "https://github.com/grinnell-csc324-fall-2026/room-reserve/blob/de3e60bd38188dd84d4d7efd6f106c2a9fdfd72f/frontend/src/lib/passwordRules.js#L1-L41",
+      "facts": [
+        {
+          "label": "File",
+          "value": "frontend/src/lib/passwordRules.js"
+        },
+        {
+          "label": "Revision",
+          "value": "de3e60bd38188dd84d4d7efd6f106c2a9fdfd72f"
+        }
+      ],
+      "first": 1,
+      "lines": [
+        "const SYMBOLS = new Set('!\"#$%&\\'()*+,-./:;<=>?@[\\\\]^_`{|}~');",
+        "",
+        "export const PASSWORD_RULES = [",
+        "  {",
+        "    label: '8–64 characters',",
+        "    message: 'Password must be 8-64 characters',",
+        "    meets: (password) => {",
+        "      const length = [...password].length;",
+        "      return length >= 8 && length <= 64;",
+        "    },",
+        "  },",
+        "  {",
+        "    label: 'English letters, numbers, or symbols only (no spaces)',",
+        "    message: 'Password can only use letters, numbers and symbols (no spaces)',",
+        "    meets: (password) => !/[^!-~]/.test(password),",
+        "  },",
+        "  {",
+        "    label: 'A lowercase letter',",
+        "    message: 'Password needs a lowercase letter',",
+        "    meets: (password) => /[a-z]/.test(password),",
+        "  },",
+        "  {",
+        "    label: 'An uppercase letter',",
+        "    message: 'Password needs an uppercase letter',",
+        "    meets: (password) => /[A-Z]/.test(password),",
+        "  },",
+        "  {",
+        "    label: 'A number',",
+        "    message: 'Password needs a number',",
+        "    meets: (password) => /[0-9]/.test(password),",
+        "  },",
+        "  {",
+        "    label: 'A symbol, like ! @ # or -',",
+        "    message: 'Password needs a symbol, like ! @ # or -',",
+        "    meets: (password) => [...password].some((character) => SYMBOLS.has(character)),",
+        "  },",
+        "];",
+        "",
+        "export function passwordProblems(password) {",
+        "  return PASSWORD_RULES.filter(({ meets }) => !meets(password)).map(({ message }) => message);",
+        "}"
+      ],
+      "citedIn": [
+        {
+          "slug": "testing-strategies",
+          "title": "Testing strategies"
+        }
+      ]
+    },
+    {
+      "id": "frontend-tests-passwordrules-test-js-de3e60b-l12-56",
+      "kind": "Code and documentation",
+      "title": "passwordRules.test.js · lines 12–56",
+      "origin": "https://github.com/grinnell-csc324-fall-2026/room-reserve/blob/de3e60bd38188dd84d4d7efd6f106c2a9fdfd72f/frontend/tests/passwordRules.test.js#L12-L56",
+      "facts": [
+        {
+          "label": "File",
+          "value": "frontend/tests/passwordRules.test.js"
+        },
+        {
+          "label": "Revision",
+          "value": "de3e60bd38188dd84d4d7efd6f106c2a9fdfd72f"
+        }
+      ],
+      "first": 12,
+      "lines": [
+        "test('requires eight to sixty-four characters, inclusive', () => {",
+        "  assert.deepEqual(passwordProblems('Abcde9!'), [lengthProblem]);",
+        "  assert.deepEqual(passwordProblems('Abcdef9!'), []);",
+        "  assert.deepEqual(passwordProblems('Abcdef9!' + 'a'.repeat(56)), []);",
+        "  assert.deepEqual(passwordProblems('Abcdef9!' + 'a'.repeat(57)), [lengthProblem]);",
+        "});",
+        "",
+        "test('rejects spaces, tabs, line breaks, and characters outside the English keyboard', () => {",
+        "  for (const character of [' ', '\\t', '\\n', 'é', '😊', 'а']) {",
+        "    assert.deepEqual(passwordProblems(`Abcdef9!${character}`), [characterProblem]);",
+        "  }",
+        "  assert.deepEqual(passwordProblems('Abcde9😊'), [lengthProblem, characterProblem, symbolProblem]);",
+        "});",
+        "",
+        "test('requires a lowercase letter, uppercase letter, number, and symbol', () => {",
+        "  assert.deepEqual(passwordProblems('ABCDEF9!'), [lowercaseProblem]);",
+        "  assert.deepEqual(passwordProblems('abcdef9!'), [uppercaseProblem]);",
+        "  assert.deepEqual(passwordProblems('Abcdefg!'), [numberProblem]);",
+        "  assert.deepEqual(passwordProblems('Abcdefg9'), [symbolProblem]);",
+        "});",
+        "",
+        "test('reports every unmet password rule in server order', () => {",
+        "  assert.deepEqual(passwordProblems('\\t'), [",
+        "    lengthProblem,",
+        "    characterProblem,",
+        "    lowercaseProblem,",
+        "    uppercaseProblem,",
+        "    numberProblem,",
+        "    symbolProblem,",
+        "  ]);",
+        "  assert.deepEqual(passwordProblems('correct horse battery'), [",
+        "    characterProblem,",
+        "    uppercaseProblem,",
+        "    numberProblem,",
+        "    symbolProblem,",
+        "  ]);",
+        "});",
+        "",
+        "test('accepts each keyboard symbol in an otherwise valid password', () => {",
+        "  const symbols = '!\"#$%&\\'()*+,-./:;<=>?@[\\\\]^_`{|}~';",
+        "  for (const symbol of symbols) {",
+        "    assert.deepEqual(passwordProblems(`Abcdef9${symbol}`), [], `Expected ${symbol} to be valid`);",
+        "  }",
+        "  assert.deepEqual(passwordProblems('Correct-Horse-9'), []);",
+        "});"
+      ],
+      "citedIn": [
+        {
+          "slug": "testing-strategies",
+          "title": "Testing strategies"
+        }
+      ]
+    },
+    {
+      "id": "backend-src-room-database-py-de3e60b-l21-37",
+      "kind": "Code and documentation",
+      "title": "room_database.py · lines 21–37",
+      "origin": "https://github.com/grinnell-csc324-fall-2026/room-reserve/blob/de3e60bd38188dd84d4d7efd6f106c2a9fdfd72f/backend/src/room_database.py#L21-L37",
+      "facts": [
+        {
+          "label": "File",
+          "value": "backend/src/room_database.py"
+        },
+        {
+          "label": "Revision",
+          "value": "de3e60bd38188dd84d4d7efd6f106c2a9fdfd72f"
+        }
+      ],
+      "first": 21,
+      "lines": [
+        "def connect():",
+        "    \"\"\"Open a new connection to the room database named in the settings.\"\"\"",
+        "    return AbstractQueries(",
+        "        dbhost=config.DB_HOST,",
+        "        dbuser=config.DB_USER,",
+        "        dbname=config.DB_NAME,",
+        "        dbpassword=config.DB_PASSWORD,",
+        "    )",
+        "",
+        "",
+        "def rooms():",
+        "    \"\"\"This request's AbstractQueries, opened the first time it is needed.",
+        "",
+        "    flask.g is a place to keep things for the length of one request.\"\"\"",
+        "    if \"rooms_db\" not in g:",
+        "        g.rooms_db = connect()",
+        "    return g.rooms_db"
+      ],
+      "citedIn": [
+        {
+          "slug": "medium-scale-architecture",
+          "title": "Medium-scale architecture"
+        }
+      ]
+    },
+    {
+      "id": "frontend-src-lib-usecampus-js-de3e60b-l18-38",
+      "kind": "Code and documentation",
+      "title": "useCampus.js · lines 18–38",
+      "origin": "https://github.com/grinnell-csc324-fall-2026/room-reserve/blob/de3e60bd38188dd84d4d7efd6f106c2a9fdfd72f/frontend/src/lib/useCampus.js#L18-L38",
+      "facts": [
+        {
+          "label": "File",
+          "value": "frontend/src/lib/useCampus.js"
+        },
+        {
+          "label": "Revision",
+          "value": "de3e60bd38188dd84d4d7efd6f106c2a9fdfd72f"
+        }
+      ],
+      "first": 18,
+      "lines": [
+        "  const refresh = useCallback(async () => {",
+        "    requestRef.current?.abort();",
+        "    const controller = new AbortController();",
+        "    requestRef.current = controller;",
+        "    const generation = ++generationRef.current;",
+        "    const current = () =>",
+        "      mountedRef.current && !controller.signal.aborted && generation === generationRef.current;",
+        "    setRefreshing(true);",
+        "",
+        "    try {",
+        "      const result = await loadCampus({ signal: controller.signal });",
+        "      if (!current()) return null;",
+        "      campusRef.current = result;",
+        "      setCampus(result);",
+        "      setStale(false);",
+        "      setLastUpdated(Date.now());",
+        "      setError('');",
+        "      return result;",
+        "    } catch (failure) {",
+        "      if (current()) {",
+        "        const hasSnapshot = campusRef.current.source === 'api';"
+      ],
+      "citedIn": [
+        {
+          "slug": "medium-scale-architecture",
+          "title": "Medium-scale architecture"
+        }
+      ]
+    },
+    {
+      "id": "frontend-src-lib-usereservation-js-de3e60b-l21-54",
+      "kind": "Code and documentation",
+      "title": "useReservation.js · lines 21–54",
+      "origin": "https://github.com/grinnell-csc324-fall-2026/room-reserve/blob/de3e60bd38188dd84d4d7efd6f106c2a9fdfd72f/frontend/src/lib/useReservation.js#L21-L54",
+      "facts": [
+        {
+          "label": "File",
+          "value": "frontend/src/lib/useReservation.js"
+        },
+        {
+          "label": "Revision",
+          "value": "de3e60bd38188dd84d4d7efd6f106c2a9fdfd72f"
+        }
+      ],
+      "first": 21,
+      "lines": [
+        "  useEffect(() => {",
+        "    if (!account) {",
+        "      clear();",
+        "      return;",
+        "    }",
+        "    const session = { controller: new AbortController(), read: null, pending: false };",
+        "    sessionRef.current = session;",
+        "    return () => {",
+        "      session.controller.abort();",
+        "      session.read?.abort();",
+        "      if (sessionRef.current === session) sessionRef.current = null;",
+        "    };",
+        "  }, [account, clear]);",
+        "",
+        "  const refresh = useCallback(async () => {",
+        "    const session = sessionRef.current;",
+        "    if (!session || session.pending) return;",
+        "    session.read?.abort();",
+        "    const controller = new AbortController();",
+        "    session.read = controller;",
+        "    const { signal } = controller;",
+        "    try {",
+        "      const result = await getReservation({ signal });",
+        "      if (signal.aborted) return;",
+        "      setSnapshot({ reservation: result });",
+        "      setLoadError('');",
+        "    } catch (error) {",
+        "      if (signal.aborted) return;",
+        "      if (error.status === 401) onExpiry();",
+        "      else setLoadError(error.message);",
+        "    } finally {",
+        "      if (session.read === controller) session.read = null;",
+        "    }",
+        "  }, [onExpiry]);"
+      ],
+      "citedIn": [
+        {
+          "slug": "medium-scale-abstraction",
+          "title": "Medium-scale abstraction"
+        }
+      ]
+    },
+    {
+      "id": "frontend-src-lib-usereservation-js-de3e60b-l61-105",
+      "kind": "Code and documentation",
+      "title": "useReservation.js · lines 61–105",
+      "origin": "https://github.com/grinnell-csc324-fall-2026/room-reserve/blob/de3e60bd38188dd84d4d7efd6f106c2a9fdfd72f/frontend/src/lib/useReservation.js#L61-L105",
+      "facts": [
+        {
+          "label": "File",
+          "value": "frontend/src/lib/useReservation.js"
+        },
+        {
+          "label": "Revision",
+          "value": "de3e60bd38188dd84d4d7efd6f106c2a9fdfd72f"
+        }
+      ],
+      "first": 61,
+      "lines": [
+        "  const endsAt = reservation?.ends_at;",
+        "  useEffect(() => {",
+        "    if (!endsAt) return;",
+        "    const timer = setTimeout(",
+        "      () => {",
+        "        refreshRooms();",
+        "        refresh();",
+        "      },",
+        "      Math.max(0, Date.parse(endsAt) - Date.now()),",
+        "    );",
+        "    return () => clearTimeout(timer);",
+        "  }, [endsAt, refresh, refreshRooms]);",
+        "",
+        "  async function mutate(request) {",
+        "    const session = sessionRef.current;",
+        "    if (!session || session.pending) return;",
+        "    session.pending = true;",
+        "    session.read?.abort();",
+        "    setPending(true);",
+        "    const { signal } = session.controller;",
+        "    try {",
+        "      const result = await request({ signal });",
+        "      if (signal.aborted) return;",
+        "      setSnapshot({ reservation: result.reservation });",
+        "      setLoadError('');",
+        "      if (result.room) applyRoom(result.room);",
+        "      else refreshRooms();",
+        "    } finally {",
+        "      if (!signal.aborted) {",
+        "        session.pending = false;",
+        "        setPending(false);",
+        "      }",
+        "    }",
+        "  }",
+        "",
+        "  return {",
+        "    reservation,",
+        "    loading: snapshot === null,",
+        "    pending,",
+        "    loadError,",
+        "    refresh,",
+        "    clear,",
+        "    reserve: (roomId, minutes) => mutate((options) => reserveRoom(roomId, minutes, options)),",
+        "    end: () => mutate(endReservation),",
+        "  };"
+      ],
+      "citedIn": [
+        {
+          "slug": "medium-scale-abstraction",
+          "title": "Medium-scale abstraction"
+        }
+      ]
+    },
+    {
+      "id": "frontend-vite-config-js-de3e60b-l4-13",
+      "kind": "Code and documentation",
+      "title": "vite.config.js · lines 4–13",
+      "origin": "https://github.com/grinnell-csc324-fall-2026/room-reserve/blob/de3e60bd38188dd84d4d7efd6f106c2a9fdfd72f/frontend/vite.config.js#L4-L13",
+      "facts": [
+        {
+          "label": "File",
+          "value": "frontend/vite.config.js"
+        },
+        {
+          "label": "Revision",
+          "value": "de3e60bd38188dd84d4d7efd6f106c2a9fdfd72f"
+        }
+      ],
+      "first": 4,
+      "lines": [
+        "export default defineConfig(({ mode }) => {",
+        "  const env = loadEnv(mode, process.cwd(), 'ROOMRESERVE_');",
+        "  return {",
+        "    plugins: [react()],",
+        "    server: {",
+        "      port: 5173,",
+        "      proxy: { '/api': env.ROOMRESERVE_API_URL || 'http://127.0.0.1:5000' },",
+        "    },",
+        "  };",
+        "});"
+      ],
+      "citedIn": [
+        {
+          "slug": "infrastructure",
+          "title": "Infrastructure"
+        }
+      ]
+    },
+    {
+      "id": "pr-22",
+      "kind": "Pull requests",
+      "title": "PR #22 · Timed reservations, admins, daily reset, and real frontend CI",
+      "origin": "https://github.com/grinnell-csc324-fall-2026/room-reserve/pull/22",
+      "facts": [
+        {
+          "label": "Author",
+          "value": "mitchydev"
+        },
+        {
+          "label": "Branch",
+          "value": "mitch/reservations"
+        },
+        {
+          "label": "Merged (UTC)",
+          "value": "2026-11-19T01:18:47Z"
+        }
+      ],
+      "body": "**What this does**\n\n- **Timed reservations.** A logged-in user reserves one room at a time for 15–240 minutes (`POST /api/reservation`). The room is marked Taken and goes back to Open when the time is up. Users can end their own reservation early (`DELETE /api/reservation`). The database refuses double bookings.\n- **Daily reset.** Every day at 1am Grinnell time, every room that is not Locked goes back to Open and all reservations end. Locked rooms are never reset.\n- **Admins.** `PUT /api/rooms/<id>/status` is now admin-only (403 for everyone else). Make an admin with `backend/venv/bin/flask --app backend/src/app.py make-admin <username>`. `/api/auth/me` includes `is_admin`.\n- **CI.** The old root Node.js workflow always failed (no npm lock file in the repo root). It's replaced by a frontend workflow that runs in `frontend/`: `npm ci`, tests, build, and `npm audit --omit=dev` on Node 22 and 24. GitHub actions are updated in both workflows.\n\nThe full contract and reservation rules are in `backend/README.md`.\n\n**Heads-up for the frontend**\n\nUntil the reserve screen lands, regular users still see the Open/Taken/Locked buttons, and those now return 403. The frontend needs: a reserve flow with a duration picker, the current reservation with its end time and an \"End reservation\" button, and the status buttons shown only to admins (`is_admin`).\n\n**Testing**\n\n- 105 backend tests, 100% line and branch coverage. Tests are grouped by threat: room hogging, double booking, input abuse, expiry, the daily reset (including daylight saving), and admin-only status changes.\n- All checks pass on this branch (backend, plus frontend on Node 22 and 24).\n- Also tried on a real server with two users and the `make-admin` command.",
+      "citedIn": [
+        {
+          "slug": "collaboration",
+          "title": "Collaboration"
+        },
+        {
+          "slug": "medium-scale-abstraction",
+          "title": "Medium-scale abstraction"
+        }
+      ]
+    },
+    {
+      "id": "pr-23",
+      "kind": "Pull requests",
+      "title": "PR #23 · Add timed room reservations to the frontend",
+      "origin": "https://github.com/grinnell-csc324-fall-2026/room-reserve/pull/23",
+      "facts": [
+        {
+          "label": "Author",
+          "value": "diligentstudent890"
+        },
+        {
+          "label": "Branch",
+          "value": "codex/timed-room-reservations"
+        },
+        {
+          "label": "Merged (UTC)",
+          "value": "2026-11-19T01:26:39Z"
+        }
+      ],
+      "body": "**Summary**\n\n- Let students reserve an open room for 15–240 minutes, see their current reservation in local time, and end it from the room sheet or the room list.\n- Refresh availability and the current reservation at expiry. Reconcile conflicts and server-side resets through the existing inventory refresh flow.\n- Show the manual status controls only to admins. Preserve backend messages, CSRF handling, and the existing session-expiry flow.\n\n**Verification**\n\n- `npm test` passed all 34 tests, including the reservation API contract.\n- `npm run build` passed.\n- Tested against the real Flask backend from `mitch/reservations`. In the browser, verified the student reservation flow, reload, cancellation, automatic expiry with a shortened test reservation, and admin status updates.\n\nThis PR changes only `frontend/`.",
+      "citedIn": [
+        {
+          "slug": "collaboration",
+          "title": "Collaboration"
+        },
+        {
+          "slug": "infrastructure",
+          "title": "Infrastructure"
+        },
+        {
+          "slug": "medium-scale-abstraction",
+          "title": "Medium-scale abstraction"
+        },
+        {
+          "slug": "process",
+          "title": "Process"
+        }
+      ]
+    },
+    {
+      "id": "pr-25",
+      "kind": "Pull requests",
+      "title": "PR #25 · Show password requirements on signup",
+      "origin": "https://github.com/grinnell-csc324-fall-2026/room-reserve/pull/25",
+      "facts": [
+        {
+          "label": "Author",
+          "value": "diligentstudent890"
+        },
+        {
+          "label": "Branch",
+          "value": "codex/signup-password-rules"
+        },
+        {
+          "label": "Merged (UTC)",
+          "value": "2026-11-19T01:40:02Z"
+        }
+      ],
+      "body": "**Summary**\n\n- Show the six password requirements on Create account and update the checklist as students type. Disable signup until all requirements are met.\n- Match the messages and rule order in the backend contract from #24. Keep login validation to a required password so existing accounts can continue to sign in.\n\n**Verification**\n\n- `npm test` passed all 39 tests, including length boundaries, disallowed characters, rule order, and all 32 supported symbols.\n- `npm run build` passed.\n- Tested in the browser against the real `mitch/password-rules` Flask backend. Confirmed an invalid example was blocked, a valid password registered successfully, and an account created under the old rules could still log in with a password containing spaces.\n\nOnly `frontend/` changes are included. #24 is already on `main`.",
+      "citedIn": [
+        {
+          "slug": "testing-infrastructure",
+          "title": "Testing infrastructure"
+        },
+        {
+          "slug": "testing-strategies",
+          "title": "Testing strategies"
+        }
+      ]
+    },
+    {
+      "id": "pr-29",
+      "kind": "Pull requests",
+      "title": "PR #29 · added Noyce rooms to seeding list",
+      "origin": "https://github.com/grinnell-csc324-fall-2026/room-reserve/pull/29",
+      "facts": [
+        {
+          "label": "Author",
+          "value": "MylesJBP"
+        },
+        {
+          "label": "Branch",
+          "value": "database-integration-testing"
+        },
+        {
+          "label": "Merged (UTC)",
+          "value": "2026-12-02T23:33:53Z"
+        }
+      ],
+      "body": "- Changed HSSC_ROOMS to general ROOMS_LIST with Noyce rooms included.\n- Seed file now takes all ROOMS_LIST instead of HSSC_ROOMS",
+      "citedIn": [
+        {
+          "slug": "testing-infrastructure",
+          "title": "Testing infrastructure"
+        }
+      ]
+    },
+    {
+      "id": "pr-30",
+      "kind": "Pull requests",
+      "title": "PR #30 · Update backend tests for Myles's rooms_list.py rename",
+      "origin": "https://github.com/grinnell-csc324-fall-2026/room-reserve/pull/30",
+      "facts": [
+        {
+          "label": "Author",
+          "value": "mitchydev"
+        },
+        {
+          "label": "Branch",
+          "value": "mitch/rooms-list-rename"
+        },
+        {
+          "label": "Merged (UTC)",
+          "value": "2026-12-03T00:41:50Z"
+        }
+      ],
+      "body": "**What this does**\n\nFixes the red backend check on `main` after PR #29.\n\n- **Why it broke:** Myles renamed `db/src/hssc_rooms.py` to `rooms_list.py` (and `HSSC_ROOMS` to `ROOMS_LIST`), and the backend tests still loaded the old name.\n- **The fix:** the tests now load `ROOMS_LIST`.\n- **One test pointed elsewhere:** the \"building with no rooms\" test used Noyce, which now has 17 rooms, so it uses JRC instead.\n- **README:** the setup notes now say the seed fills HSSC and Noyce rooms.\n\nOnly `backend/tests/test_app.py` and `backend/README.md` change. Nothing in `db/` changes, and the backend app code is untouched.\n\n**Testing**\n\n163 backend tests pass (now including the Noyce rooms), with 100% line and branch coverage. bandit and pip-audit are clean, and both checks pass on this branch.",
+      "citedIn": [
+        {
+          "slug": "testing-infrastructure",
+          "title": "Testing infrastructure"
+        }
+      ]
+    },
+    {
+      "id": "pr-31",
+      "kind": "Pull requests",
+      "title": "PR #31 · Respect iPhone safe areas across the frontend",
+      "origin": "https://github.com/grinnell-csc324-fall-2026/room-reserve/pull/31",
+      "facts": [
+        {
+          "label": "Author",
+          "value": "diligentstudent890"
+        },
+        {
+          "label": "Branch",
+          "value": "codex/iphone-safe-areas"
+        },
+        {
+          "label": "Merged (UTC)",
+          "value": "2026-12-03T00:57:55Z"
+        }
+      ],
+      "body": "Apply iPhone safe-area insets to page content, navigation, notifications, room dialogs, and campus map cropping. The change touches three frontend stylesheets.",
+      "citedIn": [
+        {
+          "slug": "collaboration",
+          "title": "Collaboration"
+        }
+      ]
+    },
+    {
+      "id": "pr-32",
+      "kind": "Pull requests",
+      "title": "PR #32 · Undo PR 31: respect iPhone safe areas across the frontend",
+      "origin": "https://github.com/grinnell-csc324-fall-2026/room-reserve/pull/32",
+      "facts": [
+        {
+          "label": "Author",
+          "value": "mitchydev"
+        },
+        {
+          "label": "Branch",
+          "value": "mitch/undo-iphone-safe-areas"
+        },
+        {
+          "label": "Merged (UTC)",
+          "value": "2026-12-03T01:45:32Z"
+        }
+      ],
+      "body": "**What this does**\n\nUndoes PR #31, \"Respect iPhone safe areas across the frontend\" (Brian's commit 2091f81).\n\n- **Changes:** puts `frontend/src/ambient.css`, `glass.css` and `styles.css` back exactly as they were before #31. Nothing else changes.\n- **Testing:** frontend tests (39) and the production build pass, and both checks pass on this branch.\n\n**Note for Brian:** because this undoes a merged PR, re-merging the old `codex/iphone-safe-areas` branch won't bring the change back. To restore it later, revert this PR instead.",
+      "citedIn": [
+        {
+          "slug": "collaboration",
+          "title": "Collaboration"
+        }
+      ]
+    },
+    {
+      "id": "issue-10",
+      "kind": "Issues",
+      "title": "Issue #10 · Setup Basic Frontend",
+      "origin": "https://github.com/grinnell-csc324-fall-2026/room-reserve/issues/10",
+      "facts": [
+        {
+          "label": "Opened by",
+          "value": "MylesJBP"
+        },
+        {
+          "label": "State",
+          "value": "CLOSED"
+        }
+      ],
+      "body": "",
+      "comments": [
+        {
+          "author": "MylesJBP",
+          "text": "Things Represented in Backend:\nRooms numbers\nBuildings (+ floors of buildings)\nRoom availability status\nReservation status\n"
+        }
+      ],
+      "citedIn": [
+        {
+          "slug": "process",
+          "title": "Process"
+        }
+      ]
+    },
+    {
+      "id": "issue-11",
+      "kind": "Issues",
+      "title": "Issue #11 · Make a unit test-suite",
+      "origin": "https://github.com/grinnell-csc324-fall-2026/room-reserve/issues/11",
+      "facts": [
+        {
+          "label": "Opened by",
+          "value": "MylesJBP"
+        },
+        {
+          "label": "State",
+          "value": "OPEN"
+        }
+      ],
+      "body": "",
+      "comments": [],
+      "citedIn": [
+        {
+          "slug": "process",
+          "title": "Process"
+        }
+      ]
+    },
+    {
+      "id": "issue-15",
+      "kind": "Issues",
+      "title": "Issue #15 · Refine front-end UI",
+      "origin": "https://github.com/grinnell-csc324-fall-2026/room-reserve/issues/15",
+      "facts": [
+        {
+          "label": "Opened by",
+          "value": "MylesJBP"
+        },
+        {
+          "label": "State",
+          "value": "CLOSED"
+        }
+      ],
+      "body": "",
+      "comments": [],
+      "citedIn": [
+        {
+          "slug": "process",
+          "title": "Process"
+        }
+      ]
+    },
+    {
+      "id": "commit-633821542bad",
+      "kind": "Commits",
+      "title": "Make the frontend CI check real and update GitHub actions",
+      "origin": "https://github.com/grinnell-csc324-fall-2026/room-reserve/commit/633821542badb7d8ce1d6f3bb5001df45b038143",
+      "facts": [
+        {
+          "label": "Author",
+          "value": "mitchydev"
+        },
+        {
+          "label": "Commit",
+          "value": "633821542badb7d8ce1d6f3bb5001df45b038143"
+        },
+        {
+          "label": "Authored",
+          "value": "2026-11-18T19:16:01-06:00"
+        }
+      ],
+      "body": "- Replace the root Node.js CI workflow (it ran npm ci in the repo root, which\n  has no npm lock file, so it always failed) with a frontend workflow that runs\n  in frontend/: npm ci, npm test, npm run build, npm audit --omit=dev\n- Test on Node 22 and 24 (18 and 20 are past end of life)\n- Read-only permissions; checkout v5, setup-node v5, setup-python v6 (Node 24 runtime)",
+      "files": [
+        ".github/workflows/backend.yml",
+        ".github/workflows/frontend.yml",
+        ".github/workflows/node.js.yml"
+      ],
+      "patch": "diff --git a/.github/workflows/frontend.yml b/.github/workflows/frontend.yml\nnew file mode 100644\nindex 0000000..563c444\n--- /dev/null\n+++ b/.github/workflows/frontend.yml\n@@ -0,0 +1,47 @@\n+# Runs the frontend checks on GitHub for every push and pull request.\n+# The app's JavaScript lives in frontend/ (with its own package-lock.json), so\n+# every step runs there. The package.json in the repo root is not the app.\n+name: Frontend tests and build\n+\n+on:\n+  push:\n+  pull_request:\n+\n+# The build only needs to read the code.\n+permissions:\n+  contents: read\n+\n+defaults:\n+  run:\n+    working-directory: frontend\n+\n+jobs:\n+  frontend:\n+    runs-on: ubuntu-latest\n+    strategy:\n+      matrix:\n+        # The two Node versions still supported (LTS) as of late 2026.\n+        node-version: [22.x, 24.x]\n+    steps:\n+      - uses: actions/checkout@v5\n+\n+      - uses: actions/setup-node@v5\n+        with:\n+          node-version: ${{ matrix.node-version }}\n+          cache: npm\n+          cache-dependency-path: frontend/package-lock.json\n+\n+      # A clean install of exactly the versions in package-lock.json.\n+      - name: Install\n+        run: npm ci\n+\n+      - name: Run tests\n+        run: npm test\n+\n+      # Fails if the app does not compile for production.\n+      - name: Build\n+        run: npm run build\n+\n+      # Checks the libraries that ship to users against known security holes.\n+      - name: Check libraries for known vulnerabilities (npm audit)\n+        run: npm audit --omit=dev",
+      "citedIn": [
+        {
+          "slug": "collaboration",
+          "title": "Collaboration"
+        },
+        {
+          "slug": "process",
+          "title": "Process"
+        },
+        {
+          "slug": "testing-infrastructure",
+          "title": "Testing infrastructure"
+        }
+      ]
+    },
+    {
+      "id": "commit-de3e60bd3818",
+      "kind": "Commits",
+      "title": "Merge pull request #42 from grinnell-csc324-fall-2026/mitch/shared-email-settings",
+      "origin": "https://github.com/grinnell-csc324-fall-2026/room-reserve/commit/de3e60bd38188dd84d4d7efd6f106c2a9fdfd72f",
+      "facts": [
+        {
+          "label": "Author",
+          "value": "Mitch Paiva"
+        },
+        {
+          "label": "Commit",
+          "value": "de3e60bd38188dd84d4d7efd6f106c2a9fdfd72f"
+        },
+        {
+          "label": "Authored",
+          "value": "2026-12-08T16:06:14-06:00"
+        }
+      ],
+      "body": "Load the team's shared Gmail settings when a copy has them",
+      "files": [
+        ".gitignore",
+        "backend/README.md",
+        "backend/THREAT_MODEL.md",
+        "backend/src/app.py",
+        "backend/src/config.py"
+      ],
+      "patch": "",
+      "citedIn": [
+        {
+          "slug": "testing-strategies",
+          "title": "Testing strategies"
+        }
+      ]
+    },
+    {
+      "id": "commit-248dc74b4573",
+      "kind": "Commits",
+      "title": "Refine frontend for the existing room inventory API",
+      "origin": "https://github.com/grinnell-csc324-fall-2026/room-reserve/commit/248dc74b457346cb23b80d923e831015e871b838",
+      "facts": [
+        {
+          "label": "Author",
+          "value": "diligentstudent890"
+        },
+        {
+          "label": "Commit",
+          "value": "248dc74b457346cb23b80d923e831015e871b838"
+        },
+        {
+          "label": "Authored",
+          "value": "2026-10-28T20:13:55-05:00"
+        }
+      ],
+      "body": "",
+      "files": [
+        "frontend/INTEGRATION.md",
+        "frontend/README.md",
+        "frontend/index.html",
+        "frontend/package.json",
+        "frontend/public/favicon.svg",
+        "frontend/src/App.jsx",
+        "frontend/src/ambient.css",
+        "frontend/src/components/AmbientBackground.jsx",
+        "frontend/src/components/FloorPlan.jsx",
+        "frontend/src/components/LiquidGlassNav.jsx",
+        "frontend/src/components/RoomList.jsx",
+        "frontend/src/components/StatusBadge.jsx",
+        "frontend/src/glass.css",
+        "frontend/src/lib/api.js",
+        "frontend/src/lib/buildings.js",
+        "frontend/src/lib/useCampus.js",
+        "frontend/src/main.jsx",
+        "frontend/src/styles.css",
+        "frontend/tests/api.test.js",
+        "frontend/vite.config.js"
+      ],
+      "patch": "",
+      "citedIn": [
+        {
+          "slug": "collaboration",
+          "title": "Collaboration"
+        },
+        {
+          "slug": "medium-scale-architecture",
+          "title": "Medium-scale architecture"
+        },
+        {
+          "slug": "self-learning",
+          "title": "Self-learning"
+        }
+      ]
+    },
+    {
+      "id": "commit-e12dc8f409ce",
+      "kind": "Commits",
+      "title": "make add and remove rooms functions correctly update building open and room counts",
+      "origin": "https://github.com/grinnell-csc324-fall-2026/room-reserve/commit/e12dc8f409ceb790f8eba2156b0fdf397587dc71",
+      "facts": [
+        {
+          "label": "Author",
+          "value": "MylesBP"
+        },
+        {
+          "label": "Commit",
+          "value": "e12dc8f409ceb790f8eba2156b0fdf397587dc71"
+        },
+        {
+          "label": "Authored",
+          "value": "2026-10-28T20:32:07-05:00"
+        }
+      ],
+      "body": "",
+      "files": [
+        "db/src/queries.py"
+      ],
+      "patch": "diff --git a/db/src/queries.py b/db/src/queries.py\nindex 0a906ca..a0d44f2 100644\n--- a/db/src/queries.py\n+++ b/db/src/queries.py\n@@ -58,4 +58,11 @@ def add_room(building, room_number, floor, room_type):\n     # Insert room into databse\n     cursor.execute(\"INSERT INTO room (building, room_number, floor, type, status) VALUES (?, ?, ?, ?, 'Open')\", (building, room_number, floor, room_type))\n+\n+    # Update building open and room count (+1)\n+    building_open_count = cursor.execute(\"SELECT open_count FROM building WHERE name=?\", (building,)).fetchone()[0]\n+    building_room_count = cursor.execute(\"SELECT room_count FROM building WHERE name=?\", (building,)).fetchone()[0]\n+    cursor.execute(\"UPDATE building SET open_count=? WHERE name=?\", (building_open_count+1, building,))\n+    cursor.execute(\"UPDATE building SET room_count=? WHERE name=?\", (building_room_count+1, building,))\n+\n     conn.commit()\n     conn.close()\n@@ -78,4 +85,12 @@ def remove_room(room_id):\n     # Delete room from databse\n     cursor.execute(\"DELETE FROM room WHERE room_id=?\", (room_id,))\n+\n+    # Update building open and room count (-1)\n+    room_building = cursor.execute(\"SELECT building FROM room WHERE room_id=?\", (room_id,)).fetchone()[0]\n+    building_open_count = cursor.execute(\"SELECT open_count FROM building WHERE name=?\", (room_building,)).fetchone()[0]\n+    building_room_count = cursor.execute(\"SELECT room_count FROM building WHERE name=?\", (room_building,)).fetchone()[0]\n+    cursor.execute(\"UPDATE building SET open_count=? WHERE name=?\", (building_open_count-1, room_building,))\n+    cursor.execute(\"UPDATE building SET room_count=? WHERE name=?\", (building_room_count-1, room_building,))\n+\n     conn.commit()\n     conn.close()\n@@ -100,5 +115,5 @@ def update_status(room_id, new_status):\n \n     # If the room is being updated to being open, add to open_count of building or subtract from it if being taken/locked\n-    if new_status != current_status:\n+    if new_status != current_status and (current_status == 'Open' or new_status == 'Open'):\n         if new_status == 'Open':\n             cursor.execute(\"UPDATE building SET open_count=? WHERE name=?\", (building_open_count+1, room_building,))",
+      "citedIn": [
+        {
+          "slug": "collaboration",
+          "title": "Collaboration"
+        }
+      ]
+    },
+    {
+      "id": "run-46995771806",
+      "kind": "GitHub Actions",
+      "title": "Backend tests and security scan · failure",
+      "origin": "https://github.com/grinnell-csc324-fall-2026/room-reserve/actions/runs/46995771806",
+      "facts": [
+        {
+          "label": "Run",
+          "value": "46995771806"
+        },
+        {
+          "label": "Conclusion",
+          "value": "failure"
+        },
+        {
+          "label": "Event",
+          "value": "push"
+        },
+        {
+          "label": "Branch",
+          "value": "main"
+        },
+        {
+          "label": "Commit",
+          "value": "bc2af7c9455b8fe20756a62a3e8024079d6b57a7"
+        },
+        {
+          "label": "Started (UTC)",
+          "value": "2026-12-02T23:33:56Z"
+        },
+        {
+          "label": "Run title",
+          "value": "Merge pull request #29 from grinnell-csc324-fall-2026/database-integr…"
+        }
+      ],
+      "citedIn": [
+        {
+          "slug": "testing-infrastructure",
+          "title": "Testing infrastructure"
+        }
+      ]
+    },
+    {
+      "id": "run-47005398389",
+      "kind": "GitHub Actions",
+      "title": "Backend tests and security scan · success",
+      "origin": "https://github.com/grinnell-csc324-fall-2026/room-reserve/actions/runs/47005398389",
+      "facts": [
+        {
+          "label": "Run",
+          "value": "47005398389"
+        },
+        {
+          "label": "Conclusion",
+          "value": "success"
+        },
+        {
+          "label": "Event",
+          "value": "push"
+        },
+        {
+          "label": "Branch",
+          "value": "main"
+        },
+        {
+          "label": "Commit",
+          "value": "4f6e2088e381284ce13044930d22edbacc3675bb"
+        },
+        {
+          "label": "Started (UTC)",
+          "value": "2026-12-03T00:41:53Z"
+        },
+        {
+          "label": "Run title",
+          "value": "Merge pull request #30 from grinnell-csc324-fall-2026/mitch/rooms-lis…"
+        }
+      ],
+      "citedIn": [
+        {
+          "slug": "testing-infrastructure",
+          "title": "Testing infrastructure"
+        }
+      ]
+    },
+    {
+      "id": "run-44438493630",
+      "kind": "GitHub Actions",
+      "title": "Frontend tests and build · success",
+      "origin": "https://github.com/grinnell-csc324-fall-2026/room-reserve/actions/runs/44438493630",
+      "facts": [
+        {
+          "label": "Run",
+          "value": "44438493630"
+        },
+        {
+          "label": "Conclusion",
+          "value": "success"
+        },
+        {
+          "label": "Event",
+          "value": "pull_request"
+        },
+        {
+          "label": "Branch",
+          "value": "codex/signup-password-rules"
+        },
+        {
+          "label": "Commit",
+          "value": "24ce17787eab4af48f651b980d344effd368f895"
+        },
+        {
+          "label": "Started (UTC)",
+          "value": "2026-11-19T01:39:06Z"
+        },
+        {
+          "label": "Run title",
+          "value": "Show password requirements on signup"
+        }
+      ],
+      "citedIn": [
+        {
+          "slug": "testing-infrastructure",
+          "title": "Testing infrastructure"
+        }
+      ]
+    },
+    {
+      "id": "run-40799147565",
+      "kind": "GitHub Actions",
+      "title": "Node.js CI · failure",
+      "origin": "https://github.com/grinnell-csc324-fall-2026/room-reserve/actions/runs/40799147565",
+      "facts": [
+        {
+          "label": "Run",
+          "value": "40799147565"
+        },
+        {
+          "label": "Conclusion",
+          "value": "failure"
+        },
+        {
+          "label": "Event",
+          "value": "push"
+        },
+        {
+          "label": "Branch",
+          "value": "main"
+        },
+        {
+          "label": "Commit",
+          "value": "248dc74b457346cb23b80d923e831015e871b838"
+        },
+        {
+          "label": "Started (UTC)",
+          "value": "2026-10-29T01:14:00Z"
+        },
+        {
+          "label": "Run title",
+          "value": "Refine frontend for the existing room inventory API"
+        }
+      ],
+      "citedIn": [
+        {
+          "slug": "collaboration",
+          "title": "Collaboration"
+        }
+      ]
+    },
+    {
+      "id": "csc-324-heatmap-research-questions-p2",
+      "kind": "Research and sprint documents",
+      "title": "CSC 324 Heatmap Research Questions · page 2",
+      "origin": "https://github.com/grinnell-csc324-fall-2026/room-reserve/blob/de3e60bd38188dd84d4d7efd6f106c2a9fdfd72f/dox/CSC%20324%20Heatmap%20Research%20Questions.pdf",
+      "facts": [
+        {
+          "label": "File",
+          "value": "dox/CSC 324 Heatmap Research Questions.pdf"
+        },
+        {
+          "label": "Revision",
+          "value": "de3e60bd38188dd84d4d7efd6f106c2a9fdfd72f"
+        }
+      ],
+      "pages": [
+        {
+          "number": 2,
+          "image": "files/csc-324-heatmap-research-questions-p2.webp",
+          "width": 1010,
+          "height": 1307,
+          "alt": "CSC 324 Heatmap Research Questions, page 2.",
+          "text": "log-in to reserve a room (we expected that). This should not be an issue because we plan to make the login process optional for reserving a room and only required for use of the app. Efficiency seems like an important component of the room reservation process, which makes the QR code method effective given the wide accessibility of cellphones and quickness of scanning a QR code. Thus, the general answer to this question is 3 (vaguely) clicks and only optionally information: Users are willing to 1. Scan the QR code, 2. Click to reserve the room they scanned for 3. Place optional information on reservation length. However, users are more hesitant to have to provide personal information (login to an account). Mitch Research Question: How can we make this as easy as possible for both the user and the people logging the taken rooms? Summary of approach: When users (so the people logging rooms as taken) were just logging rooms as taken, they are not even taken to the app, they are just taken to a webpage to enter in their room number. They just enter the room number and the app figures out which room it is and marks it as taken for a specified amount of time so the user doesn’t have to worry about login. When users are using our web app, it takes them right to the list view by default if they have used the app before to show their favorite rooms and get them to the room list ASAP for the least amount of clicks/effort required. Brian Research Question: In what location within the application do users anticipate discovering their saved rooms? Summary of approach: Ask users to point out where they would look for a saved room in the prototype. Compare their expectations with the current placement to determine whether favorites are easy to find or need a clearer label or location. After looking into several similar apps, we have discovered that it's better to put the saved rooms at the middle of the bottom bar. This is very intuitive and easy for the fingers to tap on."
+        }
+      ],
+      "pdf": "files/csc-324-heatmap-research-questions.pdf#page=2",
+      "pdfLabel": "Open original PDF · 3 pages",
+      "citedIn": [
+        {
+          "slug": "evaluation",
+          "title": "Evaluation"
+        },
+        {
+          "slug": "prototyping",
+          "title": "Prototyping"
+        }
+      ]
+    },
+    {
+      "id": "csc-324-heatmap-research-questions-p1-2",
+      "kind": "Research and sprint documents",
+      "title": "CSC 324 Heatmap Research Questions · pages 1–2",
+      "origin": "https://github.com/grinnell-csc324-fall-2026/room-reserve/blob/de3e60bd38188dd84d4d7efd6f106c2a9fdfd72f/dox/CSC%20324%20Heatmap%20Research%20Questions.pdf",
+      "facts": [
+        {
+          "label": "File",
+          "value": "dox/CSC 324 Heatmap Research Questions.pdf"
+        },
+        {
+          "label": "Revision",
+          "value": "de3e60bd38188dd84d4d7efd6f106c2a9fdfd72f"
+        }
+      ],
+      "pages": [
+        {
+          "number": 1,
+          "image": "files/csc-324-heatmap-research-questions-p1.webp",
+          "width": 1010,
+          "height": 1307,
+          "alt": "CSC 324 Heatmap Research Questions, page 1.",
+          "text": "Research Question Exploration - Heatmap Group Myles, Mitch, Brian Prototype Information: We developed a digital and physical prototype based on the questions that we developed for ourselves. The majority of the digital prototype was drawn by Mitch while the physical one was more collaboratively developed. Observations were done over a week, with each of us performing our own experiments. A Few Sample Images of Digital Prototype: Myles Research Question: How many clicks are users willing to perform and how much information are users willing to provide to reserve a room? Summary of Results: We mainly used the digital prototype to explore this research question. Users had concerns about the extent to which students would be willing to go through the process of reserving a room no-matter the process (because of extra work). However, beyond that concern, the users were willing to go through the process of scanning a QR code, clicking a button to reserve the room, and placing an \"optional\" end time for their reservation. This process highlighted a potential need for a limit on the amount of time people can reserve a room. We could potentially reset student room reservations at some time (midnight? 3am?), or we could have a hard time limit (12 hours?). We may decide this later, but it’s important to consider that it isn’t necessarily our jobs to police reservation activity given the student-driven model. Users were not willing to have to"
+        },
+        {
+          "number": 2,
+          "image": "files/csc-324-heatmap-research-questions-p2.webp",
+          "width": 1010,
+          "height": 1307,
+          "alt": "CSC 324 Heatmap Research Questions, page 2.",
+          "text": "log-in to reserve a room (we expected that). This should not be an issue because we plan to make the login process optional for reserving a room and only required for use of the app. Efficiency seems like an important component of the room reservation process, which makes the QR code method effective given the wide accessibility of cellphones and quickness of scanning a QR code. Thus, the general answer to this question is 3 (vaguely) clicks and only optionally information: Users are willing to 1. Scan the QR code, 2. Click to reserve the room they scanned for 3. Place optional information on reservation length. However, users are more hesitant to have to provide personal information (login to an account). Mitch Research Question: How can we make this as easy as possible for both the user and the people logging the taken rooms? Summary of approach: When users (so the people logging rooms as taken) were just logging rooms as taken, they are not even taken to the app, they are just taken to a webpage to enter in their room number. They just enter the room number and the app figures out which room it is and marks it as taken for a specified amount of time so the user doesn’t have to worry about login. When users are using our web app, it takes them right to the list view by default if they have used the app before to show their favorite rooms and get them to the room list ASAP for the least amount of clicks/effort required. Brian Research Question: In what location within the application do users anticipate discovering their saved rooms? Summary of approach: Ask users to point out where they would look for a saved room in the prototype. Compare their expectations with the current placement to determine whether favorites are easy to find or need a clearer label or location. After looking into several similar apps, we have discovered that it's better to put the saved rooms at the middle of the bottom bar. This is very intuitive and easy for the fingers to tap on."
+        }
+      ],
+      "pdf": "files/csc-324-heatmap-research-questions.pdf#page=1",
+      "pdfLabel": "Open original PDF · 3 pages",
+      "citedIn": [
+        {
+          "slug": "evaluation",
+          "title": "Evaluation"
+        },
+        {
+          "slug": "prototyping",
+          "title": "Prototyping"
+        }
+      ]
+    },
+    {
+      "id": "prototyping1-p1",
+      "kind": "Research and sprint documents",
+      "title": "Prototyping1 · page 1",
+      "origin": "https://github.com/grinnell-csc324-fall-2026/room-reserve/blob/de3e60bd38188dd84d4d7efd6f106c2a9fdfd72f/dox/prototyping/Prototyping1.pdf",
+      "facts": [
+        {
+          "label": "File",
+          "value": "dox/prototyping/Prototyping1.pdf"
+        },
+        {
+          "label": "Revision",
+          "value": "de3e60bd38188dd84d4d7efd6f106c2a9fdfd72f"
+        }
+      ],
+      "pages": [
+        {
+          "number": 1,
+          "image": "files/prototyping1-p1.webp",
+          "width": 849,
+          "height": 1131,
+          "alt": "Two phone wireframes showing the campus map and a filterable room list.",
+          "text": ""
+        }
+      ],
+      "pdf": "files/prototyping1.pdf#page=1",
+      "pdfLabel": "Open original PDF · 1 page",
+      "citedIn": [
+        {
+          "slug": "evaluation",
+          "title": "Evaluation"
+        },
+        {
+          "slug": "prototyping",
+          "title": "Prototyping"
+        }
+      ]
+    },
+    {
+      "id": "prototyping2-p1",
+      "kind": "Research and sprint documents",
+      "title": "Prototyping2 · page 1",
+      "origin": "https://github.com/grinnell-csc324-fall-2026/room-reserve/blob/de3e60bd38188dd84d4d7efd6f106c2a9fdfd72f/dox/prototyping/Prototyping2.pdf",
+      "facts": [
+        {
+          "label": "File",
+          "value": "dox/prototyping/Prototyping2.pdf"
+        },
+        {
+          "label": "Revision",
+          "value": "de3e60bd38188dd84d4d7efd6f106c2a9fdfd72f"
+        }
+      ],
+      "pages": [
+        {
+          "number": 1,
+          "image": "files/prototyping2-p1.webp",
+          "width": 849,
+          "height": 1131,
+          "alt": "Two phone wireframes showing campus buildings, a floor map and room rows.",
+          "text": ""
+        }
+      ],
+      "pdf": "files/prototyping2.pdf#page=1",
+      "pdfLabel": "Open original PDF · 1 page",
+      "citedIn": [
+        {
+          "slug": "evaluation",
+          "title": "Evaluation"
+        },
+        {
+          "slug": "prototyping",
+          "title": "Prototyping"
+        }
+      ]
+    },
+    {
+      "id": "sprint-1-1-retrospectives-heatmap-p1",
+      "kind": "Research and sprint documents",
+      "title": "Sprint 1.1 Retrospectives - Heatmap · page 1",
+      "origin": "https://github.com/grinnell-csc324-fall-2026/room-reserve/blob/de3e60bd38188dd84d4d7efd6f106c2a9fdfd72f/dox/Sprint%201.1%20Retrospectives%20-%20Heatmap.pdf",
+      "facts": [
+        {
+          "label": "File",
+          "value": "dox/Sprint 1.1 Retrospectives - Heatmap.pdf"
+        },
+        {
+          "label": "Revision",
+          "value": "de3e60bd38188dd84d4d7efd6f106c2a9fdfd72f"
+        }
+      ],
+      "pages": [
+        {
+          "number": 1,
+          "image": "files/sprint-1-1-retrospectives-heatmap-p1.webp",
+          "width": 1010,
+          "height": 1307,
+          "alt": "Sprint 1.1 Retrospectives - Heatmap, page 1.",
+          "text": "Sprint 1.1 Retrospects - Heatmap Myles, Mitch, Brian 1. What did you do (and didn’t do)? - We completed setting up the SQLite database with necessary data tables and functions needed to communicate with the back-end - We completed the basic outline of our back-end, which hosts the server that pulls from SQLite database - We didn’t finish a completely flushed-out and compatible front-end for our web app 2. What changes in our backlog? - We would like to utilize blueprints to place the rooms in the HSSC into our database (leave out some of the room details) - We need to make a test suite and add a build continuous integrations rule to main in GIT - We would like to PRIORITISE working on the front-end of our web app to visualize our functional backend/database work. - Research on creating an effective web application 3. What changes in our process? - We need to define the specifics of what each of our objectives entail earlier on in the sprint (not just “setup backend”, but what functions/processes need to be integrated). This is necessary for making sure everyone knows what is needed to integrate front-end, back-end, and database work with each other and direct individual work. - Continue to regularly update each other on progress on our work throughout the week"
+        }
+      ],
+      "pdf": "files/sprint-1-1-retrospectives-heatmap.pdf#page=1",
+      "pdfLabel": "Open original PDF · 1 page",
+      "citedIn": [
+        {
+          "slug": "process",
+          "title": "Process"
+        }
+      ]
+    },
+    {
+      "id": "sprint-1-2-retrospectives-heatmap-p1",
+      "kind": "Research and sprint documents",
+      "title": "Sprint 1.2 Retrospectives - Heatmap · page 1",
+      "origin": "https://github.com/grinnell-csc324-fall-2026/room-reserve/blob/de3e60bd38188dd84d4d7efd6f106c2a9fdfd72f/dox/Sprint%201.2%20Retrospectives%20-%20Heatmap.pdf",
+      "facts": [
+        {
+          "label": "File",
+          "value": "dox/Sprint 1.2 Retrospectives - Heatmap.pdf"
+        },
+        {
+          "label": "Revision",
+          "value": "de3e60bd38188dd84d4d7efd6f106c2a9fdfd72f"
+        }
+      ],
+      "pages": [
+        {
+          "number": 1,
+          "image": "files/sprint-1-2-retrospectives-heatmap-p1.webp",
+          "width": 1010,
+          "height": 1307,
+          "alt": "Sprint 1.2 Retrospectives - Heatmap, page 1.",
+          "text": "Sprint 1.2 Retrospects - Heatmap Myles, Mitch, Brian 1. What did you do (and didn’t do)? - We created/refined a basic UI for our project that interacts with the backend/database to display our work. - We didn’t finish creating the test-suite or expand upon our backend/database processes. - Members of our group were very busy throughout the week and were travelling over the weekend, limiting our ability to work on the project. 2. What changes in our backlog? - We completed the “create a basic frontend” task and created a new task called “refining frontend UI” that Mitch and Brian intend to work on. - We made some progress on other parts of our backlog that are still in progress 3. What changes in our process? - We intend to work on our project over the break if needed. - We would like to continue to develop effective communication networks to collaborate on tasks."
+        }
+      ],
+      "pdf": "files/sprint-1-2-retrospectives-heatmap.pdf#page=1",
+      "pdfLabel": "Open original PDF · 1 page",
+      "citedIn": [
+        {
+          "slug": "process",
+          "title": "Process"
+        }
+      ]
+    },
+    {
+      "id": "sprint1retro-p1",
+      "kind": "Research and sprint documents",
+      "title": "Sprint1Retro · page 1",
+      "origin": "https://github.com/grinnell-csc324-fall-2026/room-reserve/blob/de3e60bd38188dd84d4d7efd6f106c2a9fdfd72f/dox/Sprint1Retro.pdf",
+      "facts": [
+        {
+          "label": "File",
+          "value": "dox/Sprint1Retro.pdf"
+        },
+        {
+          "label": "Revision",
+          "value": "de3e60bd38188dd84d4d7efd6f106c2a9fdfd72f"
+        }
+      ],
+      "pages": [
+        {
+          "number": 1,
+          "image": "files/sprint1retro-p1.webp",
+          "width": 1010,
+          "height": 1307,
+          "alt": "Sprint1Retro, page 1.",
+          "text": "Sprint 1 Unified Retrospective - Heatmap Myles, Mitch, Brian 1. Did the team accomplish its goals thus far? Why or why not? - We have not accomplished all of our goals thus far. We at least started work on all of the essential features that we wanted to implement (front-end for list view, database setup, testing, backend to allow communication between frontend and database). All of these features support room reservations. However, we have not successfully adequately finished the design of the front-end, backend functions, or testing for all parts of our code. We have not finished all of these goals mainly due to time constraints of individuals in our group. Specifically, during sprints 1.2 and 1.3, multiple members were swamped with work from other classes that limited their availability. 2. How does your backlog change for the second set of sprints? - Our backlog will mainly consist of adding additional features such as room preferences (mainly in terms of the backend/front-end), the heatmap view, and accessibility features. Thus far, our backlog has consisted mainly of setting up the basic underlying processes to allow the incorporation and changing of database information into the backend/front-end displays. We will also focus more on unit-testing. 3. How does our team process change? - We will need to more regularly meet in-person to discuss progress and collaboratively work on parts of the project and “vibe code” less (less AI usage). We also need to do a better job of ensuring that each group member is involved/knowledgeable in all aspects of the project through active communication and cross-sectional workflows. Acknowledge how successful you were at executing your plans for the first half of the semester. 1. Did you either under- or over-shoot your goals each sprint? If so, why? For sprint 1.1, we over shot our goals which caused us to actually undershoot the following ones. We could’ve done more to flesh out the app during sprint 1.3 in particular, but we just wanted to get the MVP done. One thing that I think will be effective going forward for sprints is working together more often at once instead of gluing our separate work together at once. 2. Has working on the project thus far been enjoyable and satisfying? Why or why not? Working on the project has been satisfying so far because we had good communications and we have very nicely coordinated the labors. There was a few misses but it does not make it unenjoyable!"
+        }
+      ],
+      "pdf": "files/sprint1retro.pdf#page=1",
+      "pdfLabel": "Open original PDF · 2 pages",
+      "citedIn": [
+        {
+          "slug": "process",
+          "title": "Process"
+        }
+      ]
+    },
+    {
+      "id": "sprint1retro-p1-2",
+      "kind": "Research and sprint documents",
+      "title": "Sprint1Retro · pages 1–2",
+      "origin": "https://github.com/grinnell-csc324-fall-2026/room-reserve/blob/de3e60bd38188dd84d4d7efd6f106c2a9fdfd72f/dox/Sprint1Retro.pdf",
+      "facts": [
+        {
+          "label": "File",
+          "value": "dox/Sprint1Retro.pdf"
+        },
+        {
+          "label": "Revision",
+          "value": "de3e60bd38188dd84d4d7efd6f106c2a9fdfd72f"
+        }
+      ],
+      "pages": [
+        {
+          "number": 1,
+          "image": "files/sprint1retro-p1.webp",
+          "width": 1010,
+          "height": 1307,
+          "alt": "Sprint1Retro, page 1.",
+          "text": "Sprint 1 Unified Retrospective - Heatmap Myles, Mitch, Brian 1. Did the team accomplish its goals thus far? Why or why not? - We have not accomplished all of our goals thus far. We at least started work on all of the essential features that we wanted to implement (front-end for list view, database setup, testing, backend to allow communication between frontend and database). All of these features support room reservations. However, we have not successfully adequately finished the design of the front-end, backend functions, or testing for all parts of our code. We have not finished all of these goals mainly due to time constraints of individuals in our group. Specifically, during sprints 1.2 and 1.3, multiple members were swamped with work from other classes that limited their availability. 2. How does your backlog change for the second set of sprints? - Our backlog will mainly consist of adding additional features such as room preferences (mainly in terms of the backend/front-end), the heatmap view, and accessibility features. Thus far, our backlog has consisted mainly of setting up the basic underlying processes to allow the incorporation and changing of database information into the backend/front-end displays. We will also focus more on unit-testing. 3. How does our team process change? - We will need to more regularly meet in-person to discuss progress and collaboratively work on parts of the project and “vibe code” less (less AI usage). We also need to do a better job of ensuring that each group member is involved/knowledgeable in all aspects of the project through active communication and cross-sectional workflows. Acknowledge how successful you were at executing your plans for the first half of the semester. 1. Did you either under- or over-shoot your goals each sprint? If so, why? For sprint 1.1, we over shot our goals which caused us to actually undershoot the following ones. We could’ve done more to flesh out the app during sprint 1.3 in particular, but we just wanted to get the MVP done. One thing that I think will be effective going forward for sprints is working together more often at once instead of gluing our separate work together at once. 2. Has working on the project thus far been enjoyable and satisfying? Why or why not? Working on the project has been satisfying so far because we had good communications and we have very nicely coordinated the labors. There was a few misses but it does not make it unenjoyable!"
+        },
+        {
+          "number": 2,
+          "image": "files/sprint1retro-p2.webp",
+          "width": 1010,
+          "height": 1307,
+          "alt": "Sprint1Retro, page 2.",
+          "text": "3. Have these misses in planning influenced your end-goals for your project? If so, how? List what your updated end-goals are for your project with as much specificity as possible! - These misses in planning have not influenced our end-goals for our project. We still would like to incorporate a list and heatmap view to visualize room and building availability, incorporate a room reservation system, room preference system, login system, and accessibility settings for the heatmap view and room visualization displays."
+        }
+      ],
+      "pdf": "files/sprint1retro.pdf#page=1",
+      "pdfLabel": "Open original PDF · 2 pages",
+      "citedIn": [
+        {
+          "slug": "process",
+          "title": "Process"
+        }
+      ]
+    },
+    {
+      "id": "sprint2planning-p1",
+      "kind": "Research and sprint documents",
+      "title": "Sprint2Planning · page 1",
+      "origin": "https://github.com/grinnell-csc324-fall-2026/room-reserve/blob/de3e60bd38188dd84d4d7efd6f106c2a9fdfd72f/dox/Sprint2Planning.pdf",
+      "facts": [
+        {
+          "label": "File",
+          "value": "dox/Sprint2Planning.pdf"
+        },
+        {
+          "label": "Revision",
+          "value": "de3e60bd38188dd84d4d7efd6f106c2a9fdfd72f"
+        }
+      ],
+      "pages": [
+        {
+          "number": 1,
+          "image": "files/sprint2planning-p1.webp",
+          "width": 1010,
+          "height": 1307,
+          "alt": "Sprint2Planning, page 1.",
+          "text": "Sprint 2 Planning 1. Go through backlog and triage your remaining work items a. Does your backlog currently reflect known bugs/issues? If not, add them now! b. For each outstanding issue, assign it a priority/severity value relative to your updated end-goals i. Record those priorities/severity values in Github’s issue tracker c. “Won’t fix” (i.e., close) any issues now that you don’t want to fix 2. Populate your backlog with two categories of new work items a. Items that help you accomplish your end-goals/ Decompose as much as you can! b. Items that help you complete basic and advanced competencies! Basic Competencies to plan work items around: - Medium-scale abstraction : features that give team members opportunities to write medium-scale abstractions (i.e., extensible code) - Testing strategies : get as close to 100% code coverage as possible - Testing Infrastructure : Get testing infrastructure up early enough that you catch and fix a bug caught by your test suite - Evaluation : Plan to run user studies next week with your MVP to get feedback on how to improve the product (focus of sprint 2.1) - Process and Collaboration : File issues for all work, assign issues to teammates, use pull request for all work, set up a system for code review of pull requests Advanced Competencies (A needs 1 per category: dev, test, design) GREEN = MITCH, CYAN = MYLES, PINK = BRIAN 1. Development - Domain-specific architecture : implement a technically involved feature/subsystem with a significant architectural component - Security : run a threat model on your project - Large-scale development : create a subsystem within the project whose scope exceeds that of a small-scale project on its own - Code cleanliness : automate the process of ensuring code quality via linters and build hooks 2. Verification - Advanced testing strategies : use an advanced testing tool to author a substantial amount of tests for your project (e.g., property-based, full, or end-to-end testing) - Advanced testing tooling : create testing harnesses that greatly simplifies the burden of authoring and/or executing tests - Verification : use static analysis or formal verification tools to rigorously assert the correctness of a portion of your project 3. Design"
+        }
+      ],
+      "pdf": "files/sprint2planning.pdf#page=1",
+      "pdfLabel": "Open original PDF · 2 pages",
+      "citedIn": [
+        {
+          "slug": "evaluation",
+          "title": "Evaluation"
+        }
+      ]
+    },
+    {
+      "id": "sprint2planning-p2",
+      "kind": "Research and sprint documents",
+      "title": "Sprint2Planning · page 2",
+      "origin": "https://github.com/grinnell-csc324-fall-2026/room-reserve/blob/de3e60bd38188dd84d4d7efd6f106c2a9fdfd72f/dox/Sprint2Planning.pdf",
+      "facts": [
+        {
+          "label": "File",
+          "value": "dox/Sprint2Planning.pdf"
+        },
+        {
+          "label": "Revision",
+          "value": "de3e60bd38188dd84d4d7efd6f106c2a9fdfd72f"
+        }
+      ],
+      "pages": [
+        {
+          "number": 2,
+          "image": "files/sprint2planning-p2.webp",
+          "width": 1010,
+          "height": 1307,
+          "alt": "Sprint2Planning, page 2.",
+          "text": "- User interface design : design a portion of your project’s user interface aligned with the principles of interaction design - Accessible design : design a portion of your project’s interface aligned with known accessibility guidelines and principles - Formal Evaluation : run a rigorous, planned user study to evaluate your project Many others are possible, pitch ideas we have with the PM. Quality Competency: - Imagine that you were up for promotion and your case rests on the quality of your project’s codebase. Provide an overall evaluation of its quality. - Required for an A in the course! - Should add work items and/or change practices to ensure your project is of sufficient quality at the end of the semester. - Code cleanliness: code is well-formed, well-organized, and stylistically coherent - Documentation: code is well-documented (i.e., function-level docstrings are present everywhere) and external documentation ( README.md , etc.) is present and useful - Tools: appropriate tools are invoked automatically during PRs that ensure quality - Process: issue tracker, PRs, and code reviews are all being used consistently Make sure to prioritize when planning for sprint 2 https://vitest.dev Code Review System: Brian -> Mitch Mitch -> Myles Myles -> Brian"
+        }
+      ],
+      "pdf": "files/sprint2planning.pdf#page=2",
+      "pdfLabel": "Open original PDF · 2 pages",
+      "citedIn": [
+        {
+          "slug": "collaboration",
+          "title": "Collaboration"
+        }
+      ]
+    },
+    {
+      "id": "sprint2planning-p1-2",
+      "kind": "Research and sprint documents",
+      "title": "Sprint2Planning · pages 1–2",
+      "origin": "https://github.com/grinnell-csc324-fall-2026/room-reserve/blob/de3e60bd38188dd84d4d7efd6f106c2a9fdfd72f/dox/Sprint2Planning.pdf",
+      "facts": [
+        {
+          "label": "File",
+          "value": "dox/Sprint2Planning.pdf"
+        },
+        {
+          "label": "Revision",
+          "value": "de3e60bd38188dd84d4d7efd6f106c2a9fdfd72f"
+        }
+      ],
+      "pages": [
+        {
+          "number": 1,
+          "image": "files/sprint2planning-p1.webp",
+          "width": 1010,
+          "height": 1307,
+          "alt": "Sprint2Planning, page 1.",
+          "text": "Sprint 2 Planning 1. Go through backlog and triage your remaining work items a. Does your backlog currently reflect known bugs/issues? If not, add them now! b. For each outstanding issue, assign it a priority/severity value relative to your updated end-goals i. Record those priorities/severity values in Github’s issue tracker c. “Won’t fix” (i.e., close) any issues now that you don’t want to fix 2. Populate your backlog with two categories of new work items a. Items that help you accomplish your end-goals/ Decompose as much as you can! b. Items that help you complete basic and advanced competencies! Basic Competencies to plan work items around: - Medium-scale abstraction : features that give team members opportunities to write medium-scale abstractions (i.e., extensible code) - Testing strategies : get as close to 100% code coverage as possible - Testing Infrastructure : Get testing infrastructure up early enough that you catch and fix a bug caught by your test suite - Evaluation : Plan to run user studies next week with your MVP to get feedback on how to improve the product (focus of sprint 2.1) - Process and Collaboration : File issues for all work, assign issues to teammates, use pull request for all work, set up a system for code review of pull requests Advanced Competencies (A needs 1 per category: dev, test, design) GREEN = MITCH, CYAN = MYLES, PINK = BRIAN 1. Development - Domain-specific architecture : implement a technically involved feature/subsystem with a significant architectural component - Security : run a threat model on your project - Large-scale development : create a subsystem within the project whose scope exceeds that of a small-scale project on its own - Code cleanliness : automate the process of ensuring code quality via linters and build hooks 2. Verification - Advanced testing strategies : use an advanced testing tool to author a substantial amount of tests for your project (e.g., property-based, full, or end-to-end testing) - Advanced testing tooling : create testing harnesses that greatly simplifies the burden of authoring and/or executing tests - Verification : use static analysis or formal verification tools to rigorously assert the correctness of a portion of your project 3. Design"
+        },
+        {
+          "number": 2,
+          "image": "files/sprint2planning-p2.webp",
+          "width": 1010,
+          "height": 1307,
+          "alt": "Sprint2Planning, page 2.",
+          "text": "- User interface design : design a portion of your project’s user interface aligned with the principles of interaction design - Accessible design : design a portion of your project’s interface aligned with known accessibility guidelines and principles - Formal Evaluation : run a rigorous, planned user study to evaluate your project Many others are possible, pitch ideas we have with the PM. Quality Competency: - Imagine that you were up for promotion and your case rests on the quality of your project’s codebase. Provide an overall evaluation of its quality. - Required for an A in the course! - Should add work items and/or change practices to ensure your project is of sufficient quality at the end of the semester. - Code cleanliness: code is well-formed, well-organized, and stylistically coherent - Documentation: code is well-documented (i.e., function-level docstrings are present everywhere) and external documentation ( README.md , etc.) is present and useful - Tools: appropriate tools are invoked automatically during PRs that ensure quality - Process: issue tracker, PRs, and code reviews are all being used consistently Make sure to prioritize when planning for sprint 2 https://vitest.dev Code Review System: Brian -> Mitch Mitch -> Myles Myles -> Brian"
+        }
+      ],
+      "pdf": "files/sprint2planning.pdf#page=1",
+      "pdfLabel": "Open original PDF · 2 pages",
+      "citedIn": [
+        {
+          "slug": "process",
+          "title": "Process"
+        }
+      ]
+    },
+    {
+      "id": "react-slide-1",
+      "kind": "React Tech Talk",
+      "title": "Slide 1 · Crash Course",
+      "origin": "https://docs.google.com/presentation/d/10i8F7xB0hc8usYqTXXeYU0bZZu4wh34PQtLukxyNvJE/edit?usp=drivesdk#slide=id.h1a876076a3177ee7_0_154",
+      "facts": [
+        {
+          "label": "Presentation",
+          "value": "React Tech Talk"
+        },
+        {
+          "label": "Title slide credit",
+          "value": "Mitch & Brian"
+        },
+        {
+          "label": "Drive revision",
+          "value": "8449"
+        },
+        {
+          "label": "Revision saved (UTC)",
+          "value": "2026-09-22 21:37:15"
+        },
+        {
+          "label": "Revision last modified by",
+          "value": "Brian He"
+        }
+      ],
+      "slideText": [
+        "Mitch & Brian"
+      ],
+      "slideCode": "",
+      "citedIn": [
+        {
+          "slug": "self-learning",
+          "title": "Self-learning"
+        }
+      ]
+    },
+    {
+      "id": "react-slide-13",
+      "kind": "React Tech Talk",
+      "title": "Slide 13 · Common Pitfalls",
+      "origin": "https://docs.google.com/presentation/d/10i8F7xB0hc8usYqTXXeYU0bZZu4wh34PQtLukxyNvJE/edit?usp=drivesdk#slide=id.h1a876076a3177ee7_0_282",
+      "facts": [
+        {
+          "label": "Presentation",
+          "value": "React Tech Talk"
+        },
+        {
+          "label": "Title slide credit",
+          "value": "Mitch & Brian"
+        }
+      ],
+      "slideText": [
+        "Changing state directly instead of using the setter.",
+        "Expecting state to update right away.",
+        "Forgetting a key on list items from .map().",
+        "Calling a function in onClick instead of passing it.",
+        "Modifying props in the child."
+      ],
+      "slideCode": "// wrong: no re-render\nlist.push(item);\n// right: new array\nsetList([...list, item]);\n// wrong: runs on render\n<button onClick={add()}>\n// right: runs on click\n<button onClick={add}>",
+      "citedIn": [
+        {
+          "slug": "self-learning",
+          "title": "Self-learning"
+        }
+      ]
+    },
+    {
+      "id": "react-slide-6",
+      "kind": "React Tech Talk",
+      "title": "Slide 6 · Props",
+      "origin": "https://docs.google.com/presentation/d/10i8F7xB0hc8usYqTXXeYU0bZZu4wh34PQtLukxyNvJE/edit?usp=drivesdk#slide=id.h1a876076a3177ee7_0_204",
+      "facts": [
+        {
+          "label": "Presentation",
+          "value": "React Tech Talk"
+        },
+        {
+          "label": "Title slide credit",
+          "value": "Mitch & Brian"
+        }
+      ],
+      "slideText": [
+        "How a parent component passes data into a child.",
+        "Like passing an argument into a function.",
+        "Read-only - the child can’t change the props it receives"
+      ],
+      "slideCode": "",
+      "citedIn": [
+        {
+          "slug": "self-learning",
+          "title": "Self-learning"
+        }
+      ]
+    },
+    {
+      "id": "react-slide-7",
+      "kind": "React Tech Talk",
+      "title": "Slide 7 · State",
+      "origin": "https://docs.google.com/presentation/d/10i8F7xB0hc8usYqTXXeYU0bZZu4wh34PQtLukxyNvJE/edit?usp=drivesdk#slide=id.h1a876076a3177ee7_0_219",
+      "facts": [
+        {
+          "label": "Presentation",
+          "value": "React Tech Talk"
+        },
+        {
+          "label": "Title slide credit",
+          "value": "Mitch & Brian"
+        }
+      ],
+      "slideText": [
+        "State is a component’s memory: data that can change over time.",
+        "useState gives you the current value and a setter function.",
+        "Calling the setter updates state and triggers a re-render.",
+        "Each component instance has its own state."
+      ],
+      "slideCode": "",
+      "citedIn": [
+        {
+          "slug": "self-learning",
+          "title": "Self-learning"
+        }
+      ]
+    },
+    {
+      "id": "needfinding-p7-8",
+      "kind": "Research and sprint documents",
+      "title": "Interview and Sophie persona · pages 7–8",
+      "origin": "https://github.com/grinnell-csc324-fall-2026/room-reserve/blob/de3e60bd38188dd84d4d7efd6f106c2a9fdfd72f/dox/needfinding.pdf",
+      "facts": [
+        {
+          "label": "File",
+          "value": "dox/needfinding.pdf"
+        },
+        {
+          "label": "Revision",
+          "value": "de3e60bd38188dd84d4d7efd6f106c2a9fdfd72f"
+        },
+        {
+          "label": "Section credit",
+          "value": "Individual 3 – Brian"
+        },
+        {
+          "label": "Original pages",
+          "value": "7–8"
+        }
+      ],
+      "pdf": "files/needfinding-brian-pp7-9.pdf#page=1",
+      "pdfLabel": "Open original pages 7–9 · PDF excerpt",
+      "pages": [
+        {
+          "number": 7,
+          "image": "files/needfinding-p7.webp",
+          "width": 1224,
+          "height": 1584,
+          "alt": "My interview notes about predicting crowds, finding group rooms and information freshness.",
+          "text": "Individual 3 - Brian Interview: Where does she go and why? She goes to the gym about 8am daily because it is less packed. She skips when she has work due before her morning class. She studies at Noyce between classes because her classes are in Noyce and it is close to the dining hall. She also studies at HSSC in the evenings because that is where her friends go to. She also uses its rooms to hang out, like a Saturday movie night that ran until 11pm. How does she judge the crowds? Before departing: she goes by day and time and texts from friends. She does not check any tools. Once she is there: she counts occupied tables on the first floor, listens to the noise level and checks whether any group rooms are free. Sometimes her judgement is wrong - she expected HSSC to be empty on a Saturday night and it was busy. She finds Wednesdays the busiest at HSSC, but she runs into crowds every weekday. How do crowds affect her? Crowds rarely make her leave. She can usually find a table. A busy study space motivates her to work, meanwhile an empty one makes her more likely to scroll her phone. If she is already in ‘study mode’ after class, she does not care how crowded it is. Her backups are Saints Rest or Noyce. What she wants from a heatmap Study spaces: open group rooms matter most, especially the HSSC lounges. Next are open seats and how busy the second floor is. A total headcount is not enough, because one person can take a big room while a large group may not need one. Gym: overall crow level, which equipment is free (especially on the second floor), how busy the first floor is, and whether the varsity team is there. Wait times aren't useful. Dhall: mostly not needed. She thinks crowds are predictable and she can always find a seat at the white tables. But she also said she dislikes eating in a crowded place and would go later if it was packed. Data freshness: data needs to be less than an hour old. Trust and privacy She trusts the idea by default. She can live with some errors for study spaces. If the gym page says equipment is free and it isn't, she would stop using the app. She prefers anonymous counting."
+        },
+        {
+          "number": 8,
+          "image": "files/needfinding-p8.webp",
+          "width": 1224,
+          "height": 1584,
+          "alt": "Design takeaways and the Social Studier persona with wants, needs and places she avoids.",
+          "text": "Takeaways for the design 1. Show open rooms and seats, not just a busy/not-busy status. 2. The gym page needs to be accurate at the equipment level, because that is what her trust depends on. 3. A heatmap would compete with texts from friends so it could include a social or “friends are here” signal 4. She said Dhall data isn't needed but also she would avoid a crowded Dhall. It is worth checking this with the other interviews. Persona: Student: “Social studier” Sophie Current Solution: She goes by habit and timing, like knowing weekday evenings are always busy, and texts friends who are already there. Once she arrives, she judges the crowd by counting occupied tables, listening to the noise, and checking for an empty group room. If HSSC is packed, she finds an open table or goes to Noyce or Saints Rest instead. Description: Sophie is a second-year who lives on North Campus and keeps a steady routine. She works out around 8am to beat the crowds, studies in Noyce between classes since they're close by, and spends evenings in HSSC with her friends. For her, studying is social: a busy room motivates her, while an empty one leaves her on her phone. She's usually right about when places will be busy, but she still gets caught off guard, like finding HSSC full on a Saturday night. Wants: ● A group room or lounge in HSSC where she and her friends can study or hang out ● A lively study spot with background chatter that isn't too loud ● A gym that isn't crowded, with the second-floor equipment she wants free and without the varsity team there ● To eat when the dining hall isn't crowded Needs: ● Live counts of open group rooms and seats, not just a total number of people ● Data that's less than an hour old ● Correct equipment availability at the gym, since one wrong reading would make her stop trusting the app ● Anonymous data collection, not cameras Avoids: Walking to HSSC only to find every room taken Crowded places while eating Busy gym hours and the varsity team being there Spaces so quiet or empty that she loses motivation"
+        }
+      ],
+      "citedIn": [
+        {
+          "slug": "needfinding",
+          "title": "Needfinding"
+        }
+      ]
+    },
+    {
+      "id": "needfinding-p9",
+      "kind": "Research and sprint documents",
+      "title": "Mind map and three proposals · page 9",
+      "origin": "https://github.com/grinnell-csc324-fall-2026/room-reserve/blob/de3e60bd38188dd84d4d7efd6f106c2a9fdfd72f/dox/needfinding.pdf",
+      "facts": [
+        {
+          "label": "File",
+          "value": "dox/needfinding.pdf"
+        },
+        {
+          "label": "Revision",
+          "value": "de3e60bd38188dd84d4d7efd6f106c2a9fdfd72f"
+        },
+        {
+          "label": "Section credit",
+          "value": "Individual 3 – Brian"
+        },
+        {
+          "label": "Original pages",
+          "value": "9"
+        }
+      ],
+      "pdf": "files/needfinding-brian-pp7-9.pdf#page=3",
+      "pdfLabel": "Open original pages 7–9 · PDF excerpt",
+      "pages": [
+        {
+          "number": 9,
+          "image": "files/needfinding-p9.webp",
+          "width": 1224,
+          "height": 1584,
+          "alt": "My mind map and three candidate designs for the room finder, forecast and friends map.",
+          "text": "The social studies Sophie always asks the following question when looking for a place to study: Is there an open room where my friends and I can study together right now? Brainstorming: MINDMAPPING Spaces ● HSSC: group rooms, lounges, 2nd floor ● Noyce / Burling / JRC ● Gym: 1st vs 2nd floor, equipment, when varsity is there ● Dhall: noon and 6pm rush, open seats Data ● QR code check-in/out on rooms ● Wi-Fi counts or door counters (anonymous) ● Registrar class schedule and room reservations ● Past patterns to predict busy times What it shows ● Open rooms/seats, not just a total count ● Noise level ● Locked vs. open rooms ● Gym equipment in use ● Last updated time (under an hour old) Features ● Filters: quiet, group room, near my next class ● \"Best time to go\" for gym/dhall ● Report a room as full or locked ● Opt-in: share which room you're in with friends ● Notify me when a room opens up Problems ● People forgetting to check out, so rooms time out automatically ● People faking reports ● Wrong gym info makes people stop trusting the app Ideas to develop 1. HSSC room finder with QR check-in 2. Best time to go forecast for gym and dhall 3. Friends map, so you don't have to text everyone to find them"
+        }
+      ],
+      "citedIn": [
+        {
+          "slug": "ideation",
+          "title": "Ideation"
+        }
+      ]
+    },
+    {
+      "id": "needfinding-fieldwork",
+      "kind": "Research and sprint documents",
+      "title": "Team fieldwork · pages 1 and 4",
+      "origin": "https://github.com/grinnell-csc324-fall-2026/room-reserve/blob/de3e60bd38188dd84d4d7efd6f106c2a9fdfd72f/dox/needfinding.pdf",
+      "facts": [
+        {
+          "label": "File",
+          "value": "dox/needfinding.pdf"
+        },
+        {
+          "label": "Revision",
+          "value": "de3e60bd38188dd84d4d7efd6f106c2a9fdfd72f"
+        }
+      ],
+      "body": "**Myles · observation followed by interview, p. 1**\n\n> The observation period lasted until they found a room within the HSSC. The interview was subsequently conducted within the room.\n\n**Mitch · search before exams, p. 4**\n\n> Before exams it can take 10 to 20 minutes of walking around and I still find nothing, so I go to the library reading room instead.",
+      "citedIn": [
+        {
+          "slug": "needfinding",
+          "title": "Needfinding"
+        }
+      ]
+    },
+    {
+      "id": "needfinding-ideation-methods",
+      "kind": "Research and sprint documents",
+      "title": "Team ideation exercises · pages 3 and 6",
+      "origin": "https://github.com/grinnell-csc324-fall-2026/room-reserve/blob/de3e60bd38188dd84d4d7efd6f106c2a9fdfd72f/dox/needfinding.pdf",
+      "facts": [
+        {
+          "label": "File",
+          "value": "dox/needfinding.pdf"
+        },
+        {
+          "label": "Revision",
+          "value": "de3e60bd38188dd84d4d7efd6f106c2a9fdfd72f"
+        }
+      ],
+      "body": "**Myles · World’s Worst Idea, p. 3**\n\n> Placing a mark on the whiteboard in a room when you see it is taken.\n\n**Mitch · SCAMPER, p. 6**\n\n> Minify the idea to one building and one floor for the pilot idea\n\n> Instead of marking rooms as taken, mark them as free when they leave.",
+      "citedIn": [
+        {
+          "slug": "ideation",
+          "title": "Ideation"
+        }
+      ]
+    },
+    {
+      "id": "frontend-src-components-liquidglassnav-jsx-de3e60b-l4-8",
+      "kind": "Code and documentation",
+      "title": "LiquidGlassNav.jsx · lines 4–8",
+      "origin": "https://github.com/grinnell-csc324-fall-2026/room-reserve/blob/de3e60bd38188dd84d4d7efd6f106c2a9fdfd72f/frontend/src/components/LiquidGlassNav.jsx#L4-L8",
+      "facts": [
+        {
+          "label": "File",
+          "value": "frontend/src/components/LiquidGlassNav.jsx"
+        },
+        {
+          "label": "Revision",
+          "value": "de3e60bd38188dd84d4d7efd6f106c2a9fdfd72f"
+        }
+      ],
+      "first": 4,
+      "lines": [
+        "const ITEMS = [",
+        "  { id: 'list', label: 'Rooms', accessibleLabel: 'Room list', icon: List },",
+        "  { id: 'saved', label: 'Saved', accessibleLabel: 'Saved rooms', icon: Bookmark },",
+        "  { id: 'map', label: 'Map', accessibleLabel: 'Map view', icon: Map },",
+        "];"
+      ],
+      "citedIn": [
+        {
+          "slug": "evaluation",
+          "title": "Evaluation"
+        }
+      ]
+    },
+    {
+      "id": "react-slide-2",
+      "kind": "React Tech Talk",
+      "title": "Slide 2 · The Basics",
+      "origin": "https://docs.google.com/presentation/d/10i8F7xB0hc8usYqTXXeYU0bZZu4wh34PQtLukxyNvJE/edit?usp=drivesdk#slide=id.p",
+      "facts": [
+        {
+          "label": "Presentation",
+          "value": "React Tech Talk"
+        },
+        {
+          "label": "Title slide credit",
+          "value": "Mitch & Brian"
+        }
+      ],
+      "slideText": [
+        "React is a JavaScript library for building interfaces out of reusable pieces.",
+        "You describe what the UI should look like for a given state and React will handle the actual DOM (The Document Object Model) to match when the state changes."
+      ],
+      "citedIn": [
+        {
+          "slug": "self-learning",
+          "title": "Self-learning"
+        }
+      ]
+    }
+  ]
+}
