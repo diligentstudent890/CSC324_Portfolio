@@ -1,0 +1,342 @@
+TAP version 13
+# Subtest: accessibility mode is off until the person turns it on
+ok 1 - accessibility mode is off until the person turns it on
+  ---
+  duration_ms: 1.334625
+  type: 'test'
+  ...
+# Subtest: it starts on for a device set to ask for more contrast, until the person chooses
+ok 2 - it starts on for a device set to ask for more contrast, until the person chooses
+  ---
+  duration_ms: 0.719708
+  type: 'test'
+  ...
+# Subtest: turning the mode on marks the page and is remembered for the next visit
+ok 3 - turning the mode on marks the page and is remembered for the next visit
+  ---
+  duration_ms: 0.336041
+  type: 'test'
+  ...
+# Subtest: turning the mode off restores the normal design and is remembered
+ok 4 - turning the mode off restores the normal design and is remembered
+  ---
+  duration_ms: 0.193708
+  type: 'test'
+  ...
+# Subtest: a damaged or blocked saved setting falls back to off instead of breaking the app
+ok 5 - a damaged or blocked saved setting falls back to off instead of breaking the app
+  ---
+  duration_ms: 0.183458
+  type: 'test'
+  ...
+# Subtest: the contrast formula matches known WCAG values
+ok 6 - the contrast formula matches known WCAG values
+  ---
+  duration_ms: 0.366792
+  type: 'test'
+  ...
+# Subtest: accessibility.css defines every color these checks need
+ok 7 - accessibility.css defines every color these checks need
+  ---
+  duration_ms: 0.156958
+  type: 'test'
+  ...
+# Subtest: all text in accessibility mode meets WCAG AA contrast (at least 4.5:1)
+ok 8 - all text in accessibility mode meets WCAG AA contrast (at least 4.5:1)
+  ---
+  duration_ms: 1.663708
+  type: 'test'
+  ...
+# Subtest: borders, the focus ring and status bars stand out (at least 3:1)
+ok 9 - borders, the focus ring and status bars stand out (at least 3:1)
+  ---
+  duration_ms: 0.130167
+  type: 'test'
+  ...
+# Subtest: every rule in accessibility.css only applies while the mode is on
+ok 10 - every rule in accessibility.css only applies while the mode is on
+  ---
+  duration_ms: 0.410625
+  type: 'test'
+  ...
+# Subtest: loads all HSSC wings through existing read endpoints and groups their display counts
+ok 11 - loads all HSSC wings through existing read endpoints and groups their display counts
+  ---
+  duration_ms: 4.863166
+  type: 'test'
+  ...
+# Subtest: HSSC filtering includes Common Rooms while keeping their original building identity
+ok 12 - HSSC filtering includes Common Rooms while keeping their original building identity
+  ---
+  duration_ms: 0.276125
+  type: 'test'
+  ...
+# Subtest: an empty implemented inventory remains empty rather than substituting sample rooms
+ok 13 - an empty implemented inventory remains empty rather than substituting sample rooms
+  ---
+  duration_ms: 0.271375
+  type: 'test'
+  ...
+# Subtest: drifting building counters do not prevent loading authoritative room rows
+ok 14 - drifting building counters do not prevent loading authoritative room rows
+  ---
+  duration_ms: 0.221125
+  type: 'test'
+  ...
+# Subtest: HTTP failures reject instead of substituting inventory
+ok 15 - HTTP failures reject instead of substituting inventory
+  ---
+  duration_ms: 0.765916
+  type: 'test'
+  ...
+# Subtest: network failures reject instead of substituting inventory
+ok 16 - network failures reject instead of substituting inventory
+  ---
+  duration_ms: 0.222458
+  type: 'test'
+  ...
+# Subtest: malformed room fields reject the whole snapshot
+ok 17 - malformed room fields reject the whole snapshot
+  ---
+  duration_ms: 0.181666
+  type: 'test'
+  ...
+# Subtest: a room attributed to a different building than its endpoint is rejected
+ok 18 - a room attributed to a different building than its endpoint is rejected
+  ---
+  duration_ms: 0.303625
+  type: 'test'
+  ...
+# Subtest: duplicate room identifiers across wings reject the whole snapshot
+ok 19 - duplicate room identifiers across wings reject the whole snapshot
+  ---
+  duration_ms: 0.411209
+  type: 'test'
+  ...
+# Subtest: an already canceled request never reaches the API
+ok 20 - an already canceled request never reaches the API
+  ---
+  duration_ms: 0.175583
+  type: 'test'
+  ...
+# Subtest: canceling an active request aborts its fetch and preserves the caller reason
+ok 21 - canceling an active request aborts its fetch and preserves the caller reason
+  ---
+  duration_ms: 0.225584
+  type: 'test'
+  ...
+# Subtest: csrfHeaders reads the exact cookie name and preserves characters in its value
+ok 22 - csrfHeaders reads the exact cookie name and preserves characters in its value
+  ---
+  duration_ms: 0.231375
+  type: 'test'
+  ...
+# Subtest: csrfHeaders returns empty headers without a document
+ok 23 - csrfHeaders returns empty headers without a document
+  ---
+  duration_ms: 0.043667
+  type: 'test'
+  ...
+# Subtest: auth functions use the same-origin cookie session and send CSRF on every POST
+ok 24 - auth functions use the same-origin cookie session and send CSRF on every POST
+  ---
+  duration_ms: 0.731333
+  type: 'test'
+  ...
+# Subtest: getCurrentAccount returns null on 401
+ok 25 - getCurrentAccount returns null on 401
+  ---
+  duration_ms: 0.153166
+  type: 'test'
+  ...
+# Subtest: login and registration errors preserve the status and message supplied by the server
+ok 26 - login and registration errors preserve the status and message supplied by the server
+  ---
+  duration_ms: 0.389292
+  type: 'test'
+  ...
+# Subtest: sign-up waits longer than other requests, because the server sends an email first
+ok 27 - sign-up waits longer than other requests, because the server sends an email first
+  ---
+  duration_ms: 7.534583
+  type: 'test'
+  ...
+# Subtest: saved-room calls use the server room IDs and send CSRF on both mutations
+ok 28 - saved-room calls use the server room IDs and send CSRF on both mutations
+  ---
+  duration_ms: 0.36675
+  type: 'test'
+  ...
+# Subtest: saved-room errors preserve status and server text
+ok 29 - saved-room errors preserve status and server text
+  ---
+  duration_ms: 0.198208
+  type: 'test'
+  ...
+# Subtest: getRoom reads and validates an individual room outside the campus snapshot
+ok 30 - getRoom reads and validates an individual room outside the campus snapshot
+  ---
+  duration_ms: 0.177667
+  type: 'test'
+  ...
+# Subtest: updateRoomStatus sends CSRF and returns the updated room
+ok 31 - updateRoomStatus sends CSRF and returns the updated room
+  ---
+  duration_ms: 0.223125
+  type: 'test'
+  ...
+# Subtest: updateRoomStatus rejects with status 401 and the server message for an expired session
+ok 32 - updateRoomStatus rejects with status 401 and the server message for an expired session
+  ---
+  duration_ms: 0.162583
+  type: 'test'
+  ...
+# Subtest: updateRoomStatus preserves the status and error text for invalid status or a missing room
+ok 33 - updateRoomStatus preserves the status and error text for invalid status or a missing room
+  ---
+  duration_ms: 0.165833
+  type: 'test'
+  ...
+# Subtest: updateRoomStatus gives a plain message when the error body is not JSON
+ok 34 - updateRoomStatus gives a plain message when the error body is not JSON
+  ---
+  duration_ms: 0.133958
+  type: 'test'
+  ...
+# Subtest: updateRoomStatus reports a network failure with a plain message
+ok 35 - updateRoomStatus reports a network failure with a plain message
+  ---
+  duration_ms: 0.114458
+  type: 'test'
+  ...
+# Subtest: updateRoomStatus rejects a response for a different room or status
+ok 36 - updateRoomStatus rejects a response for a different room or status
+  ---
+  duration_ms: 0.126666
+  type: 'test'
+  ...
+# Subtest: updateRoomStatus rejects a malformed room in the response
+ok 37 - updateRoomStatus rejects a malformed room in the response
+  ---
+  duration_ms: 0.124333
+  type: 'test'
+  ...
+# Subtest: updateRoomStatus preserves a forbidden response for regular users
+ok 38 - updateRoomStatus preserves a forbidden response for regular users
+  ---
+  duration_ms: 0.2965
+  type: 'test'
+  ...
+# Subtest: getReservation reads the current reservation or null without sending a CSRF header
+ok 39 - getReservation reads the current reservation or null without sending a CSRF header
+  ---
+  duration_ms: 0.50475
+  type: 'test'
+  ...
+# Subtest: reserveRoom posts room ID and minutes with the CSRF token and returns the updated room
+ok 40 - reserveRoom posts room ID and minutes with the CSRF token and returns the updated room
+  ---
+  duration_ms: 0.288958
+  type: 'test'
+  ...
+# Subtest: endReservation sends the CSRF token and handles replies with or without a room
+ok 41 - endReservation sends the CSRF token and handles replies with or without a room
+  ---
+  duration_ms: 0.195625
+  type: 'test'
+  ...
+# Subtest: reservation requests preserve 401 status and error text
+ok 42 - reservation requests preserve 401 status and error text
+  ---
+  duration_ms: 0.185833
+  type: 'test'
+  ...
+# Subtest: reserveRoom preserves validation, missing room, and conflict errors
+ok 43 - reserveRoom preserves validation, missing room, and conflict errors
+  ---
+  duration_ms: 0.263
+  type: 'test'
+  ...
+# Subtest: reservation requests reject malformed successes
+ok 44 - reservation requests reject malformed successes
+  ---
+  duration_ms: 0.291292
+  type: 'test'
+  ...
+# Subtest: authentication and saved-room functions never access browser storage
+ok 45 - authentication and saved-room functions never access browser storage
+  ---
+  duration_ms: 0.316333
+  type: 'test'
+  ...
+# Subtest: accepts ordinary Grinnell addresses, in any case and with spaces around them
+ok 46 - accepts ordinary Grinnell addresses, in any case and with spaces around them
+  ---
+  duration_ms: 1.757625
+  type: 'test'
+  ...
+# Subtest: rejects other domains, lookalikes, plus addresses and malformed addresses
+ok 47 - rejects other domains, lookalikes, plus addresses and malformed addresses
+  ---
+  duration_ms: 0.438625
+  type: 'test'
+  ...
+# Subtest: requires eight to sixty-four characters, inclusive
+ok 48 - requires eight to sixty-four characters, inclusive
+  ---
+  duration_ms: 2.023292
+  type: 'test'
+  ...
+# Subtest: rejects spaces, tabs, line breaks, and characters outside the English keyboard
+ok 49 - rejects spaces, tabs, line breaks, and characters outside the English keyboard
+  ---
+  duration_ms: 0.193625
+  type: 'test'
+  ...
+# Subtest: requires a lowercase letter, uppercase letter, number, and symbol
+ok 50 - requires a lowercase letter, uppercase letter, number, and symbol
+  ---
+  duration_ms: 0.08775
+  type: 'test'
+  ...
+# Subtest: reports every unmet password rule in server order
+ok 51 - reports every unmet password rule in server order
+  ---
+  duration_ms: 0.075208
+  type: 'test'
+  ...
+# Subtest: accepts each keyboard symbol in an otherwise valid password
+ok 52 - accepts each keyboard symbol in an otherwise valid password
+  ---
+  duration_ms: 0.155333
+  type: 'test'
+  ...
+1..52
+# tests 52
+# suites 0
+# pass 52
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 117.567083
+# start of coverage report
+# -------------------------------------------------------------------
+# file               | line % | branch % | funcs % | uncovered lines
+# -------------------------------------------------------------------
+# src                |        |          |         |
+#  lib               |        |          |         |
+#   accessibility.js |  94.87 |    81.82 |  100.00 | 25-26
+#   api.js           |  98.44 |    92.31 |  100.00 | 21-22
+#   apiRequest.js    |  98.00 |    89.80 |  100.00 | 17-18
+#   auth.js          |  95.92 |    90.91 |  100.00 | 10-11
+#   buildings.js     | 100.00 |   100.00 |   83.33 |
+#   grinnellEmail.js | 100.00 |   100.00 |  100.00 |
+#   passwordRules.js | 100.00 |   100.00 |  100.00 |
+#   reservations.js  | 100.00 |    88.89 |  100.00 |
+#   savedRooms.js    | 100.00 |   100.00 |  100.00 |
+#   storage.js       |  70.37 |    83.33 |   50.00 | 15-16 20-25
+# -------------------------------------------------------------------
+# all files          |  96.93 |    91.96 |   94.20 |
+# -------------------------------------------------------------------
+# end of coverage report

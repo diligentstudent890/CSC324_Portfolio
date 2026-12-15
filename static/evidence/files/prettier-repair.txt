@@ -1,0 +1,34 @@
+Room Reserve · Prettier fault and repair check
+Codex · 2026-12-15 · disposable copy of the PR #23 frontend
+Repository: grinnell-csc324-fall-2026/room-reserve
+Revision: d804a20d009e0042b59638d11dd051b2b1afe583
+Node v24.22.3 | npm 11.12.1 | Prettier 3.9.9
+Working directory: frontend/
+
+1. Clean checkout
+$ prettier --check src vite.config.js index.html
+Checking formatting...
+All matched files use Prettier code style!
+Exit 0
+
+2. Deliberate formatting change at src/lib/reservations.js:4
+- const RESERVATION_PATH = '/api/reservation';
++ const RESERVATION_PATH="/api/reservation"
+$ prettier --check src vite.config.js index.html
+Checking formatting...
+[warn] src/lib/reservations.js
+[warn] Code style issues found in the above file. Run Prettier with --write to fix.
+Exit 1
+
+3. Repository formatter
+$ npm run format
+> prettier --write src vite.config.js index.html
+Exit 0. 29 files processed, one file changed: src/lib/reservations.js.
+Restored line 4: const RESERVATION_PATH = '/api/reservation';
+
+4. Recheck
+$ prettier --check src vite.config.js index.html
+Checking formatting...
+All matched files use Prettier code style!
+Exit 0
+Every frontend file matched its original SHA-256 digest.

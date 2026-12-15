@@ -39,3 +39,15 @@ footer { border-top: 1px solid #cbd4c8; padding-block: 1.25rem; }
 .sample-figure img { display: block; max-width: 100%; height: auto; border: 1px solid #cbd4c8; }
 .sample-figure.wireframe img { width: min(100%, 28rem); }
 .sample-figure figcaption p { margin: .4rem 0; }
+
+.screen-pair {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: 1rem;
+  margin-block: 1.5rem;
+  max-width: 40rem;
+}
+.screen-pair figure { margin: 0; }
+.screen-pair a { display: block; }
+.screen-pair img { border-radius: .75rem; }
+.screen-pair figcaption { margin-top: .6rem; }

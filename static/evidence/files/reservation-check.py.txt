@@ -1,0 +1,87 @@
+"""Run against a Room Reserve checkout using Python 3 and Node 24 on PATH.
+
+python3 reservation-check.py /path/to/room-reserve /path/to/empty-output
+No dependencies or live service required. All edits are in temporary copies.
+"""
+import json
+from pathlib import Path
+import re
+import shutil
+import subprocess
+import sys
+from tempfile import TemporaryDirectory
+
+source = Path(sys.argv[1]).resolve() / 'frontend'
+output = Path(sys.argv[2]).resolve()
+output.mkdir(parents=True, exist_ok=True)
+revision = subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=source, text=True).strip()
+node = subprocess.check_output(['node','--version'], text=True).strip()
+pattern = '^(getReservation |reserveRoom |endReservation |reservation requests )'
+target = 'src/lib/reservations.js'
+mutations = [
+    ('duration-plus-one', 31, 'room_id: roomId, minutes', 'room_id: roomId, minutes: minutes + 1'),
+    ('duration-fixed-60', 31, 'room_id: roomId, minutes', 'room_id: roomId, minutes: 60'),
+    ('omit-updated-room-id', 36, ' || updatedRoom.room_id !== roomId', ''),
+    ('omit-reservation-id', 36, 'validatedReservation.room_id !== roomId || ', ''),
+    ('omit-utc-format', 14, '!UTC_TIMESTAMP.test(endsAt) ||', ''),
+    ('omit-delete-result-check', 45, 'if (reservation !== null) throw new Error(INVALID_RESERVATION);', ''),
+]
+# These probes are external to the original tests. They reuse the project fixture.
+probes = """
+test('reserveRoom sends a 15-minute request unchanged', async (t) => {
+  replaceFetch(t, async (_path, options) => {
+    assert.deepEqual(JSON.parse(options.body), { room_id: 1, minutes: 15 });
+    return jsonResponse({ reservation, room: reservedRoom }, 201);
+  });
+  await reserveRoom(1, 15);
+});
+
+test('reserveRoom rejects a mismatched reservation even if the room matches', async (t) => {
+  replaceFetch(t, async () =>
+    jsonResponse({ reservation: { ...reservation, room_id: 2 }, room: reservedRoom }, 201),
+  );
+  await assert.rejects(reserveRoom(1, 60), /invalid reservation/);
+});
+"""
+
+def run(label, case, *options):
+    result = subprocess.run(
+        ['node', '--test', '--test-reporter=tap', *options], cwd=case, text=True,
+        stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=60,
+    )
+    (output / f'{label}.tap').write_text(result.stdout)
+    stats = {key: int(n) for key,n in re.findall(r'^# (tests|pass|fail|skipped) (\d+)', result.stdout, flags=re.M)}
+    failures = re.findall(r'^not ok \d+ - ([^\n]+)', result.stdout, flags=re.M)
+    assert 'pass' in stats and len(failures)==stats['fail'], result.stdout[-500:]
+    assert (result.returncode==0)==(stats['fail']==0)
+    return dict(stats, failures=failures)
+
+report = dict(revision=revision,node=node,mutations=[])
+with TemporaryDirectory(dir=output) as tmp:
+    case = Path(tmp)
+    for folder in ('src', 'tests'):
+        shutil.copytree(source / folder, case / folder)
+    shutil.copyfile(source/'package.json',case/'package.json')
+    names = sorted(str(p.relative_to(case)) for p in (case/'tests').glob('*.test.js'))
+    report['baseline'] = run('baseline',case,'--experimental-test-coverage','--test-coverage-include=src/lib/*.js',*names)
+    focused = [f'--test-name-pattern={pattern}','tests/api.test.js']
+    report['focused'] = run('focused',case,'--experimental-test-coverage',f'--test-coverage-include={target}',*focused)
+    orig = (case/target).read_text()
+    test = case/'tests/api.test.js'
+    suite = test.read_text()
+    for phase,extra in (('original',''),('with-probes',probes)):
+        test.write_text(suite+extra)
+        (case/target).write_text(orig)
+        baseline = run(f'{phase}-control',case,*names)
+        assert baseline['fail']==0
+        report[phase+'-control']=baseline
+        for label,line,old,new in mutations:
+            lines = orig.splitlines(keepends=True)
+            assert lines[line-1].count(old)==1
+            lines[line-1]=lines[line-1].replace(old,new)
+            (case/target).write_text(''.join(lines))
+            result=run(f'{phase}-{label}',case,*names)
+            assert result['tests']==baseline['tests']
+            report['mutations'].append(dict(phase=phase,change=label,line=line,**result))
+            print(f"{phase:<12} {label:<26} {result['fail']} failed / {result['tests']} tests")
+(output/'report.json').write_text(json.dumps(report,indent=2)+'\n')

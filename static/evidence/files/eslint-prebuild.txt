@@ -1,0 +1,58 @@
+Room Reserve · local frontend lint and build check
+Run by Codex on 2026-12-15 in a disposable copy.
+Repository: grinnell-csc324-fall-2026/room-reserve
+Base commit: 248dc74b457346cb23b80d923e831015e871b838
+Source: local working tree with uncommitted ESLint configuration and scripts.
+The three runs below use this working tree, not the published main branch.
+Node v24.22.3 | npm 11.12.1 | ESLint 9.39.5 | eslint-plugin-react-hooks 5.2.0 | Vite 6.4.4
+Working directory: frontend/
+Scripts: package.json L8 and L12–13 (build, lint, prebuild)
+Rule: eslint.config.js L20 (react-hooks/exhaustive-deps = warn)
+Effect: src/lib/useCampus.js L55–73 (calls refresh at L57 and L59)
+
+SHA-256 of relevant local inputs before and after the experiment:
+9e8cbf524baabcc3d662d4a33e87651f6d8f12582b39f17acfe5c681f54045f7  src/lib/useCampus.js
+5e95fbfa8e741688246707a2e91b80be509de8b3e236cccb8bdac2231634842e  eslint.config.js
+e3bd1428f04facf75b2f112bcc38d79590b277822a8560e51f1de3ca42dd2907  package.json
+4f759a52bff5f22580639a37d8dba9bdc213ee87c8e560ac218bdd7e7b86a139  package-lock.json
+
+A. Original local files
+src/lib/useCampus.js:73  }, [refresh]);
+$ npm run build  (selected output)
+> room-reserve-frontend@1.0.0 prebuild
+> npm run lint
+> room-reserve-frontend@1.0.0 lint
+> eslint . --max-warnings=0
+> room-reserve-frontend@1.0.0 build
+> vite build
+vite v6.4.4 building for production...
+✓ built in 962ms
+Exit 0
+
+B. Removed refresh from the dependency array in the copy
+src/lib/useCampus.js:73  }, []);
+$ npm run build  (selected output)
+> room-reserve-frontend@1.0.0 prebuild
+> npm run lint
+> room-reserve-frontend@1.0.0 lint
+> eslint . --max-warnings=0
+src/lib/useCampus.js
+73:6  warning  React Hook useEffect has a missing dependency: 'refresh'. Either include it or remove the dependency array  react-hooks/exhaustive-deps
+✖ 1 problem (0 errors, 1 warning)
+ESLint found too many warnings (maximum: 0).
+Exit 1
+
+C. Restored the original dependency array
+src/lib/useCampus.js:73  }, [refresh]);
+$ npm run build  (selected output)
+> room-reserve-frontend@1.0.0 prebuild
+> npm run lint
+> room-reserve-frontend@1.0.0 lint
+> eslint . --max-warnings=0
+> room-reserve-frontend@1.0.0 build
+> vite build
+vite v6.4.4 building for production...
+✓ built in 1.22s
+Exit 0
+
+Final input digests matched the original local files.

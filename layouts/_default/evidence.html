@@ -5,7 +5,7 @@
 <div class="evidence-library">
   <section id="evidence-index" class="evidence-index">
     <h1>Project evidence</h1>
-    <p><a href="../required/index.html">Required competencies</a></p>
+    <p><a href="../required/index.html">Required competencies</a> · <a href="../competencies/index.html">Advanced competencies</a></p>
     {{ range $data.groups }}
       <h2>{{ . }}</h2>
       <ul>
@@ -23,7 +23,7 @@
       <h1 id="title-{{ .id }}">{{ .title }}</h1>
       <div class="evidence-citations">
         <span>Cited in</span>
-        {{ range .citedIn }}<a href="../required/{{ .slug }}/index.html#project-evidence">{{ .title }}</a>{{ end }}
+        {{ range .citedIn }}<a href="../{{ .section | default "required" }}/{{ .slug }}/index.html#project-evidence">{{ .title }}</a>{{ end }}
       </div>
       <dl class="evidence-metadata">
         {{ if ne .kind "React Tech Talk" }}<dt>Repository</dt><dd>{{ $data.repository }}</dd>{{ end }}
@@ -61,10 +61,12 @@
         {{ with .text }}<details><summary>Page text</summary><p>{{ . }}</p></details>{{ end }}
       {{ end }}
 
+      {{ with .origin }}
       <details class="evidence-origin">
         <summary>Original source address</summary>
-        <code>{{ .origin }}</code>
+        <code>{{ . }}</code>
       </details>
+      {{ end }}
       <a href="#evidence-index">Browse all evidence</a>
     </article>
   {{ end }}

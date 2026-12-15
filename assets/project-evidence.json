@@ -211,6 +211,11 @@
         {
           "slug": "testing-infrastructure",
           "title": "Testing infrastructure"
+        },
+        {
+          "slug": "code-cleanliness",
+          "title": "Code cleanliness",
+          "section": "competencies"
         }
       ]
     },
@@ -397,6 +402,21 @@
         {
           "slug": "testing-strategies",
           "title": "Testing strategies"
+        },
+        {
+          "slug": "advanced-testing-strategies",
+          "title": "Advanced testing strategies",
+          "section": "competencies"
+        },
+        {
+          "slug": "code-cleanliness",
+          "title": "Code cleanliness",
+          "section": "competencies"
+        },
+        {
+          "slug": "user-interface-design",
+          "title": "User interface design",
+          "section": "competencies"
         }
       ]
     },
@@ -807,6 +827,11 @@
         {
           "slug": "testing-infrastructure",
           "title": "Testing infrastructure"
+        },
+        {
+          "slug": "code-cleanliness",
+          "title": "Code cleanliness",
+          "section": "competencies"
         }
       ]
     },
@@ -878,6 +903,11 @@
         {
           "slug": "testing-infrastructure",
           "title": "Testing infrastructure"
+        },
+        {
+          "slug": "code-cleanliness",
+          "title": "Code cleanliness",
+          "section": "competencies"
         }
       ]
     },
@@ -1297,6 +1327,11 @@
         {
           "slug": "medium-scale-abstraction",
           "title": "Medium-scale abstraction"
+        },
+        {
+          "slug": "advanced-testing-strategies",
+          "title": "Advanced testing strategies",
+          "section": "competencies"
         }
       ]
     },
@@ -1336,6 +1371,16 @@
         {
           "slug": "process",
           "title": "Process"
+        },
+        {
+          "slug": "advanced-testing-strategies",
+          "title": "Advanced testing strategies",
+          "section": "competencies"
+        },
+        {
+          "slug": "code-cleanliness",
+          "title": "Code cleanliness",
+          "section": "competencies"
         }
       ]
     },
@@ -1628,6 +1673,11 @@
         {
           "slug": "testing-strategies",
           "title": "Testing strategies"
+        },
+        {
+          "slug": "advanced-testing-strategies",
+          "title": "Advanced testing strategies",
+          "section": "competencies"
         }
       ]
     },
@@ -1686,6 +1736,16 @@
         {
           "slug": "self-learning",
           "title": "Self-learning"
+        },
+        {
+          "slug": "code-cleanliness",
+          "title": "Code cleanliness",
+          "section": "competencies"
+        },
+        {
+          "slug": "user-interface-design",
+          "title": "User interface design",
+          "section": "competencies"
         }
       ]
     },
@@ -2592,6 +2652,11 @@
         {
           "slug": "evaluation",
           "title": "Evaluation"
+        },
+        {
+          "slug": "user-interface-design",
+          "title": "User interface design",
+          "section": "competencies"
         }
       ]
     },
@@ -2618,6 +2683,1023 @@
         {
           "slug": "self-learning",
           "title": "Self-learning"
+        }
+      ]
+    },
+    {
+      "id": "prettier-config",
+      "kind": "Code and documentation",
+      "title": ".prettierrc.json · lines 1–5",
+      "origin": "https://github.com/grinnell-csc324-fall-2026/room-reserve/blob/2beeb46499903cd9ffac0c52aeb3419a30185aeb/frontend/.prettierrc.json#L1-L5",
+      "facts": [
+        {
+          "label": "File",
+          "value": "frontend/.prettierrc.json"
+        },
+        {
+          "label": "Revision",
+          "value": "2beeb46499903cd9ffac0c52aeb3419a30185aeb"
+        }
+      ],
+      "first": 1,
+      "lines": [
+        "{",
+        "  \"singleQuote\": true,",
+        "  \"trailingComma\": \"all\",",
+        "  \"printWidth\": 100",
+        "}"
+      ],
+      "citedIn": [
+        {
+          "slug": "code-cleanliness",
+          "title": "Code cleanliness",
+          "section": "competencies"
+        }
+      ]
+    },
+    {
+      "id": "local-scripts",
+      "kind": "Code and documentation",
+      "title": "package.json · lines 6–14 · local build",
+      "facts": [
+        {
+          "label": "File",
+          "value": "frontend/package.json"
+        },
+        {
+          "label": "Source",
+          "value": "Local frontend snapshot · unmerged"
+        },
+        {
+          "label": "Base",
+          "value": "248dc74b457346cb23b80d923e831015e871b838"
+        },
+        {
+          "label": "SHA-256",
+          "value": "e3bd1428f04facf75b2f112bcc38d79590b277822a8560e51f1de3ca42dd2907"
+        }
+      ],
+      "first": 6,
+      "lines": [
+        "  \"scripts\": {",
+        "    \"dev\": \"vite --host 0.0.0.0\",",
+        "    \"build\": \"vite build\",",
+        "    \"test\": \"node --test tests/*.test.js\",",
+        "    \"preview\": \"vite preview --host 0.0.0.0\",",
+        "    \"format\": \"prettier --write src vite.config.js index.html\",",
+        "    \"lint\": \"eslint . --max-warnings=0\",",
+        "    \"prebuild\": \"npm run lint\"",
+        "  },"
+      ],
+      "citedIn": [
+        {
+          "slug": "code-cleanliness",
+          "title": "Code cleanliness",
+          "section": "competencies"
+        }
+      ]
+    },
+    {
+      "id": "local-eslint",
+      "kind": "Code and documentation",
+      "title": "eslint.config.js · lines 1–27 · local build",
+      "facts": [
+        {
+          "label": "File",
+          "value": "frontend/eslint.config.js"
+        },
+        {
+          "label": "Source",
+          "value": "Local frontend snapshot · unmerged"
+        },
+        {
+          "label": "Base",
+          "value": "248dc74b457346cb23b80d923e831015e871b838"
+        },
+        {
+          "label": "SHA-256",
+          "value": "5e95fbfa8e741688246707a2e91b80be509de8b3e236cccb8bdac2231634842e"
+        }
+      ],
+      "first": 1,
+      "lines": [
+        "import js from '@eslint/js';",
+        "import react from 'eslint-plugin-react';",
+        "import hooks from 'eslint-plugin-react-hooks';",
+        "import globals from 'globals';",
+        "",
+        "export default [",
+        "  { ignores: ['dist/**', 'test-results/**', 'playwright-report/**'] },",
+        "  js.configs.recommended,",
+        "  {",
+        "    files: ['src/**/*.{js,jsx}'],",
+        "    languageOptions: {",
+        "      globals: globals.browser,",
+        "      parserOptions: { ecmaFeatures: { jsx: true } },",
+        "    },",
+        "    plugins: { react, 'react-hooks': hooks },",
+        "    rules: {",
+        "      'react/jsx-uses-vars': 'error',",
+        "      'react/jsx-no-undef': 'error',",
+        "      'react-hooks/rules-of-hooks': 'error',",
+        "      'react-hooks/exhaustive-deps': 'warn',",
+        "    },",
+        "  },",
+        "  {",
+        "    files: ['*.config.js', 'tests/**/*.js'],",
+        "    languageOptions: { globals: globals.node },",
+        "  },",
+        "];"
+      ],
+      "citedIn": [
+        {
+          "slug": "code-cleanliness",
+          "title": "Code cleanliness",
+          "section": "competencies"
+        }
+      ]
+    },
+    {
+      "id": "local-campus-effect",
+      "kind": "Code and documentation",
+      "title": "useCampus.js · lines 55–73 · local build",
+      "facts": [
+        {
+          "label": "File",
+          "value": "frontend/src/lib/useCampus.js"
+        },
+        {
+          "label": "Source",
+          "value": "Local frontend snapshot · unmerged"
+        },
+        {
+          "label": "Base",
+          "value": "248dc74b457346cb23b80d923e831015e871b838"
+        },
+        {
+          "label": "SHA-256",
+          "value": "9e8cbf524baabcc3d662d4a33e87651f6d8f12582b39f17acfe5c681f54045f7"
+        }
+      ],
+      "first": 55,
+      "lines": [
+        "  useEffect(() => {",
+        "    mountedRef.current = true;",
+        "    refresh();",
+        "    const refreshWhenVisible = () => {",
+        "      if (!document.hidden) refresh();",
+        "    };",
+        "    const interval = setInterval(refreshWhenVisible, 60_000);",
+        "    window.addEventListener('focus', refreshWhenVisible);",
+        "    window.addEventListener('online', refreshWhenVisible);",
+        "    document.addEventListener('visibilitychange', refreshWhenVisible);",
+        "    return () => {",
+        "      mountedRef.current = false;",
+        "      requestRef.current?.abort();",
+        "      clearInterval(interval);",
+        "      window.removeEventListener('focus', refreshWhenVisible);",
+        "      window.removeEventListener('online', refreshWhenVisible);",
+        "      document.removeEventListener('visibilitychange', refreshWhenVisible);",
+        "    };",
+        "  }, [refresh]);"
+      ],
+      "citedIn": [
+        {
+          "slug": "code-cleanliness",
+          "title": "Code cleanliness",
+          "section": "competencies"
+        }
+      ]
+    },
+    {
+      "id": "backend-lint-step",
+      "kind": "Code and documentation",
+      "title": "backend.yml · lines 72–75",
+      "origin": "https://github.com/grinnell-csc324-fall-2026/room-reserve/blob/de3e60bd38188dd84d4d7efd6f106c2a9fdfd72f/.github/workflows/backend.yml#L72-L75",
+      "facts": [
+        {
+          "label": "File",
+          "value": ".github/workflows/backend.yml"
+        },
+        {
+          "label": "Revision",
+          "value": "de3e60bd38188dd84d4d7efd6f106c2a9fdfd72f"
+        }
+      ],
+      "first": 72,
+      "lines": [
+        "      # Static analysis for code quality: ruff fails the build on likely bugs,",
+        "      # style problems and missing docstrings. Settings: backend/ruff.toml.",
+        "      - name: Lint (ruff)",
+        "        run: ruff check backend"
+      ],
+      "citedIn": [
+        {
+          "slug": "code-cleanliness",
+          "title": "Code cleanliness",
+          "section": "competencies"
+        }
+      ]
+    },
+    {
+      "id": "backend-lint-rules",
+      "kind": "Code and documentation",
+      "title": "ruff.toml · lines 7–30",
+      "origin": "https://github.com/grinnell-csc324-fall-2026/room-reserve/blob/de3e60bd38188dd84d4d7efd6f106c2a9fdfd72f/backend/ruff.toml#L7-L30",
+      "facts": [
+        {
+          "label": "File",
+          "value": "backend/ruff.toml"
+        },
+        {
+          "label": "Revision",
+          "value": "de3e60bd38188dd84d4d7efd6f106c2a9fdfd72f"
+        }
+      ],
+      "first": 7,
+      "lines": [
+        "line-length = 120",
+        "",
+        "# Where our own modules live, so the import sorter keeps them apart from",
+        "# installed libraries: the backend, its tests, and Myles's database code.",
+        "src = [\"src\", \"tests\", \"../db/src\"]",
+        "",
+        "[lint]",
+        "select = [",
+        "    \"E\", \"W\",  # pycodestyle: the standard Python style rules (PEP 8)",
+        "    \"F\",       # pyflakes: unused imports and variables, names that don't exist",
+        "    \"I\",       # isort: imports in one fixed order",
+        "    \"B\",       # flake8-bugbear: code that is legal but usually a bug",
+        "    \"SIM\",     # flake8-simplify: code that can be written more simply",
+        "    \"RUF\",     # ruff's own rules, like look-alike letters from other alphabets",
+        "    \"D1\",      # pydocstyle: every module, class and function has a docstring",
+        "]",
+        "",
+        "[lint.per-file-ignores]",
+        "# Test names already say what each test checks, so tests don't need docstrings.",
+        "# The tests use look-alike letters and digits from other alphabets on purpose",
+        "# (a Cyrillic \"і\" in an email, full-width \"１２３\"), to attack the input checks.",
+        "\"tests/**\" = [\"D1\", \"RUF001\", \"RUF002\", \"RUF003\"]",
+        "# A comment in app.py shows a Cyrillic \"і\" posing as a Latin \"i\", as the example.",
+        "\"src/app.py\" = [\"RUF003\"]"
+      ],
+      "citedIn": [
+        {
+          "slug": "code-cleanliness",
+          "title": "Code cleanliness",
+          "section": "competencies"
+        }
+      ]
+    },
+    {
+      "id": "reset-docstring",
+      "kind": "Code and documentation",
+      "title": "reservations.py · lines 145–149",
+      "origin": "https://github.com/grinnell-csc324-fall-2026/room-reserve/blob/a0b6eaa2cdd15f351ca09e286dcc3ee3f48cb610/backend/src/reservations.py#L145-L149",
+      "facts": [
+        {
+          "label": "File",
+          "value": "backend/src/reservations.py"
+        },
+        {
+          "label": "Revision",
+          "value": "a0b6eaa2cdd15f351ca09e286dcc3ee3f48cb610"
+        }
+      ],
+      "first": 145,
+      "lines": [
+        "def record_daily_reset(at):",
+        "    \"\"\"Save `at` (UTC) as the time the daily reset last ran.\"\"\"",
+        "    with engine.begin() as conn:",
+        "        changed = conn.execute(",
+        "            update(maintenance).where(maintenance.c.job == DAILY_RESET).values(ran_at=at)"
+      ],
+      "citedIn": [
+        {
+          "slug": "code-cleanliness",
+          "title": "Code cleanliness",
+          "section": "competencies"
+        }
+      ]
+    },
+    {
+      "id": "reservation-client",
+      "kind": "Code and documentation",
+      "title": "reservations.js · lines 1–47",
+      "origin": "https://github.com/grinnell-csc324-fall-2026/room-reserve/blob/de3e60bd38188dd84d4d7efd6f106c2a9fdfd72f/frontend/src/lib/reservations.js#L1-L47",
+      "facts": [
+        {
+          "label": "File",
+          "value": "frontend/src/lib/reservations.js"
+        },
+        {
+          "label": "Revision",
+          "value": "de3e60bd38188dd84d4d7efd6f106c2a9fdfd72f"
+        }
+      ],
+      "first": 1,
+      "lines": [
+        "import { validateReturnedRoom } from './api.js';",
+        "import { requestApi } from './apiRequest.js';",
+        "",
+        "const RESERVATION_PATH = '/api/reservation';",
+        "const UTC_TIMESTAMP = /^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d+)?(?:Z|\\+00:00)$/;",
+        "const INVALID_RESERVATION = 'The server returned an invalid reservation. Refresh and try again.';",
+        "",
+        "function validateReservation(value) {",
+        "  const endsAt = value?.ends_at;",
+        "  if (",
+        "    !Number.isSafeInteger(value?.room_id) ||",
+        "    value.room_id <= 0 ||",
+        "    typeof endsAt !== 'string' ||",
+        "    !UTC_TIMESTAMP.test(endsAt) ||",
+        "    !Number.isFinite(Date.parse(endsAt))",
+        "  ) {",
+        "    throw new Error(INVALID_RESERVATION);",
+        "  }",
+        "  return { room_id: value.room_id, ends_at: endsAt };",
+        "}",
+        "",
+        "export async function getReservation({ signal } = {}) {",
+        "  const { reservation } = (await requestApi(RESERVATION_PATH, { signal })) ?? {};",
+        "  return reservation === null ? null : validateReservation(reservation);",
+        "}",
+        "",
+        "export async function reserveRoom(roomId, minutes, { signal } = {}) {",
+        "  const { reservation, room } =",
+        "    (await requestApi(RESERVATION_PATH, {",
+        "      method: 'POST',",
+        "      body: { room_id: roomId, minutes },",
+        "      signal,",
+        "    })) ?? {};",
+        "  const validatedReservation = validateReservation(reservation);",
+        "  const updatedRoom = validateReturnedRoom(room);",
+        "  if (validatedReservation.room_id !== roomId || updatedRoom.room_id !== roomId) {",
+        "    throw new Error(INVALID_RESERVATION);",
+        "  }",
+        "  return { reservation: validatedReservation, room: updatedRoom };",
+        "}",
+        "",
+        "export async function endReservation({ signal } = {}) {",
+        "  const { reservation, room } =",
+        "    (await requestApi(RESERVATION_PATH, { method: 'DELETE', signal })) ?? {};",
+        "  if (reservation !== null) throw new Error(INVALID_RESERVATION);",
+        "  return room === undefined ? { reservation } : { reservation, room: validateReturnedRoom(room) };",
+        "}"
+      ],
+      "citedIn": [
+        {
+          "slug": "advanced-testing-strategies",
+          "title": "Advanced testing strategies",
+          "section": "competencies"
+        },
+        {
+          "slug": "code-cleanliness",
+          "title": "Code cleanliness",
+          "section": "competencies"
+        }
+      ]
+    },
+    {
+      "id": "reservation-helpers",
+      "kind": "Code and documentation",
+      "title": "api.test.js · lines 67–86",
+      "origin": "https://github.com/grinnell-csc324-fall-2026/room-reserve/blob/de3e60bd38188dd84d4d7efd6f106c2a9fdfd72f/frontend/tests/api.test.js#L67-L86",
+      "facts": [
+        {
+          "label": "File",
+          "value": "frontend/tests/api.test.js"
+        },
+        {
+          "label": "Revision",
+          "value": "de3e60bd38188dd84d4d7efd6f106c2a9fdfd72f"
+        }
+      ],
+      "first": 67,
+      "lines": [
+        "function replaceFetch(t, fetch) {",
+        "  const original = globalThis.fetch;",
+        "  globalThis.fetch = fetch;",
+        "  t.after(() => {",
+        "    globalThis.fetch = original;",
+        "  });",
+        "}",
+        "",
+        "function replaceGlobal(t, name, descriptor) {",
+        "  const original = Object.getOwnPropertyDescriptor(globalThis, name);",
+        "  Object.defineProperty(globalThis, name, { configurable: true, ...descriptor });",
+        "  t.after(() => {",
+        "    if (original) Object.defineProperty(globalThis, name, original);",
+        "    else delete globalThis[name];",
+        "  });",
+        "}",
+        "",
+        "function jsonResponse(value, status = 200) {",
+        "  return { ok: status >= 200 && status < 300, status, json: async () => value };",
+        "}"
+      ],
+      "citedIn": [
+        {
+          "slug": "advanced-testing-strategies",
+          "title": "Advanced testing strategies",
+          "section": "competencies"
+        }
+      ]
+    },
+    {
+      "id": "reservation-tests",
+      "kind": "Code and documentation",
+      "title": "api.test.js · lines 531–631",
+      "origin": "https://github.com/grinnell-csc324-fall-2026/room-reserve/blob/de3e60bd38188dd84d4d7efd6f106c2a9fdfd72f/frontend/tests/api.test.js#L531-L631",
+      "facts": [
+        {
+          "label": "File",
+          "value": "frontend/tests/api.test.js"
+        },
+        {
+          "label": "Revision",
+          "value": "de3e60bd38188dd84d4d7efd6f106c2a9fdfd72f"
+        }
+      ],
+      "first": 531,
+      "lines": [
+        "const reservation = { room_id: 1, ends_at: '2026-11-19T02:13:47.123456+00:00' };",
+        "const reservedRoom = { ...northCommon, status: 'Taken' };",
+        "",
+        "test('getReservation reads the current reservation or null without sending a CSRF header', async (t) => {",
+        "  replaceGlobal(t, 'document', { value: { cookie: 'csrf_access_token=reservation-token' } });",
+        "  let current = reservation;",
+        "  replaceFetch(t, async (path, options) => {",
+        "    assert.equal(path, '/api/reservation');",
+        "    assert.equal(options.method, 'GET');",
+        "    assert.equal(options.credentials, 'same-origin');",
+        "    assert.equal(options.headers['X-CSRF-TOKEN'], undefined);",
+        "    return jsonResponse({ reservation: current });",
+        "  });",
+        "",
+        "  assert.deepEqual(await getReservation(), reservation);",
+        "  current = null;",
+        "  assert.equal(await getReservation(), null);",
+        "});",
+        "",
+        "test('reserveRoom posts room ID and minutes with the CSRF token and returns the updated room', async (t) => {",
+        "  replaceGlobal(t, 'document', { value: { cookie: 'csrf_access_token=reservation-token' } });",
+        "  replaceFetch(t, async (path, options) => {",
+        "    assert.equal(path, '/api/reservation');",
+        "    assert.equal(options.method, 'POST');",
+        "    assert.equal(options.credentials, 'same-origin');",
+        "    assert.equal(options.headers['Content-Type'], 'application/json');",
+        "    assert.equal(options.headers['X-CSRF-TOKEN'], 'reservation-token');",
+        "    assert.deepEqual(JSON.parse(options.body), { room_id: 1, minutes: 60 });",
+        "    return jsonResponse({ reservation, room: reservedRoom }, 201);",
+        "  });",
+        "",
+        "  assert.deepEqual(await reserveRoom(1, 60), { reservation, room: reservedRoom });",
+        "});",
+        "",
+        "test('endReservation sends the CSRF token and handles replies with or without a room', async (t) => {",
+        "  replaceGlobal(t, 'document', { value: { cookie: 'csrf_access_token=reservation-token' } });",
+        "  let reply = { reservation: null, room: northCommon };",
+        "  replaceFetch(t, async (path, options) => {",
+        "    assert.equal(path, '/api/reservation');",
+        "    assert.equal(options.method, 'DELETE');",
+        "    assert.equal(options.credentials, 'same-origin');",
+        "    assert.equal(options.headers['X-CSRF-TOKEN'], 'reservation-token');",
+        "    assert.equal(options.body, undefined);",
+        "    return jsonResponse(reply);",
+        "  });",
+        "",
+        "  assert.deepEqual(await endReservation(), reply);",
+        "  reply = { reservation: null };",
+        "  assert.deepEqual(await endReservation(), reply);",
+        "});",
+        "",
+        "test('reservation requests preserve 401 status and error text', async (t) => {",
+        "  const message = 'Please log in';",
+        "  replaceFetch(t, async () => jsonResponse({ error: message }, 401));",
+        "  await assert.rejects(getReservation(), { message, status: 401 });",
+        "  await assert.rejects(reserveRoom(1, 60), { message, status: 401 });",
+        "  await assert.rejects(endReservation(), { message, status: 401 });",
+        "});",
+        "",
+        "test('reserveRoom preserves validation, missing room, and conflict errors', async (t) => {",
+        "  let response;",
+        "  replaceFetch(t, async () => response);",
+        "  const failures = [",
+        "    [400, 'Send JSON with a room_id and minutes'],",
+        "    [400, 'minutes must be a whole number from 15 to 240'],",
+        "    [404, 'Room not found'],",
+        "    [409, 'You already have a room reserved. End it first.'],",
+        "    [409, 'That room is not open'],",
+        "    [409, 'That room was just reserved by someone else'],",
+        "  ];",
+        "  for (const [status, message] of failures) {",
+        "    response = jsonResponse({ error: message }, status);",
+        "    await assert.rejects(reserveRoom(1, 60), { message, status });",
+        "  }",
+        "});",
+        "",
+        "test('reservation requests reject malformed successes', async (t) => {",
+        "  let response;",
+        "  replaceFetch(t, async () => response);",
+        "",
+        "  response = jsonResponse({});",
+        "  await assert.rejects(getReservation(), /invalid reservation/);",
+        "  response = jsonResponse({ reservation: { ...reservation, room_id: '1' } });",
+        "  await assert.rejects(getReservation(), /invalid reservation/);",
+        "  response = jsonResponse({ reservation: { ...reservation, ends_at: '2026-11-19T02:13:47' } });",
+        "  await assert.rejects(getReservation(), /invalid reservation/);",
+        "  response = jsonResponse({ reservation: { ...reservation, ends_at: '2026-13-19T02:13:47Z' } });",
+        "  await assert.rejects(getReservation(), /invalid reservation/);",
+        "",
+        "  response = jsonResponse({ reservation: null, room: reservedRoom }, 201);",
+        "  await assert.rejects(reserveRoom(1, 60), /invalid reservation/);",
+        "  response = jsonResponse({ reservation, room: { ...reservedRoom, room_id: 2 } }, 201);",
+        "  await assert.rejects(reserveRoom(1, 60), /invalid reservation/);",
+        "  response = jsonResponse({ reservation, room: { ...reservedRoom, status: 'Reserved' } }, 201);",
+        "  await assert.rejects(reserveRoom(1, 60), /unexpected response/);",
+        "",
+        "  response = jsonResponse({ reservation });",
+        "  await assert.rejects(endReservation(), /invalid reservation/);",
+        "  response = jsonResponse({ reservation: null, room: null });",
+        "  await assert.rejects(endReservation(), /unexpected response/);",
+        "});"
+      ],
+      "citedIn": [
+        {
+          "slug": "advanced-testing-strategies",
+          "title": "Advanced testing strategies",
+          "section": "competencies"
+        }
+      ]
+    },
+    {
+      "id": "filter-sheet",
+      "kind": "Code and documentation",
+      "title": "App.jsx · lines 33–119",
+      "origin": "https://github.com/grinnell-csc324-fall-2026/room-reserve/blob/2beeb46499903cd9ffac0c52aeb3419a30185aeb/frontend/src/App.jsx#L33-L119",
+      "facts": [
+        {
+          "label": "File",
+          "value": "frontend/src/App.jsx"
+        },
+        {
+          "label": "Revision",
+          "value": "2beeb46499903cd9ffac0c52aeb3419a30185aeb"
+        }
+      ],
+      "first": 33,
+      "lines": [
+        "function FilterSheet({ filters, buildings, rooms, onApply, onClose }) {",
+        "  const [draft, setDraft] = useState(filters);",
+        "  const floors = [",
+        "    ...new Set(",
+        "      rooms",
+        "        .filter((room) => draft.building === 'All' || room.building === draft.building)",
+        "        .map((room) => room.floor),",
+        "    ),",
+        "  ].sort((a, b) => a - b);",
+        "  return (",
+        "    <Sheet title=\"Find your kind of space\" onClose={onClose}>",
+        "      <form",
+        "        onSubmit={(event) => {",
+        "          event.preventDefault();",
+        "          onApply(draft);",
+        "        }}",
+        "        className=\"filter-form\"",
+        "      >",
+        "        <label>",
+        "          Building",
+        "          <select",
+        "            aria-label=\"Building\"",
+        "            value={draft.building}",
+        "            onChange={(event) => setDraft({ ...draft, building: event.target.value, floor: 'All' })}",
+        "          >",
+        "            <option value=\"All\">All buildings</option>",
+        "            {buildings.map((building) => (",
+        "              <option key={building.name}>{building.name}</option>",
+        "            ))}",
+        "          </select>",
+        "        </label>",
+        "        <label>",
+        "          Floor",
+        "          <select",
+        "            aria-label=\"Floor\"",
+        "            value={draft.floor}",
+        "            onChange={(event) => setDraft({ ...draft, floor: event.target.value })}",
+        "          >",
+        "            <option value=\"All\">All floors</option>",
+        "            {floors.map((floor) => (",
+        "              <option key={floor} value={floor}>",
+        "                {floorLabel(floor)}",
+        "              </option>",
+        "            ))}",
+        "          </select>",
+        "        </label>",
+        "        <fieldset>",
+        "          <legend>Room type</legend>",
+        "          <div className=\"filter-options\">",
+        "            {['All', 'Team Room', 'Classroom', 'Common Room'].map((type) => (",
+        "              <button",
+        "                type=\"button\"",
+        "                className={`choice ${draft.type === type ? 'selected' : ''}`}",
+        "                key={type}",
+        "                aria-pressed={draft.type === type}",
+        "                onClick={() => setDraft({ ...draft, type })}",
+        "              >",
+        "                {type === 'All' ? 'Any type' : type}",
+        "              </button>",
+        "            ))}",
+        "          </div>",
+        "        </fieldset>",
+        "        <label className=\"toggle-label\">",
+        "          <span>",
+        "            <strong>Only open rooms</strong>",
+        "            <small>Skip spaces that are taken or locked.</small>",
+        "          </span>",
+        "          <input",
+        "            type=\"checkbox\"",
+        "            className=\"switch-input\"",
+        "            checked={draft.openOnly}",
+        "            onChange={(event) => setDraft({ ...draft, openOnly: event.target.checked })}",
+        "          />",
+        "        </label>",
+        "        <div className=\"sheet-form-actions\">",
+        "          <button type=\"button\" className=\"text-button\" onClick={() => setDraft(INITIAL_FILTERS)}>",
+        "            Reset filters",
+        "          </button>",
+        "          <button className=\"primary-button\" type=\"submit\">",
+        "            Show spaces",
+        "            <ArrowRight size={18} />",
+        "          </button>",
+        "        </div>",
+        "      </form>",
+        "    </Sheet>",
+        "  );",
+        "}"
+      ],
+      "citedIn": [
+        {
+          "slug": "user-interface-design",
+          "title": "User interface design",
+          "section": "competencies"
+        }
+      ]
+    },
+    {
+      "id": "filter-chips",
+      "kind": "Code and documentation",
+      "title": "App.jsx · lines 657–673",
+      "origin": "https://github.com/grinnell-csc324-fall-2026/room-reserve/blob/de3e60bd38188dd84d4d7efd6f106c2a9fdfd72f/frontend/src/App.jsx#L657-L673",
+      "facts": [
+        {
+          "label": "File",
+          "value": "frontend/src/App.jsx"
+        },
+        {
+          "label": "Revision",
+          "value": "de3e60bd38188dd84d4d7efd6f106c2a9fdfd72f"
+        }
+      ],
+      "first": 657,
+      "lines": [
+        "                <div className=\"quick-filters\">",
+        "                  <span className=\"quick-filter-label\" id=\"room-type-label\">",
+        "                    Room type",
+        "                  </span>",
+        "                  <div className=\"type-chips\" role=\"group\" aria-labelledby=\"room-type-label\">",
+        "                    {['All', 'Team Room', 'Classroom', 'Common Room'].map((type) => (",
+        "                      <button",
+        "                        key={type}",
+        "                        className={`type-chip ${filters.type === type ? 'active' : ''}`}",
+        "                        aria-pressed={filters.type === type}",
+        "                        onClick={() => setFilters({ ...filters, type })}",
+        "                      >",
+        "                        {type === 'All' ? 'All types' : type}",
+        "                      </button>",
+        "                    ))}",
+        "                  </div>",
+        "                </div>"
+      ],
+      "citedIn": [
+        {
+          "slug": "user-interface-design",
+          "title": "User interface design",
+          "section": "competencies"
+        }
+      ]
+    },
+    {
+      "id": "filter-predicate",
+      "kind": "Code and documentation",
+      "title": "App.jsx · lines 343–356",
+      "origin": "https://github.com/grinnell-csc324-fall-2026/room-reserve/blob/de3e60bd38188dd84d4d7efd6f106c2a9fdfd72f/frontend/src/App.jsx#L343-L356",
+      "facts": [
+        {
+          "label": "File",
+          "value": "frontend/src/App.jsx"
+        },
+        {
+          "label": "Revision",
+          "value": "de3e60bd38188dd84d4d7efd6f106c2a9fdfd72f"
+        }
+      ],
+      "first": 343,
+      "lines": [
+        "  const filteredRooms = rooms.filter((room) => {",
+        "    const matchesSearch =",
+        "      `${room.room_number} ${room.building} ${displayBuildingName(room.building)} ${room.type} ${floorLabel(room.floor)}`",
+        "        .toLowerCase()",
+        "        .includes(query.trim().toLowerCase());",
+        "    if (tab === 'saved') return saved.includes(room.room_id) && matchesSearch;",
+        "    return (",
+        "      matchesSearch &&",
+        "      matchesBuilding(room.building, filters.building) &&",
+        "      (filters.floor === 'All' || room.floor === Number(filters.floor)) &&",
+        "      (filters.type === 'All' || room.type === filters.type) &&",
+        "      (!filters.openOnly || room.status === 'Open')",
+        "    );",
+        "  });"
+      ],
+      "citedIn": [
+        {
+          "slug": "user-interface-design",
+          "title": "User interface design",
+          "section": "competencies"
+        }
+      ]
+    },
+    {
+      "id": "map-target",
+      "kind": "Code and documentation",
+      "title": "CampusMap.jsx · lines 4–26",
+      "origin": "https://github.com/grinnell-csc324-fall-2026/room-reserve/blob/de3e60bd38188dd84d4d7efd6f106c2a9fdfd72f/frontend/src/components/CampusMap.jsx#L4-L26",
+      "facts": [
+        {
+          "label": "File",
+          "value": "frontend/src/components/CampusMap.jsx"
+        },
+        {
+          "label": "Revision",
+          "value": "de3e60bd38188dd84d4d7efd6f106c2a9fdfd72f"
+        }
+      ],
+      "first": 4,
+      "lines": [
+        "export default function CampusMap({ onSelectBuilding, accessibilityMode, onAccessibilityChange }) {",
+        "  return (",
+        "    <section className=\"campus-map\" aria-label=\"Campus map\">",
+        "      <div className=\"campus-map-image\">",
+        "        <img",
+        "          src={campusMap}",
+        "          alt=\"Campus around 8th Avenue\"",
+        "          width={840}",
+        "          height={1080}",
+        "          draggable={false}",
+        "        />",
+        "        <button",
+        "          className=\"campus-map-hssc\"",
+        "          type=\"button\"",
+        "          aria-label=\"View HSSC rooms\"",
+        "          onClick={() => onSelectBuilding('HSSC')}",
+        "        />",
+        "        <button",
+        "          className=\"campus-map-noyce\"",
+        "          type=\"button\"",
+        "          aria-label=\"View Noyce rooms\"",
+        "          onClick={() => onSelectBuilding('Noyce')}",
+        "        />"
+      ],
+      "citedIn": [
+        {
+          "slug": "user-interface-design",
+          "title": "User interface design",
+          "section": "competencies"
+        }
+      ]
+    },
+    {
+      "id": "map-transition",
+      "kind": "Code and documentation",
+      "title": "App.jsx · lines 361–381",
+      "origin": "https://github.com/grinnell-csc324-fall-2026/room-reserve/blob/de3e60bd38188dd84d4d7efd6f106c2a9fdfd72f/frontend/src/App.jsx#L361-L381",
+      "facts": [
+        {
+          "label": "File",
+          "value": "frontend/src/App.jsx"
+        },
+        {
+          "label": "Revision",
+          "value": "de3e60bd38188dd84d4d7efd6f106c2a9fdfd72f"
+        }
+      ],
+      "first": 361,
+      "lines": [
+        "  const changeTab = (next) => {",
+        "    previousTab.current = next;",
+        "    setTab(next);",
+        "    if (next === 'find') setView('list');",
+        "    setQuery('');",
+        "    setSelectedRoom(null);",
+        "    scrollToTop();",
+        "  };",
+        "",
+        "  const showBuildingRooms = (building) => {",
+        "    focusRoomResults.current = true;",
+        "    setFilters({ ...INITIAL_FILTERS, building });",
+        "    changeTab('find');",
+        "  };",
+        "",
+        "  const setResultsHeading = useCallback((heading) => {",
+        "    if (heading && focusRoomResults.current) {",
+        "      focusRoomResults.current = false;",
+        "      heading.focus({ preventScroll: true });",
+        "    }",
+        "  }, []);"
+      ],
+      "citedIn": [
+        {
+          "slug": "user-interface-design",
+          "title": "User interface design",
+          "section": "competencies"
+        }
+      ]
+    },
+    {
+      "id": "results-heading",
+      "kind": "Code and documentation",
+      "title": "App.jsx · lines 680–694",
+      "origin": "https://github.com/grinnell-csc324-fall-2026/room-reserve/blob/de3e60bd38188dd84d4d7efd6f106c2a9fdfd72f/frontend/src/App.jsx#L680-L694",
+      "facts": [
+        {
+          "label": "File",
+          "value": "frontend/src/App.jsx"
+        },
+        {
+          "label": "Revision",
+          "value": "de3e60bd38188dd84d4d7efd6f106c2a9fdfd72f"
+        }
+      ],
+      "first": 680,
+      "lines": [
+        "              <div className=\"section-heading\">",
+        "                <h2 ref={setResultsHeading} tabIndex={-1}>",
+        "                  {tab === 'saved' ? 'Saved rooms' : 'Rooms'}",
+        "                  <span>{filteredRooms.length}</span>",
+        "                </h2>",
+        "                <button",
+        "                  className={`refresh-button ${refreshing ? 'spinning' : ''}`}",
+        "                  onClick={refresh}",
+        "                  disabled={refreshing}",
+        "                  aria-label=\"Refresh room availability\"",
+        "                >",
+        "                  <RefreshCw size={13} />",
+        "                  {refreshing ? 'Refreshing' : 'Refresh'}",
+        "                </button>",
+        "              </div>"
+      ],
+      "citedIn": [
+        {
+          "slug": "user-interface-design",
+          "title": "User interface design",
+          "section": "competencies"
+        }
+      ]
+    },
+    {
+      "id": "tab-preview",
+      "kind": "Code and documentation",
+      "title": "LiquidGlassNav.jsx · lines 79–95",
+      "origin": "https://github.com/grinnell-csc324-fall-2026/room-reserve/blob/de3e60bd38188dd84d4d7efd6f106c2a9fdfd72f/frontend/src/components/LiquidGlassNav.jsx#L79-L95",
+      "facts": [
+        {
+          "label": "File",
+          "value": "frontend/src/components/LiquidGlassNav.jsx"
+        },
+        {
+          "label": "Revision",
+          "value": "de3e60bd38188dd84d4d7efd6f106c2a9fdfd72f"
+        }
+      ],
+      "first": 79,
+      "lines": [
+        "  const finishSelection = (event, commit) => {",
+        "    if (gesture.current?.pointerId !== event.pointerId) return;",
+        "    const next = getPointerSelection(event.currentTarget, event.clientX, event.clientY);",
+        "    gesture.current = null;",
+        "    setPreview(null);",
+        "    if (event.currentTarget.hasPointerCapture(event.pointerId)) {",
+        "      event.currentTarget.releasePointerCapture(event.pointerId);",
+        "    }",
+        "    if (commit && next.inside) {",
+        "      event.currentTarget",
+        "        .querySelector(`[data-nav-tab=\"${next.id}\"]`)",
+        "        ?.focus({ preventScroll: true });",
+        "      onChange(next.id);",
+        "    }",
+        "  };",
+        "",
+        "  const highlightedTab = previewTab ?? activeTab;"
+      ],
+      "citedIn": [
+        {
+          "slug": "user-interface-design",
+          "title": "User interface design",
+          "section": "competencies"
+        }
+      ]
+    },
+    {
+      "id": "tab-buttons",
+      "kind": "Code and documentation",
+      "title": "LiquidGlassNav.jsx · lines 113–144",
+      "origin": "https://github.com/grinnell-csc324-fall-2026/room-reserve/blob/de3e60bd38188dd84d4d7efd6f106c2a9fdfd72f/frontend/src/components/LiquidGlassNav.jsx#L113-L144",
+      "facts": [
+        {
+          "label": "File",
+          "value": "frontend/src/components/LiquidGlassNav.jsx"
+        },
+        {
+          "label": "Revision",
+          "value": "de3e60bd38188dd84d4d7efd6f106c2a9fdfd72f"
+        }
+      ],
+      "first": 113,
+      "lines": [
+        "        onPointerDown={startSelection}",
+        "        onPointerMove={moveSelection}",
+        "        onPointerUp={(event) => finishSelection(event, true)}",
+        "        onPointerCancel={(event) => finishSelection(event, false)}",
+        "        onLostPointerCapture={(event) => finishSelection(event, false)}",
+        "        onContextMenu={(event) => event.preventDefault()}",
+        "        onDragStart={(event) => event.preventDefault()}",
+        "        onClickCapture={(event) => {",
+        "          // Pointer releases already select once. Keep keyboard/assistive clicks native.",
+        "          if (suppressClick.current && event.detail !== 0) {",
+        "            event.preventDefault();",
+        "            event.stopPropagation();",
+        "            suppressClick.current = false;",
+        "          }",
+        "        }}",
+        "      >",
+        "        {ITEMS.map((item) => (",
+        "          <button",
+        "            key={item.id}",
+        "            type=\"button\"",
+        "            data-nav-tab={item.id}",
+        "            className={`nav-item ${highlightedTab === item.id ? 'active' : ''}`}",
+        "            aria-label={item.accessibleLabel}",
+        "            aria-current={activeTab === item.id ? 'page' : undefined}",
+        "            draggable={false}",
+        "            onClick={() => onChange(item.id)}",
+        "          >",
+        "            <span className=\"nav-symbol\">",
+        "              <item.icon size={21} strokeWidth={1.7} />",
+        "            </span>",
+        "            <span className=\"nav-label\">{item.label}</span>",
+        "          </button>"
+      ],
+      "citedIn": [
+        {
+          "slug": "user-interface-design",
+          "title": "User interface design",
+          "section": "competencies"
+        }
+      ]
+    },
+    {
+      "id": "pr-26",
+      "kind": "Pull requests",
+      "title": "PR #26 · Add edge-to-edge campus map with HSSC navigation",
+      "origin": "https://github.com/grinnell-csc324-fall-2026/room-reserve/pull/26",
+      "facts": [
+        {
+          "label": "Author",
+          "value": "diligentstudent890"
+        },
+        {
+          "label": "Branch",
+          "value": "codex/hssc-campus-map"
+        },
+        {
+          "label": "Merged (UTC)",
+          "value": "2026-11-19T02:15:26Z"
+        }
+      ],
+      "body": "**Summary**\n\n- Replace the Map placeholder with an edge-to-edge campus view that keeps HSSC, Noyce, and JRC in frame without requiring users to pan.\n- Make the HSSC building itself a keyboard-accessible target that opens the room list filtered to HSSC.\n- Keep changes scoped to the frontend.\n\n**Verification**\n\n- `npm test` passed all 39 tests.\n- `npm run build` passed.\n- Checked four portrait viewport sizes plus landscape and desktop for full viewport coverage and visibility of all three buildings. Verified that selecting HSSC opens the filtered list against the local Flask backend.",
+      "files": [
+        "frontend/src/App.jsx",
+        "frontend/src/assets/campus-map.png",
+        "frontend/src/components/CampusMap.jsx",
+        "frontend/src/components/LiquidGlassNav.jsx",
+        "frontend/src/glass.css",
+        "frontend/src/styles.css"
+      ],
+      "citedIn": [
+        {
+          "slug": "user-interface-design",
+          "title": "User interface design",
+          "section": "competencies"
         }
       ]
     }

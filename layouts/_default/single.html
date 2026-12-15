@@ -1,8 +1,8 @@
 {{ define "main" }}
-<article{{ if eq .Section "required" }} class="competency-sample"{{ end }}>
+<article{{ if in (slice "required" "competencies") .Section }} class="competency-sample"{{ end }}>
   <p class="eyebrow">{{ .Params.category }}</p>
   <h1>{{ .Title }}</h1>
-  {{ if eq .Section "required" -}}
+  {{ if in (slice "required" "competencies") .Section -}}
     {{ $archive := resources.Get "project-evidence.json" | transform.Unmarshal -}}
     <p class="sample-repository">Project repository · <code>{{ $archive.repository }}</code></p>
   {{ end -}}

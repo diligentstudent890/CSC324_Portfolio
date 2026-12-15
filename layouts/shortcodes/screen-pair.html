@@ -1,0 +1,9 @@
+<div class="screen-pair">
+  {{ range slice "first" "second" }}
+    {{ $src := printf "../../evidence/files/%s.png" ($.Get .) }}
+    <figure class="sample-figure">
+      <a href="{{ $src }}"><img src="{{ $src }}" alt="{{ $.Get (printf "%sAlt" .) }}" width="780" height="1688" loading="lazy"></a>
+      <figcaption>{{ $.Get (printf "%sCaption" .) }}</figcaption>
+    </figure>
+  {{ end }}
+</div>

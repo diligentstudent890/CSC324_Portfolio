@@ -1,0 +1,72 @@
+Room Reserve · Ruff 0.17.6 · Codex · 2026-12-15
+Repository: grinnell-csc324-fall-2026/room-reserve
+Temporary checkouts include backend/ and db/src/ (first-party imports).
+Fixed configuration for the comparison: backend/ruff.toml from a0b6eaa.
+The earlier revision is checked retrospectively with the new docstring rules.
+
+d988ad2f2ac2b0e2fcef9ed3660bc07dca108c1f
+$ ruff check --no-cache backend --output-format concise
+backend/src/app.py:127:5: D103 Missing docstring in public function
+backend/src/app.py:137:5: D103 Missing docstring in public function
+backend/src/app.py:143:5: D103 Missing docstring in public function
+backend/src/app.py:149:5: D103 Missing docstring in public function
+backend/src/app.py:154:5: D103 Missing docstring in public function
+backend/src/app.py:165:5: D103 Missing docstring in public function
+backend/src/app.py:180:5: D103 Missing docstring in public function
+backend/src/app.py:190:5: D103 Missing docstring in public function
+backend/src/app.py:202:5: D103 Missing docstring in public function
+backend/src/app.py:210:5: D103 Missing docstring in public function
+backend/src/app.py:221:5: D103 Missing docstring in public function
+backend/src/app.py:227:5: D103 Missing docstring in public function
+backend/src/app.py:254:5: D103 Missing docstring in public function
+backend/src/app.py:262:5: D103 Missing docstring in public function
+backend/src/app.py:268:5: D103 Missing docstring in public function
+backend/src/app.py:293:5: D103 Missing docstring in public function
+backend/src/app.py:303:5: D103 Missing docstring in public function
+backend/src/app.py:309:5: D103 Missing docstring in public function
+backend/src/app.py:339:5: D103 Missing docstring in public function
+backend/src/app.py:401:5: D103 Missing docstring in public function
+backend/src/app.py:408:5: D103 Missing docstring in public function
+backend/src/app.py:423:5: D103 Missing docstring in public function
+backend/src/app.py:453:5: D103 Missing docstring in public function
+backend/src/app.py:476:5: D103 Missing docstring in public function
+backend/src/app.py:492:5: D103 Missing docstring in public function
+backend/src/app.py:501:5: D103 Missing docstring in public function
+backend/src/app.py:515:5: D103 Missing docstring in public function
+backend/src/app.py:521:5: D103 Missing docstring in public function
+backend/src/app.py:527:5: D103 Missing docstring in public function
+backend/src/app.py:536:5: D103 Missing docstring in public function
+backend/src/app.py:541:5: D103 Missing docstring in public function
+backend/src/app.py:555:5: D103 Missing docstring in public function
+backend/src/app.py:561:5: D103 Missing docstring in public function
+backend/src/app.py:566:5: D103 Missing docstring in public function
+backend/src/app.py:572:5: D103 Missing docstring in public function
+backend/src/config.py:13:5: D103 Missing docstring in public function
+backend/src/config.py:24:5: D103 Missing docstring in public function
+backend/src/passwords/argon2_hasher.py:22:7: D101 Missing docstring in public class
+backend/src/passwords/argon2_hasher.py:23:9: D107 Missing docstring in `__init__`
+backend/src/passwords/argon2_hasher.py:37:9: D102 Missing docstring in public method
+backend/src/passwords/argon2_hasher.py:40:9: D102 Missing docstring in public method
+backend/src/passwords/argon2_hasher.py:51:9: D102 Missing docstring in public method
+backend/src/passwords/argon2_hasher.py:54:9: D102 Missing docstring in public method
+backend/src/passwords/bcrypt_hasher.py:29:7: D101 Missing docstring in public class
+backend/src/passwords/bcrypt_hasher.py:30:9: D107 Missing docstring in `__init__`
+backend/src/passwords/bcrypt_hasher.py:36:9: D102 Missing docstring in public method
+backend/src/passwords/bcrypt_hasher.py:43:9: D102 Missing docstring in public method
+backend/src/passwords/bcrypt_hasher.py:56:9: D102 Missing docstring in public method
+backend/src/passwords/bcrypt_hasher.py:59:9: D102 Missing docstring in public method
+backend/src/passwords/manager.py:26:7: D101 Missing docstring in public class
+backend/src/passwords/manager.py:27:9: D107 Missing docstring in `__init__`
+backend/src/reservations.py:145:5: D103 Missing docstring in public function
+Found 52 errors.
+Exit 1
+
+a0b6eaa2cdd15f351ca09e286dcc3ee3f48cb610
+$ ruff check --no-cache backend --output-format concise
+All checks passed!
+Exit 0
+
+de3e60bd38188dd84d4d7efd6f106c2a9fdfd72f
+$ ruff check --no-cache backend --output-format concise
+All checks passed!
+Exit 0

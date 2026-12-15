@@ -1,0 +1,31 @@
+Room Reserve · frontend formatting audit
+Run by Codex on 2026-12-15 in isolated copies of the listed commits.
+Node v24.22.3 | npm 11.12.1 | Prettier 3.9.9
+Repository: grinnell-csc324-fall-2026/room-reserve
+Working directory: frontend/
+Configuration: .prettierrc.json | singleQuote true | trailingComma all | printWidth 100
+Commands for each snapshot:
+  prettier --check src vite.config.js index.html
+  npm run format  (prettier --write src vite.config.js index.html)
+  prettier --check src vite.config.js index.html
+Only each snapshot’s files in the formatting script are checked. Tests are outside the script.
+
+Initial React UI
+2beeb46499903cd9ffac0c52aeb3419a30185aeb
+  Initial --check exit 0 | npm run format exit 0 | repeat --check exit 0
+  13 files processed, 0 files reformatted, 13 already formatted.
+
+Timed reservations · PR #23
+d804a20d009e0042b59638d11dd051b2b1afe583
+  Initial --check exit 0 | npm run format exit 0 | repeat --check exit 0
+  29 files processed, 0 files reformatted, 29 already formatted.
+
+Responsive campus map · PR #26
+0b92a9b382cad3f894fd7fa6c2519deb51c145cc
+  Initial --check exit 0 | npm run format exit 0 | repeat --check exit 0
+  31 files processed, 0 files reformatted, 31 already formatted.
+
+Main snapshot
+de3e60bd38188dd84d4d7efd6f106c2a9fdfd72f
+  Initial --check exit 0 | npm run format exit 0 | repeat --check exit 0
+  35 files processed, 0 files reformatted, 35 already formatted.

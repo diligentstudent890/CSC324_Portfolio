@@ -1,0 +1,175 @@
+{
+  "revision": "de3e60bd38188dd84d4d7efd6f106c2a9fdfd72f",
+  "node": "v24.22.3",
+  "mutations": [
+    {
+      "phase": "original",
+      "change": "duration-plus-one",
+      "line": 31,
+      "tests": 52,
+      "pass": 51,
+      "fail": 1,
+      "skipped": 0,
+      "failures": [
+        "reserveRoom posts room ID and minutes with the CSRF token and returns the updated room"
+      ]
+    },
+    {
+      "phase": "original",
+      "change": "duration-fixed-60",
+      "line": 31,
+      "tests": 52,
+      "pass": 52,
+      "fail": 0,
+      "skipped": 0,
+      "failures": []
+    },
+    {
+      "phase": "original",
+      "change": "omit-updated-room-id",
+      "line": 36,
+      "tests": 52,
+      "pass": 51,
+      "fail": 1,
+      "skipped": 0,
+      "failures": [
+        "reservation requests reject malformed successes"
+      ]
+    },
+    {
+      "phase": "original",
+      "change": "omit-reservation-id",
+      "line": 36,
+      "tests": 52,
+      "pass": 52,
+      "fail": 0,
+      "skipped": 0,
+      "failures": []
+    },
+    {
+      "phase": "original",
+      "change": "omit-utc-format",
+      "line": 14,
+      "tests": 52,
+      "pass": 51,
+      "fail": 1,
+      "skipped": 0,
+      "failures": [
+        "reservation requests reject malformed successes"
+      ]
+    },
+    {
+      "phase": "original",
+      "change": "omit-delete-result-check",
+      "line": 45,
+      "tests": 52,
+      "pass": 51,
+      "fail": 1,
+      "skipped": 0,
+      "failures": [
+        "reservation requests reject malformed successes"
+      ]
+    },
+    {
+      "phase": "with-probes",
+      "change": "duration-plus-one",
+      "line": 31,
+      "tests": 54,
+      "pass": 52,
+      "fail": 2,
+      "skipped": 0,
+      "failures": [
+        "reserveRoom posts room ID and minutes with the CSRF token and returns the updated room",
+        "reserveRoom sends a 15-minute request unchanged"
+      ]
+    },
+    {
+      "phase": "with-probes",
+      "change": "duration-fixed-60",
+      "line": 31,
+      "tests": 54,
+      "pass": 53,
+      "fail": 1,
+      "skipped": 0,
+      "failures": [
+        "reserveRoom sends a 15-minute request unchanged"
+      ]
+    },
+    {
+      "phase": "with-probes",
+      "change": "omit-updated-room-id",
+      "line": 36,
+      "tests": 54,
+      "pass": 53,
+      "fail": 1,
+      "skipped": 0,
+      "failures": [
+        "reservation requests reject malformed successes"
+      ]
+    },
+    {
+      "phase": "with-probes",
+      "change": "omit-reservation-id",
+      "line": 36,
+      "tests": 54,
+      "pass": 53,
+      "fail": 1,
+      "skipped": 0,
+      "failures": [
+        "reserveRoom rejects a mismatched reservation even if the room matches"
+      ]
+    },
+    {
+      "phase": "with-probes",
+      "change": "omit-utc-format",
+      "line": 14,
+      "tests": 54,
+      "pass": 53,
+      "fail": 1,
+      "skipped": 0,
+      "failures": [
+        "reservation requests reject malformed successes"
+      ]
+    },
+    {
+      "phase": "with-probes",
+      "change": "omit-delete-result-check",
+      "line": 45,
+      "tests": 54,
+      "pass": 53,
+      "fail": 1,
+      "skipped": 0,
+      "failures": [
+        "reservation requests reject malformed successes"
+      ]
+    }
+  ],
+  "baseline": {
+    "tests": 52,
+    "pass": 52,
+    "fail": 0,
+    "skipped": 0,
+    "failures": []
+  },
+  "focused": {
+    "tests": 6,
+    "pass": 6,
+    "fail": 0,
+    "skipped": 0,
+    "failures": []
+  },
+  "original-control": {
+    "tests": 52,
+    "pass": 52,
+    "fail": 0,
+    "skipped": 0,
+    "failures": []
+  },
+  "with-probes-control": {
+    "tests": 54,
+    "pass": 54,
+    "fail": 0,
+    "skipped": 0,
+    "failures": []
+  }
+}

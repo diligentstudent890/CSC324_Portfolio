@@ -1,0 +1,57 @@
+TAP version 13
+# Subtest: getReservation reads the current reservation or null without sending a CSRF header
+ok 1 - getReservation reads the current reservation or null without sending a CSRF header
+  ---
+  duration_ms: 2.592208
+  type: 'test'
+  ...
+# Subtest: reserveRoom posts room ID and minutes with the CSRF token and returns the updated room
+ok 2 - reserveRoom posts room ID and minutes with the CSRF token and returns the updated room
+  ---
+  duration_ms: 0.491833
+  type: 'test'
+  ...
+# Subtest: endReservation sends the CSRF token and handles replies with or without a room
+ok 3 - endReservation sends the CSRF token and handles replies with or without a room
+  ---
+  duration_ms: 0.291709
+  type: 'test'
+  ...
+# Subtest: reservation requests preserve 401 status and error text
+ok 4 - reservation requests preserve 401 status and error text
+  ---
+  duration_ms: 0.519041
+  type: 'test'
+  ...
+# Subtest: reserveRoom preserves validation, missing room, and conflict errors
+ok 5 - reserveRoom preserves validation, missing room, and conflict errors
+  ---
+  duration_ms: 0.321458
+  type: 'test'
+  ...
+# Subtest: reservation requests reject malformed successes
+ok 6 - reservation requests reject malformed successes
+  ---
+  duration_ms: 0.39575
+  type: 'test'
+  ...
+1..6
+# tests 6
+# suites 0
+# pass 6
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 72.293667
+# start of coverage report
+# ------------------------------------------------------------------
+# file              | line % | branch % | funcs % | uncovered lines
+# ------------------------------------------------------------------
+# src               |        |          |         |
+#  lib              |        |          |         |
+#   reservations.js | 100.00 |    88.89 |  100.00 |
+# ------------------------------------------------------------------
+# all files         | 100.00 |    88.89 |  100.00 |
+# ------------------------------------------------------------------
+# end of coverage report
