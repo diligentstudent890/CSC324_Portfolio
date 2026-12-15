@@ -1,0 +1,43 @@
+RoomReserve | GitHub Actions
+repository = grinnell-csc324-fall-2026/room-reserve
+commit = de3e60bd38188dd84d4d7efd6f106c2a9fdfd72f
+event = push | main | 2026-12-08 UTC
+runs = 3/3 successful | jobs = 4/4 successful
+
+[Backend | .github/workflows/backend.yml]
+run = 48172650204 | job = 147854362685 | Python 3.13 | MySQL 8.4
+python -m coverage run --rcfile=backend/.coveragerc -m unittest discover -s backend/tests -v
+  193 tests | OK
+python -m coverage report --rcfile=backend/.coveragerc
+  backend/src | 703 statements | 0 missed | 144 branches | 0 partial | 100%
+  backend/.coveragerc:4-16 | branch = True | fail_under = 100
+  exclusions = backend/src/app.py:623 (__main__) | backend/src/email_verification.py:127 (pragma: no cover)
+bandit -r backend/src
+  0 issues
+mypy --config-file backend/mypy.ini
+  0 issues | strict | 2 files | backend/src/signup_rules.py, backend/src/email_verification.py
+ruff check backend
+  passed
+pip-audit -r backend/src/requirements.txt
+  0 known vulnerabilities reported
+
+[Frontend | .github/workflows/frontend.yml | frontend/]
+run = 48172650227
+npm ci && npm test && npm run build && npm audit --omit=dev
+  job = 147854363571 | Node 22.x | 52 passed | 0 failed | 0 skipped | build passed | 0 audit findings
+  job = 147854362957 | Node 24.x | 52 passed | 0 failed | 0 skipped | build passed | 0 audit findings
+  shared suite = node --test tests/*.test.js | coverage threshold = none
+
+[Sign-up code proofs | .github/workflows/verification.yml | backend/verification/]
+run = 48172650130 | job = 147854362279 | Lean 4.36.0
+lake build --wfail
+  passed
+leanprover/lean-action@v1 | leanchecker = true | leanchecker-args = SignupCodes
+  passed
+lake exe step_table > "$RUNNER_TEMP/step_table.json"
+diff -u step_table.json "$RUNNER_TEMP/step_table.json"
+  passed | 0 differences
+
+[Cross-check counts from source | backend/tests/test_verification.py:27-58]
+backend/verification/step_table.json | 198 rows
+Python decide() comparisons = 66 x 2 before expiry + 66 x 1 at expiry + 66 x 2 after expiry = 330

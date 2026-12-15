@@ -1,0 +1,82 @@
+{
+  "repository": "grinnell-csc324-fall-2026/room-reserve",
+  "revision": "de3e60bd38188dd84d4d7efd6f106c2a9fdfd72f",
+  "runBy": "Codex",
+  "date": "2026-12-15",
+  "environment": "Production frontend build, anonymous, Chrome 159, Playwright, 390 x 844 CSS pixels at 2x",
+  "source": "Local nine-room fixture in filter-rooms.json. No live room data.",
+  "inputs": [
+    "Fresh page, Noyce returns HTTP 503 after all three HSSC responses.",
+    "Retry with a 200 response from every building. Select Common Room.",
+    "Change N1120 from Open to Taken in NHSSC. Return HTTP 503 from Noyce after HSSC. Refresh.",
+    "Keep N1120 Taken. Restore Noyce. Press Refresh status, then All types."
+  ],
+  "steps": [
+    {
+      "name": "Initial load without Noyce",
+      "requests": {
+        "NHSSC": 200,
+        "AHSSC": 200,
+        "SHSSC": 200,
+        "Noyce": 503
+      },
+      "N1120": "Open",
+      "display": {
+        "message": "Could not load rooms",
+        "cards": 0
+      }
+    },
+    {
+      "name": "Full retry",
+      "requests": {
+        "AHSSC": 200,
+        "NHSSC": 200,
+        "SHSSC": 200,
+        "Noyce": 200
+      },
+      "N1120": "Open",
+      "unfiltered": "6 open",
+      "display": {
+        "label": "View room N1120, NHSSC, 1st floor, Open",
+        "open": "1 open",
+        "badge": "Connected",
+        "banner": []
+      }
+    },
+    {
+      "name": "N1120 changes, Noyce fails",
+      "requests": {
+        "NHSSC": 200,
+        "AHSSC": 200,
+        "SHSSC": 200,
+        "Noyce": 503
+      },
+      "N1120": "Taken",
+      "display": {
+        "label": "View room N1120, NHSSC, 1st floor, Open",
+        "open": "1 open",
+        "badge": "Offline",
+        "banner": [
+          "Room availability could not be refreshed. Showing the last fetched room statuses."
+        ]
+      }
+    },
+    {
+      "name": "Noyce recovers",
+      "requests": {
+        "AHSSC": 200,
+        "NHSSC": 200,
+        "SHSSC": 200,
+        "Noyce": 200
+      },
+      "N1120": "Taken",
+      "display": {
+        "label": "View room N1120, NHSSC, 1st floor, Taken",
+        "open": "0 open",
+        "badge": "Connected",
+        "banner": []
+      },
+      "unfiltered": "5 open"
+    }
+  ]
+}

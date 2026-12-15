@@ -164,6 +164,11 @@
         {
           "slug": "medium-scale-architecture",
           "title": "Medium-scale architecture"
+        },
+        {
+          "slug": "quality",
+          "title": "Quality",
+          "section": "competencies"
         }
       ]
     },
@@ -417,6 +422,11 @@
           "slug": "user-interface-design",
           "title": "User interface design",
           "section": "competencies"
+        },
+        {
+          "slug": "quality",
+          "title": "Quality",
+          "section": "competencies"
         }
       ]
     },
@@ -648,6 +658,11 @@
         {
           "slug": "medium-scale-architecture",
           "title": "Medium-scale architecture"
+        },
+        {
+          "slug": "quality",
+          "title": "Quality",
+          "section": "competencies"
         }
       ]
     },
@@ -831,6 +846,11 @@
         {
           "slug": "code-cleanliness",
           "title": "Code cleanliness",
+          "section": "competencies"
+        },
+        {
+          "slug": "quality",
+          "title": "Quality",
           "section": "competencies"
         }
       ]
@@ -1261,6 +1281,11 @@
         {
           "slug": "medium-scale-abstraction",
           "title": "Medium-scale abstraction"
+        },
+        {
+          "slug": "quality",
+          "title": "Quality",
+          "section": "competencies"
         }
       ]
     },
@@ -1332,6 +1357,11 @@
           "slug": "advanced-testing-strategies",
           "title": "Advanced testing strategies",
           "section": "competencies"
+        },
+        {
+          "slug": "quality",
+          "title": "Quality",
+          "section": "competencies"
         }
       ]
     },
@@ -1380,6 +1410,11 @@
         {
           "slug": "code-cleanliness",
           "title": "Code cleanliness",
+          "section": "competencies"
+        },
+        {
+          "slug": "quality",
+          "title": "Quality",
           "section": "competencies"
         }
       ]
@@ -1466,6 +1501,11 @@
         {
           "slug": "testing-infrastructure",
           "title": "Testing infrastructure"
+        },
+        {
+          "slug": "quality",
+          "title": "Quality",
+          "section": "competencies"
         }
       ]
     },
@@ -1678,6 +1718,11 @@
           "slug": "advanced-testing-strategies",
           "title": "Advanced testing strategies",
           "section": "competencies"
+        },
+        {
+          "slug": "quality",
+          "title": "Quality",
+          "section": "competencies"
         }
       ]
     },
@@ -1745,6 +1790,11 @@
         {
           "slug": "user-interface-design",
           "title": "User interface design",
+          "section": "competencies"
+        },
+        {
+          "slug": "quality",
+          "title": "Quality",
           "section": "competencies"
         }
       ]
@@ -1819,6 +1869,11 @@
         {
           "slug": "testing-infrastructure",
           "title": "Testing infrastructure"
+        },
+        {
+          "slug": "quality",
+          "title": "Quality",
+          "section": "competencies"
         }
       ]
     },
@@ -3699,6 +3754,634 @@
         {
           "slug": "user-interface-design",
           "title": "User interface design",
+          "section": "competencies"
+        }
+      ]
+    },
+    {
+      "id": "quality-claim",
+      "kind": "Code and documentation",
+      "title": "reservations.py · lines 80–97",
+      "origin": "https://github.com/grinnell-csc324-fall-2026/room-reserve/blob/de3e60bd38188dd84d4d7efd6f106c2a9fdfd72f/backend/src/reservations.py#L80-L97",
+      "facts": [
+        {
+          "label": "File",
+          "value": "backend/src/reservations.py"
+        },
+        {
+          "label": "Revision",
+          "value": "de3e60bd38188dd84d4d7efd6f106c2a9fdfd72f"
+        }
+      ],
+      "first": 80,
+      "lines": [
+        "def create(account_id, room_id, ends_at):",
+        "    \"\"\"Claim a room for this account. Returns False if the database refused it,",
+        "    which means someone else holds the room (or it is not Open any more), or",
+        "    this account already holds a room.\"\"\"",
+        "    try:",
+        "        with engine.begin() as conn:",
+        "            claimed = conn.execute(",
+        "                update(room)",
+        "                .where(",
+        "                    (room.c.room_id == room_id)",
+        "                    & (room.c.status == \"Open\")",
+        "                    & room.c.user_reserved.is_(None)",
+        "                )",
+        "                .values(user_reserved=account_id, reserved_until=ends_at)",
+        "            ).rowcount",
+        "        return claimed == 1  # 0 rows changed: someone got there first",
+        "    except IntegrityError:  # the unique rule: this account already holds a room",
+        "        return False"
+      ],
+      "citedIn": [
+        {
+          "slug": "quality",
+          "title": "Quality",
+          "section": "competencies"
+        }
+      ]
+    },
+    {
+      "id": "quality-one-room",
+      "kind": "Code and documentation",
+      "title": "migrate.py · lines 55–65",
+      "origin": "https://github.com/grinnell-csc324-fall-2026/room-reserve/blob/de3e60bd38188dd84d4d7efd6f106c2a9fdfd72f/db/src/migrate.py#L55-L65",
+      "facts": [
+        {
+          "label": "File",
+          "value": "db/src/migrate.py"
+        },
+        {
+          "label": "Revision",
+          "value": "de3e60bd38188dd84d4d7efd6f106c2a9fdfd72f"
+        }
+      ],
+      "first": 55,
+      "lines": [
+        "    room_id = Column(Integer, primary_key=True)",
+        "    building = Column(String(255), nullable=False)",
+        "    room_number = Column(String(50), unique=True, nullable=False)",
+        "    floor = Column(Integer, nullable=False)",
+        "    type = Column(String(50), nullable=False)",
+        "    status = Column(String(50), nullable=False)",
+        "    # Who is holding this room right now (empty if nobody). unique: one person",
+        "    # can hold only one room at a time; the database itself enforces it.",
+        "    user_reserved = Column(Integer, ForeignKey(\"user.user_id\"), unique=True, default=None)",
+        "    # When that reservation ends (empty if nobody is holding the room).",
+        "    reserved_until = Column(DateTime, default=None)"
+      ],
+      "citedIn": [
+        {
+          "slug": "quality",
+          "title": "Quality",
+          "section": "competencies"
+        }
+      ]
+    },
+    {
+      "id": "quality-stale-read",
+      "kind": "Code and documentation",
+      "title": "test_app.py · lines 1719–1730",
+      "origin": "https://github.com/grinnell-csc324-fall-2026/room-reserve/blob/de3e60bd38188dd84d4d7efd6f106c2a9fdfd72f/backend/tests/test_app.py#L1719-L1730",
+      "facts": [
+        {
+          "label": "File",
+          "value": "backend/tests/test_app.py"
+        },
+        {
+          "label": "Revision",
+          "value": "de3e60bd38188dd84d4d7efd6f106c2a9fdfd72f"
+        }
+      ],
+      "first": 1719,
+      "lines": [
+        "    def test_two_people_reserving_at_the_same_instant_cannot_both_win(self):",
+        "        \"\"\"Two requests for the same room arrive together; both pass the \"is it",
+        "        Open?\" check before either saves. Asset: the room. The database's",
+        "        one-reservation-per-room rule refuses the second.\"\"\"",
+        "        alice, bobby = self.person(\"alice\"), self.person(\"bobby\")",
+        "        self.reserve(alice, room_id=1)",
+        "        open_room = dict(self.get_json(\"/api/rooms/1\")[1], status=\"Open\")  # bobby's stale view",
+        "        abstract_queries = sys.modules[\"abstractQueries\"].AbstractQueries",
+        "        with mock.patch.object(abstract_queries, \"get_room\", return_value=open_room):",
+        "            response = self.reserve(bobby, room_id=1)",
+        "        self.assert_json_error(response, 409, \"That room was just reserved by someone else\")",
+        "        self.assertEqual(self.mine(alice)[\"room_id\"], 1)"
+      ],
+      "citedIn": [
+        {
+          "slug": "quality",
+          "title": "Quality",
+          "section": "competencies"
+        }
+      ]
+    },
+    {
+      "id": "quality-counts",
+      "kind": "Code and documentation",
+      "title": "api.test.js · lines 184–207",
+      "origin": "https://github.com/grinnell-csc324-fall-2026/room-reserve/blob/de3e60bd38188dd84d4d7efd6f106c2a9fdfd72f/frontend/tests/api.test.js#L184-L207",
+      "facts": [
+        {
+          "label": "File",
+          "value": "frontend/tests/api.test.js"
+        },
+        {
+          "label": "Revision",
+          "value": "de3e60bd38188dd84d4d7efd6f106c2a9fdfd72f"
+        }
+      ],
+      "first": 184,
+      "lines": [
+        "test('drifting building counters do not prevent loading authoritative room rows', async (t) => {",
+        "  replaceFetch(t, async (path) =>",
+        "    jsonResponse(",
+        "      path === '/api/buildings'",
+        "        ? [{ name: 'NHSSC', room_count: 999, open_count: -2 }]",
+        "        : [northCommon],",
+        "    ),",
+        "  );",
+        "",
+        "  const result = await loadCampus();",
+        "",
+        "  assert.deepEqual(result.buildings, [{ name: 'HSSC', room_count: 1, open_count: 1 }]);",
+        "  assert.deepEqual(result.rooms, [northCommon]);",
+        "});",
+        "",
+        "test('HTTP failures reject instead of substituting inventory', async (t) => {",
+        "  replaceFetch(t, async () => ({ ok: false, status: 503 }));",
+        "",
+        "  await assert.rejects(loadCampus(), (error) => {",
+        "    assert.match(error.message, /Could not load room availability/);",
+        "    assert.match(error.cause.message, /503/);",
+        "    return true;",
+        "  });",
+        "});"
+      ],
+      "citedIn": [
+        {
+          "slug": "quality",
+          "title": "Quality",
+          "section": "competencies"
+        }
+      ]
+    },
+    {
+      "id": "quality-refresh",
+      "kind": "Code and documentation",
+      "title": "useCampus.js · lines 18–53",
+      "origin": "https://github.com/grinnell-csc324-fall-2026/room-reserve/blob/de3e60bd38188dd84d4d7efd6f106c2a9fdfd72f/frontend/src/lib/useCampus.js#L18-L53",
+      "facts": [
+        {
+          "label": "File",
+          "value": "frontend/src/lib/useCampus.js"
+        },
+        {
+          "label": "Revision",
+          "value": "de3e60bd38188dd84d4d7efd6f106c2a9fdfd72f"
+        }
+      ],
+      "first": 18,
+      "lines": [
+        "  const refresh = useCallback(async () => {",
+        "    requestRef.current?.abort();",
+        "    const controller = new AbortController();",
+        "    requestRef.current = controller;",
+        "    const generation = ++generationRef.current;",
+        "    const current = () =>",
+        "      mountedRef.current && !controller.signal.aborted && generation === generationRef.current;",
+        "    setRefreshing(true);",
+        "",
+        "    try {",
+        "      const result = await loadCampus({ signal: controller.signal });",
+        "      if (!current()) return null;",
+        "      campusRef.current = result;",
+        "      setCampus(result);",
+        "      setStale(false);",
+        "      setLastUpdated(Date.now());",
+        "      setError('');",
+        "      return result;",
+        "    } catch (failure) {",
+        "      if (current()) {",
+        "        const hasSnapshot = campusRef.current.source === 'api';",
+        "        setStale(hasSnapshot);",
+        "        setError(",
+        "          hasSnapshot",
+        "            ? 'Room availability could not be refreshed. Showing the last fetched room statuses.'",
+        "            : failure.message,",
+        "        );",
+        "      }",
+        "      return null;",
+        "    } finally {",
+        "      if (current()) {",
+        "        setLoading(false);",
+        "        setRefreshing(false);",
+        "      }",
+        "    }",
+        "  }, []);"
+      ],
+      "citedIn": [
+        {
+          "slug": "quality",
+          "title": "Quality",
+          "section": "competencies"
+        }
+      ]
+    },
+    {
+      "id": "quality-local-checks",
+      "kind": "Code and documentation",
+      "title": "check.sh · lines 41–67",
+      "origin": "https://github.com/grinnell-csc324-fall-2026/room-reserve/blob/de3e60bd38188dd84d4d7efd6f106c2a9fdfd72f/backend/check.sh#L41-L67",
+      "facts": [
+        {
+          "label": "File",
+          "value": "backend/check.sh"
+        },
+        {
+          "label": "Revision",
+          "value": "de3e60bd38188dd84d4d7efd6f106c2a9fdfd72f"
+        }
+      ],
+      "first": 41,
+      "lines": [
+        "step \"Tests\" \"$venv/python\" -m coverage run --rcfile=backend/.coveragerc -m unittest discover -s backend/tests",
+        "step \"Coverage (must be 100%)\" \"$venv/python\" -m coverage report --rcfile=backend/.coveragerc",
+        "step \"Security scan (bandit)\" \"$venv/bandit\" -q -r backend/src",
+        "step \"Type check (mypy --strict)\" \"$venv/mypy\" --config-file backend/mypy.ini",
+        "step \"Lint (ruff)\" \"$venv/ruff\" check backend",
+        "step \"Known vulnerabilities (pip-audit)\" \"$venv/pip-audit\" -r backend/src/requirements.txt",
+        "",
+        "# elan, Lean's installer, puts lake in ~/.elan/bin, which may not be on PATH.",
+        "PATH=\"$HOME/.elan/bin:$PATH\"",
+        "if command -v lake > /dev/null; then",
+        "    step \"Proofs build (Lean)\" lean_build",
+        "    step \"Proofs re-checked (leanchecker)\" lean_recheck",
+        "    step \"step_table.json is up to date\" lean_table",
+        "else",
+        "    skipped=\"",
+        "  - the Lean proofs (Lean is not installed; see backend/VERIFICATION.md)\"",
+        "fi",
+        "",
+        "echo",
+        "if [ -n \"$skipped\" ]; then",
+        "    echo \"Skipped:$skipped\"",
+        "fi",
+        "if [ -n \"$failed\" ]; then",
+        "    echo \"FAILED:$failed\"",
+        "    exit 1",
+        "fi",
+        "echo \"All checks passed.\""
+      ],
+      "citedIn": [
+        {
+          "slug": "quality",
+          "title": "Quality",
+          "section": "competencies"
+        }
+      ]
+    },
+    {
+      "id": "quality-coverage",
+      "kind": "Code and documentation",
+      "title": ".coveragerc · lines 1–16",
+      "origin": "https://github.com/grinnell-csc324-fall-2026/room-reserve/blob/de3e60bd38188dd84d4d7efd6f106c2a9fdfd72f/backend/.coveragerc#L1-L16",
+      "facts": [
+        {
+          "label": "File",
+          "value": "backend/.coveragerc"
+        },
+        {
+          "label": "Revision",
+          "value": "de3e60bd38188dd84d4d7efd6f106c2a9fdfd72f"
+        }
+      ],
+      "first": 1,
+      "lines": [
+        "# Settings for the coverage tool (run from the repo root, see .github/workflows/backend.yml).",
+        "[run]",
+        "# Measure only our backend code, not the tests or the libraries.",
+        "source = backend/src",
+        "# Keep coverage's data file inside backend/ (ignored by backend/.gitignore).",
+        "data_file = backend/.coverage",
+        "branch = True",
+        "",
+        "[report]",
+        "show_missing = True",
+        "# The CI build fails if coverage drops below this.",
+        "fail_under = 100",
+        "exclude_lines =",
+        "    pragma: no cover",
+        "    # The block that starts the real server is run by hand, not by tests.",
+        "    if __name__ == .__main__.:"
+      ],
+      "citedIn": [
+        {
+          "slug": "quality",
+          "title": "Quality",
+          "section": "competencies"
+        }
+      ]
+    },
+    {
+      "id": "quality-proof",
+      "kind": "Code and documentation",
+      "title": "verification.yml · lines 20–41",
+      "origin": "https://github.com/grinnell-csc324-fall-2026/room-reserve/blob/de3e60bd38188dd84d4d7efd6f106c2a9fdfd72f/.github/workflows/verification.yml#L20-L41",
+      "facts": [
+        {
+          "label": "File",
+          "value": ".github/workflows/verification.yml"
+        },
+        {
+          "label": "Revision",
+          "value": "de3e60bd38188dd84d4d7efd6f106c2a9fdfd72f"
+        }
+      ],
+      "first": 20,
+      "lines": [
+        "      # Installs the Lean version named in backend/verification/lean-toolchain",
+        "      # and builds the proofs. --wfail turns every warning into an error, so an",
+        "      # unfinished proof (`sorry`, which Lean only warns about) fails the build.",
+        "      # leanchecker then re-checks every proof a second time, replaying it",
+        "      # through Lean's kernel on its own, outside the build.",
+        "      - uses: leanprover/lean-action@v1",
+        "        with:",
+        "          lake-package-directory: backend/verification",
+        "          build-args: \"--wfail\"",
+        "          test: false",
+        "          lint: false",
+        "          leanchecker: true",
+        "          leanchecker-args: \"SignupCodes\"",
+        "",
+        "      # step_table.json is the table of decide() that Lean prints and the Python",
+        "      # tests compare the real decide() with. This fails if the saved file is not",
+        "      # exactly what the current Lean model prints.",
+        "      - name: Check step_table.json is up to date",
+        "        working-directory: backend/verification",
+        "        run: |",
+        "          lake exe step_table > \"$RUNNER_TEMP/step_table.json\"",
+        "          diff -u step_table.json \"$RUNNER_TEMP/step_table.json\""
+      ],
+      "citedIn": [
+        {
+          "slug": "quality",
+          "title": "Quality",
+          "section": "competencies"
+        }
+      ]
+    },
+    {
+      "id": "quality-model-check",
+      "kind": "Code and documentation",
+      "title": "test_verification.py · lines 27–58",
+      "origin": "https://github.com/grinnell-csc324-fall-2026/room-reserve/blob/de3e60bd38188dd84d4d7efd6f106c2a9fdfd72f/backend/tests/test_verification.py#L27-L58",
+      "facts": [
+        {
+          "label": "File",
+          "value": "backend/tests/test_verification.py"
+        },
+        {
+          "label": "Revision",
+          "value": "de3e60bd38188dd84d4d7efd6f106c2a9fdfd72f"
+        }
+      ],
+      "first": 27,
+      "lines": [
+        "# The table's three times, as real times: 1 microsecond and 1 second either side",
+        "# of the expiry time, and the expiry time itself.",
+        "TIMES = {",
+        "    \"before expiry\": [EXPIRES - timedelta(seconds=1), EXPIRES - timedelta(microseconds=1)],",
+        "    \"at expiry\": [EXPIRES],",
+        "    \"after expiry\": [EXPIRES + timedelta(microseconds=1), EXPIRES + timedelta(seconds=1)],",
+        "}",
+        "",
+        "",
+        "class StepTableTests(unittest.TestCase):",
+        "    \"\"\"decide() is the function the Lean model copies. If the two ever disagree,",
+        "    the proofs are about the wrong function, and this test fails.\"\"\"",
+        "",
+        "    def setUp(self):",
+        "        self.rows = json.loads(TABLE.read_text())",
+        "",
+        "    def test_decide_matches_the_lean_model_on_every_row(self):",
+        "        for row in self.rows:",
+        "            waiting = None",
+        "            if row[\"waiting\"] is not None:",
+        "                waiting = Waiting(EXPIRES, row[\"waiting\"][\"wrong_tries\"])",
+        "            for now in TIMES[row[\"now\"]]:",
+        "                with self.subTest(row=row, now=now):",
+        "                    action = decide(waiting, now, row[\"code_matches\"], row[\"tries_allowed\"])",
+        "                    self.assertEqual(action.value, row[\"action\"])",
+        "",
+        "    def test_the_table_has_every_case(self):",
+        "        # For tries_allowed n from 1 to 6: no sign-up, or wrong_tries 0..n",
+        "        # (n + 2 options), at 3 times, with a right or wrong code. CI also checks",
+        "        # the file is exactly what Lean prints; this catches a cut-off file locally.",
+        "        self.assertEqual(len(self.rows), sum((n + 2) * 3 * 2 for n in range(1, 7)))",
+        "        self.assertEqual({row[\"action\"] for row in self.rows}, {action.value for action in Action})"
+      ],
+      "citedIn": [
+        {
+          "slug": "quality",
+          "title": "Quality",
+          "section": "competencies"
+        }
+      ]
+    },
+    {
+      "id": "quality-booking-route",
+      "kind": "Code and documentation",
+      "title": "app.py · lines 344–357",
+      "origin": "https://github.com/grinnell-csc324-fall-2026/room-reserve/blob/de3e60bd38188dd84d4d7efd6f106c2a9fdfd72f/backend/src/app.py#L344-L357",
+      "facts": [
+        {
+          "label": "File",
+          "value": "backend/src/app.py"
+        },
+        {
+          "label": "Revision",
+          "value": "de3e60bd38188dd84d4d7efd6f106c2a9fdfd72f"
+        }
+      ],
+      "first": 344,
+      "lines": [
+        "    if not room:",
+        "        return json_error(\"Room not found\", 404)",
+        "    account_id = current_account_id()",
+        "    if reservations.for_account(account_id):",
+        "        return json_error(\"You already have a room reserved. End it first.\", 409)",
+        "    if room[\"status\"] != \"Open\":",
+        "        return json_error(\"That room is not open\", 409)",
+        "    # The database has the final say (see reservations.py): if someone else",
+        "    # grabbed the room a moment ago, create() returns False.",
+        "    ends_at = reservations.now() + timedelta(minutes=minutes)",
+        "    if not reservations.create(account_id, room_id, ends_at):",
+        "        return json_error(\"That room was just reserved by someone else\", 409)",
+        "    rooms().update_status(room_id, \"Taken\")",
+        "    return my_reservation_reply(201, rooms().get_room(room_id))"
+      ],
+      "citedIn": [
+        {
+          "slug": "quality",
+          "title": "Quality",
+          "section": "competencies"
+        }
+      ]
+    },
+    {
+      "id": "quality-room-counter",
+      "kind": "Code and documentation",
+      "title": "abstractQueries.py · lines 133–160",
+      "origin": "https://github.com/grinnell-csc324-fall-2026/room-reserve/blob/de3e60bd38188dd84d4d7efd6f106c2a9fdfd72f/db/src/abstractQueries.py#L133-L160",
+      "facts": [
+        {
+          "label": "File",
+          "value": "db/src/abstractQueries.py"
+        },
+        {
+          "label": "Revision",
+          "value": "de3e60bd38188dd84d4d7efd6f106c2a9fdfd72f"
+        }
+      ],
+      "first": 133,
+      "lines": [
+        "    def update_status(self, room_id, new_status):",
+        "        if new_status not in self.VALID_STATUSES:",
+        "            raise ValueError(f\"Invalid status {new_status!r}\")",
+        "        try:",
+        "            self.cursor.execute(",
+        "                \"SELECT building, status FROM room WHERE room_id = %s\", (room_id,))",
+        "            room = self.cursor.fetchone()",
+        "            if room is None:",
+        "                raise ValueError(f\"No room with id {room_id}\")",
+        "",
+        "            old_status = room[\"status\"]",
+        "            self.cursor.execute(",
+        "                \"UPDATE room SET status = %s WHERE room_id = %s\", (new_status, room_id))",
+        "",
+        "            if old_status != \"Open\" and new_status == \"Open\":",
+        "                change = 1",
+        "            elif old_status == \"Open\" and new_status != \"Open\":",
+        "                change = -1",
+        "            else:",
+        "                change = 0",
+        "            if change:",
+        "                self.cursor.execute(",
+        "                    \"UPDATE building SET open_count = open_count + %s WHERE name = %s\",",
+        "                    (change, room[\"building\"]))",
+        "            self.conn.commit()",
+        "        except Exception:",
+        "            self.conn.rollback()",
+        "            raise"
+      ],
+      "citedIn": [
+        {
+          "slug": "quality",
+          "title": "Quality",
+          "section": "competencies"
+        }
+      ]
+    },
+    {
+      "id": "quality-saved-read",
+      "kind": "Code and documentation",
+      "title": "App.jsx · lines 266–287",
+      "origin": "https://github.com/grinnell-csc324-fall-2026/room-reserve/blob/de3e60bd38188dd84d4d7efd6f106c2a9fdfd72f/frontend/src/App.jsx#L266-L287",
+      "facts": [
+        {
+          "label": "File",
+          "value": "frontend/src/App.jsx"
+        },
+        {
+          "label": "Revision",
+          "value": "de3e60bd38188dd84d4d7efd6f106c2a9fdfd72f"
+        }
+      ],
+      "first": 266,
+      "lines": [
+        "  useEffect(() => {",
+        "    if (!account) return;",
+        "    const controller = new AbortController();",
+        "    accountRequests.current = controller;",
+        "    const { signal } = controller;",
+        "    getSavedRoomIds({ signal })",
+        "      .then((roomIds) => {",
+        "        if (!signal.aborted) setSavedRoomIds(roomIds);",
+        "      })",
+        "      .catch((error) => {",
+        "        if (signal.aborted) return;",
+        "        if (error.status === 401) handleExpiry();",
+        "        else {",
+        "          setSavedRoomIds([]);",
+        "          setToast({ message: error.message, error: true });",
+        "        }",
+        "      });",
+        "    return () => {",
+        "      controller.abort();",
+        "      if (accountRequests.current === controller) accountRequests.current = null;",
+        "    };",
+        "  }, [account, handleExpiry]);"
+      ],
+      "citedIn": [
+        {
+          "slug": "quality",
+          "title": "Quality",
+          "section": "competencies"
+        }
+      ]
+    },
+    {
+      "id": "quality-saved-write",
+      "kind": "Code and documentation",
+      "title": "App.jsx · lines 414–441",
+      "origin": "https://github.com/grinnell-csc324-fall-2026/room-reserve/blob/de3e60bd38188dd84d4d7efd6f106c2a9fdfd72f/frontend/src/App.jsx#L414-L441",
+      "facts": [
+        {
+          "label": "File",
+          "value": "frontend/src/App.jsx"
+        },
+        {
+          "label": "Revision",
+          "value": "de3e60bd38188dd84d4d7efd6f106c2a9fdfd72f"
+        }
+      ],
+      "first": 414,
+      "lines": [
+        "  const toggleSave = async (room) => {",
+        "    if (!account) {",
+        "      openAccount('Log in to save rooms.');",
+        "      return;",
+        "    }",
+        "",
+        "    const signal = accountRequests.current?.signal;",
+        "    if (!signal || signal.aborted || savePending) return;",
+        "    const wasSaved = saved.includes(room.room_id);",
+        "    setSaving(true);",
+        "    try {",
+        "      const updateSaved = wasSaved ? unsaveRoom : saveRoom;",
+        "      const roomIds = await updateSaved(room.room_id, { signal });",
+        "      if (signal.aborted) return;",
+        "      setSavedRoomIds(roomIds);",
+        "      setToast({",
+        "        message: wasSaved",
+        "          ? `Room ${room.room_number} removed from saved.`",
+        "          : `Room ${room.room_number} saved.`,",
+        "      });",
+        "    } catch (error) {",
+        "      if (signal.aborted) return;",
+        "      if (error.status === 401) handleExpiry();",
+        "      else setToast({ message: error.message, error: true });",
+        "    } finally {",
+        "      if (!signal.aborted) setSaving(false);",
+        "    }",
+        "  };"
+      ],
+      "citedIn": [
+        {
+          "slug": "quality",
+          "title": "Quality",
           "section": "competencies"
         }
       ]
