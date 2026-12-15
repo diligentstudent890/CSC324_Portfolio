@@ -1,0 +1,33 @@
+Room Reserve · de3e60bd38188dd84d4d7efd6f106c2a9fdfd72f
+Frontend · Node v25.9.0 · Codex · 2026-12-15
+Temporary copy with deadlines.test.mjs added to tests/.
+$ node --test --test-reporter=tap tests/deadlines.test.mjs
+
+TAP version 13
+# Subtest: inventory only expires at its configured deadline
+ok 1 - inventory only expires at its configured deadline
+  ---
+  duration_ms: 1.536125
+  type: 'test'
+  ...
+# Subtest: registration only expires at its configured deadline
+ok 2 - registration only expires at its configured deadline
+  ---
+  duration_ms: 0.978209
+  type: 'test'
+  ...
+# Subtest: the deadline does not abort work after a successful reply
+ok 3 - the deadline does not abort work after a successful reply
+  ---
+  duration_ms: 0.14975
+  type: 'test'
+  ...
+1..3
+# tests 3
+# suites 0
+# pass 3
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 104.293666

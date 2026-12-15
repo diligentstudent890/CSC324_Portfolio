@@ -1,7 +1,7 @@
 +++
 title = "Advanced testing strategies"
 category = "Verification"
-weight = 2
+weight = 4
 +++
 
 ## Would the tests catch a hard-coded hour?
@@ -62,7 +62,7 @@ test('reserveRoom rejects a mismatched reservation even if the room matches', as
 
 **Control with both additions** · 54 of 54 passed on unchanged code. These two tests ran in temporary copies only. The six changes were handpicked for this client, so the result applies to those six cases.
 
-**Where to reuse this check** · For a future extension feature, vary the minutes independently of the room ID and check that the request carries both values through. A simulated `409` can verify that the client preserves the server’s status and message. Determining which of two simultaneous bookings succeeds requires two sessions against the backend.
+**Where I would reuse this check** · My first example tested the most ordinary booking, an hour. It also made the input indistinguishable from a plausible default. For a future extension feature, I would keep the same room and vary the minutes, then keep the same duration and vary the room ID. Each failure would tell me which part of the request the client had lost. A simulated `409` can verify that the client preserves the server’s status and message. Determining which of two simultaneous bookings succeeds requires two sessions against the backend.
 
 ## Project evidence
 

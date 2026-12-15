@@ -10,6 +10,12 @@ I specified how students reserve rooms, which controls only admins can use, and 
 
 > Refresh availability and the current reservation at expiry. Reconcile conflicts and server-side resets through the existing inventory refresh flow. — [My notes on PR #23](../../evidence/index.html#pr-23)
 
+## Why I put the lifecycle in a hook
+
+A booking can end from the room sheet, from the list or simply because time ran out. If each control kept its own idea of the current reservation, I would have to remember to update every copy after every action. I wanted each screen to ask the same three questions. What room do I have, is a change in progress, and can I reserve or end it?
+
+The useful part of `useReservation` is what the caller can leave out. Both public operations pass a function to `mutate`. The hook cancels an older read, marks the session busy immediately and checks that the session is still active before applying a reply. The immediate flag matters because two taps can arrive before React redraws a disabled button. I kept the [room-specific conflict message](../../evidence/index.html#booking-conflict) in `App.jsx`, where the selected room is known. A conflict triggers a fresh read of both the list and the booking.
+
 **Shared request handler** · [`frontend/src/lib/useReservation.js`, lines 74–94](../../evidence/index.html#frontend-src-lib-usereservation-js-de3e60b-l61-105)
 
 ```js

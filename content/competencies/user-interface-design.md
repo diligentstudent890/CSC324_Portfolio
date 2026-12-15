@@ -1,7 +1,7 @@
 +++
 title = "User interface design"
 category = "Design"
-weight = 3
+weight = 6
 +++
 
 ## Finding a common room in one tap
@@ -50,7 +50,9 @@ onClick={() => setFilters({ ...filters, type })}
 
 **Mobile navigation** · The bottom bar follows [Apple’s guidance on tab bars](https://developer.apple.com/design/human-interface-guidelines/tab-bars) for navigation between top-level views. [Rooms, Saved and Map](../../evidence/index.html#frontend-src-components-liquidglassnav-jsx-de3e60b-l4-8) are stable destinations with short labels and icons. Refresh stays beside the results because it acts on the current view. The [slide gesture](../../evidence/index.html#tab-preview) previews a destination and commits on release inside the bar. A [tap or keyboard activation](../../evidence/index.html#tab-buttons) reaches the same destination [without dragging](https://www.w3.org/WAI/WCAG22/Understanding/dragging-movements.html).
 
-**Keyboard check** · The map-to-list transition worked. The reverse path from a room dialog exposed a separate issue. In three runs, Escape closed the dialog and left focus on the document body. The next Tab went to search. A regression test for the fix should expect focus back on the room that opened the dialog. [Recorded focus sequence](../../evidence/files/room-navigation.json)
+I kept ordinary taps because sliding has a discovery cost. Someone who never tries the gesture can still see all three destinations. Someone who starts sliding toward the wrong tab can move back or release outside the bar. That is why I treated the moving highlight as a preview and delayed navigation until release.
+
+**Keyboard check** · The map-to-list transition worked. The reverse path from a room dialog exposed a separate issue. In three runs, Escape closed the dialog and left focus on the document body. The next Tab reached search in two runs and left focus on the document body in the third. A regression test for the fix should expect focus back on the room that opened the dialog. [Recorded focus sequence](../../evidence/files/room-navigation.json)
 
 ## Project evidence
 

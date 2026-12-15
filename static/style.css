@@ -51,3 +51,17 @@ footer { border-top: 1px solid #cbd4c8; padding-block: 1.25rem; }
 .screen-pair a { display: block; }
 .screen-pair img { border-radius: .75rem; }
 .screen-pair figcaption { margin-top: .6rem; }
+
+.hero-byline { display: flex; flex-wrap: wrap; align-items: baseline; gap: .75rem 1.5rem; }
+.hero-byline .byline { margin: 0; }
+.hero-byline a { color: #c9e8a4; text-underline-offset: .22em; }
+.hero-byline a:focus-visible { outline-color: #c9e8a4; }
+.risk-register { border-block-start: 1px solid #b5c7bd; }
+.risk-register details { border-block-end: 1px solid #b5c7bd; }
+.risk-register summary { cursor: pointer; padding-block: .9rem; font-weight: 650; }
+.risk-register summary:focus-visible { outline: 3px solid #9b4b15; outline-offset: 2px; }
+.risk-register summary span { color: #40554b; font-weight: 400; }
+.risk-register dl { margin: 0 0 1rem; }
+.risk-register dt { background: #e7efdf; padding: .6rem .85rem; font-weight: 650; }
+.risk-register dd { margin: 0; padding: .7rem .85rem; }
+.risk-register p { margin: .35rem 0 .65rem; }

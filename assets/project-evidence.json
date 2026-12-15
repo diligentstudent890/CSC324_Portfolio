@@ -169,6 +169,11 @@
           "slug": "quality",
           "title": "Quality",
           "section": "competencies"
+        },
+        {
+          "slug": "domain-specific-architecture",
+          "title": "Domain-specific architecture",
+          "section": "competencies"
         }
       ]
     },
@@ -427,6 +432,26 @@
           "slug": "quality",
           "title": "Quality",
           "section": "competencies"
+        },
+        {
+          "slug": "accessible-design",
+          "title": "Accessible design",
+          "section": "competencies"
+        },
+        {
+          "slug": "domain-specific-architecture",
+          "title": "Domain-specific architecture",
+          "section": "competencies"
+        },
+        {
+          "slug": "security",
+          "title": "Security",
+          "section": "competencies"
+        },
+        {
+          "slug": "testing-technologies",
+          "title": "Testing technologies",
+          "section": "competencies"
         }
       ]
     },
@@ -662,6 +687,11 @@
         {
           "slug": "quality",
           "title": "Quality",
+          "section": "competencies"
+        },
+        {
+          "slug": "domain-specific-architecture",
+          "title": "Domain-specific architecture",
           "section": "competencies"
         }
       ]
@@ -1286,6 +1316,11 @@
           "slug": "quality",
           "title": "Quality",
           "section": "competencies"
+        },
+        {
+          "slug": "testing-technologies",
+          "title": "Testing technologies",
+          "section": "competencies"
         }
       ]
     },
@@ -1362,6 +1397,11 @@
           "slug": "quality",
           "title": "Quality",
           "section": "competencies"
+        },
+        {
+          "slug": "security",
+          "title": "Security",
+          "section": "competencies"
         }
       ]
     },
@@ -1416,6 +1456,11 @@
           "slug": "quality",
           "title": "Quality",
           "section": "competencies"
+        },
+        {
+          "slug": "security",
+          "title": "Security",
+          "section": "competencies"
         }
       ]
     },
@@ -1447,6 +1492,10 @@
         {
           "slug": "testing-strategies",
           "title": "Testing strategies"
+        },
+        {
+          "slug": "collaboration",
+          "title": "Collaboration"
         }
       ]
     },
@@ -1604,7 +1653,11 @@
         },
         {
           "label": "State",
-          "value": "OPEN"
+          "value": "CLOSED"
+        },
+        {
+          "label": "Closed (UTC)",
+          "value": "2026-12-09T16:19:28Z"
         }
       ],
       "body": "",
@@ -1723,6 +1776,16 @@
           "slug": "quality",
           "title": "Quality",
           "section": "competencies"
+        },
+        {
+          "slug": "domain-specific-architecture",
+          "title": "Domain-specific architecture",
+          "section": "competencies"
+        },
+        {
+          "slug": "security",
+          "title": "Security",
+          "section": "competencies"
         }
       ]
     },
@@ -1795,6 +1858,16 @@
         {
           "slug": "quality",
           "title": "Quality",
+          "section": "competencies"
+        },
+        {
+          "slug": "domain-specific-architecture",
+          "title": "Domain-specific architecture",
+          "section": "competencies"
+        },
+        {
+          "slug": "testing-technologies",
+          "title": "Testing technologies",
           "section": "competencies"
         }
       ]
@@ -2372,6 +2445,10 @@
         {
           "slug": "collaboration",
           "title": "Collaboration"
+        },
+        {
+          "slug": "process",
+          "title": "Process"
         }
       ]
     },
@@ -2711,6 +2788,11 @@
         {
           "slug": "user-interface-design",
           "title": "User interface design",
+          "section": "competencies"
+        },
+        {
+          "slug": "accessible-design",
+          "title": "Accessible design",
           "section": "competencies"
         }
       ]
@@ -3158,6 +3240,11 @@
           "slug": "advanced-testing-strategies",
           "title": "Advanced testing strategies",
           "section": "competencies"
+        },
+        {
+          "slug": "testing-technologies",
+          "title": "Testing technologies",
+          "section": "competencies"
         }
       ]
     },
@@ -3530,6 +3617,11 @@
           "slug": "user-interface-design",
           "title": "User interface design",
           "section": "competencies"
+        },
+        {
+          "slug": "accessible-design",
+          "title": "Accessible design",
+          "section": "competencies"
         }
       ]
     },
@@ -3577,6 +3669,11 @@
           "slug": "user-interface-design",
           "title": "User interface design",
           "section": "competencies"
+        },
+        {
+          "slug": "accessible-design",
+          "title": "Accessible design",
+          "section": "competencies"
         }
       ]
     },
@@ -3617,6 +3714,11 @@
         {
           "slug": "user-interface-design",
           "title": "User interface design",
+          "section": "competencies"
+        },
+        {
+          "slug": "accessible-design",
+          "title": "Accessible design",
           "section": "competencies"
         }
       ]
@@ -3719,6 +3821,11 @@
           "slug": "user-interface-design",
           "title": "User interface design",
           "section": "competencies"
+        },
+        {
+          "slug": "accessible-design",
+          "title": "Accessible design",
+          "section": "competencies"
         }
       ]
     },
@@ -3754,6 +3861,16 @@
         {
           "slug": "user-interface-design",
           "title": "User interface design",
+          "section": "competencies"
+        },
+        {
+          "slug": "accessible-design",
+          "title": "Accessible design",
+          "section": "competencies"
+        },
+        {
+          "slug": "domain-specific-architecture",
+          "title": "Domain-specific architecture",
           "section": "competencies"
         }
       ]
@@ -3836,6 +3953,11 @@
           "slug": "quality",
           "title": "Quality",
           "section": "competencies"
+        },
+        {
+          "slug": "security",
+          "title": "Security",
+          "section": "competencies"
         }
       ]
     },
@@ -3873,6 +3995,11 @@
         {
           "slug": "quality",
           "title": "Quality",
+          "section": "competencies"
+        },
+        {
+          "slug": "security",
+          "title": "Security",
           "section": "competencies"
         }
       ]
@@ -3986,6 +4113,10 @@
           "slug": "quality",
           "title": "Quality",
           "section": "competencies"
+        },
+        {
+          "slug": "needfinding",
+          "title": "Needfinding"
         }
       ]
     },
@@ -4383,6 +4514,1122 @@
           "slug": "quality",
           "title": "Quality",
           "section": "competencies"
+        }
+      ]
+    },
+    {
+      "id": "campus-identity",
+      "kind": "Code and documentation",
+      "title": "buildings.js · lines 5–24",
+      "origin": "https://github.com/grinnell-csc324-fall-2026/room-reserve/blob/de3e60bd38188dd84d4d7efd6f106c2a9fdfd72f/frontend/src/lib/buildings.js#L5-L24",
+      "facts": [
+        {
+          "label": "File",
+          "value": "frontend/src/lib/buildings.js"
+        },
+        {
+          "label": "Revision",
+          "value": "de3e60bd38188dd84d4d7efd6f106c2a9fdfd72f"
+        }
+      ],
+      "first": 5,
+      "lines": [
+        "const hiddenNames = new Set(['jrc']);",
+        "const hsscNames = new Set(['hssc', 'nhssc', 'ahssc', 'shssc']);",
+        "",
+        "export function displayBuildingName(name) {",
+        "  const trimmed = name.trim();",
+        "  const lower = trimmed.toLowerCase();",
+        "  if (hsscNames.has(lower)) return 'HSSC';",
+        "  if (lower === 'all') return 'All';",
+        "  return UPCOMING_BUILDINGS.find((building) => building.toLowerCase() === lower) ?? trimmed;",
+        "}",
+        "",
+        "export const isBuildingAvailable = (name) => {",
+        "  const lower = displayBuildingName(name).toLowerCase();",
+        "  return !upcomingNames.has(lower) && !hiddenNames.has(lower);",
+        "};",
+        "",
+        "export function matchesBuilding(name, filter) {",
+        "  const selected = displayBuildingName(filter).toLowerCase();",
+        "  return selected === 'all' || displayBuildingName(name).toLowerCase() === selected;",
+        "}"
+      ],
+      "citedIn": [
+        {
+          "slug": "domain-specific-architecture",
+          "title": "Domain-specific architecture",
+          "section": "competencies"
+        }
+      ]
+    },
+    {
+      "id": "campus-floors",
+      "kind": "Code and documentation",
+      "title": "buildings.js · lines 26–40",
+      "origin": "https://github.com/grinnell-csc324-fall-2026/room-reserve/blob/de3e60bd38188dd84d4d7efd6f106c2a9fdfd72f/frontend/src/lib/buildings.js#L26-L40",
+      "facts": [
+        {
+          "label": "File",
+          "value": "frontend/src/lib/buildings.js"
+        },
+        {
+          "label": "Revision",
+          "value": "de3e60bd38188dd84d4d7efd6f106c2a9fdfd72f"
+        }
+      ],
+      "first": 26,
+      "lines": [
+        "// Floor navigation is building structure, not a count of loaded room records.",
+        "export const BUILDING_FLOORS = { HSSC: [1, 2, 3] };",
+        "",
+        "export function getBuildingFloors(building, rooms = []) {",
+        "  const knownFloors = Object.entries(BUILDING_FLOORS)",
+        "    .filter(([name]) => isBuildingAvailable(name) && matchesBuilding(name, building))",
+        "    .flatMap(([, floors]) => floors);",
+        "  const inventoryFloors = rooms",
+        "    .filter(",
+        "      (room) => isBuildingAvailable(room.building) && matchesBuilding(room.building, building),",
+        "    )",
+        "    .map((room) => room.floor)",
+        "    .filter((floor) => Number.isInteger(floor) && floor > 0);",
+        "  return [...new Set([...knownFloors, ...inventoryFloors])].sort((a, b) => a - b);",
+        "}"
+      ],
+      "citedIn": [
+        {
+          "slug": "domain-specific-architecture",
+          "title": "Domain-specific architecture",
+          "section": "competencies"
+        }
+      ]
+    },
+    {
+      "id": "campus-room-shape",
+      "kind": "Code and documentation",
+      "title": "api.js · lines 28–53",
+      "origin": "https://github.com/grinnell-csc324-fall-2026/room-reserve/blob/de3e60bd38188dd84d4d7efd6f106c2a9fdfd72f/frontend/src/lib/api.js#L28-L53",
+      "facts": [
+        {
+          "label": "File",
+          "value": "frontend/src/lib/api.js"
+        },
+        {
+          "label": "Revision",
+          "value": "de3e60bd38188dd84d4d7efd6f106c2a9fdfd72f"
+        }
+      ],
+      "first": 28,
+      "lines": [
+        "function validateRoom(room, building = room?.building) {",
+        "  if (",
+        "    !room ||",
+        "    !isPositiveInteger(room.room_id) ||",
+        "    typeof room.building !== 'string' ||",
+        "    !room.building.trim() ||",
+        "    room.building !== building ||",
+        "    typeof room.room_number !== 'string' ||",
+        "    !room.room_number.trim() ||",
+        "    ![1, 2, 3].includes(room.floor) ||",
+        "    !roomTypes.has(room.type) ||",
+        "    !roomStatuses.has(room.status) ||",
+        "    !(room.user_reserved === null || isPositiveInteger(room.user_reserved))",
+        "  ) {",
+        "    throw new Error('Invalid room record');",
+        "  }",
+        "  return {",
+        "    room_id: room.room_id,",
+        "    building: room.building,",
+        "    room_number: room.room_number,",
+        "    floor: room.floor,",
+        "    type: room.type,",
+        "    status: room.status,",
+        "    user_reserved: room.user_reserved,",
+        "  };",
+        "}"
+      ],
+      "citedIn": [
+        {
+          "slug": "domain-specific-architecture",
+          "title": "Domain-specific architecture",
+          "section": "competencies"
+        }
+      ]
+    },
+    {
+      "id": "campus-group-test",
+      "kind": "Code and documentation",
+      "title": "api.test.js · lines 96–146",
+      "origin": "https://github.com/grinnell-csc324-fall-2026/room-reserve/blob/de3e60bd38188dd84d4d7efd6f106c2a9fdfd72f/frontend/tests/api.test.js#L96-L146",
+      "facts": [
+        {
+          "label": "File",
+          "value": "frontend/tests/api.test.js"
+        },
+        {
+          "label": "Revision",
+          "value": "de3e60bd38188dd84d4d7efd6f106c2a9fdfd72f"
+        }
+      ],
+      "first": 96,
+      "lines": [
+        "test('loads all HSSC wings through existing read endpoints and groups their display counts', async (t) => {",
+        "  const calls = [];",
+        "  const roomResponses = {",
+        "    '/api/buildings/NHSSC/rooms': [northCommon, northClassroom],",
+        "    '/api/buildings/AHSSC/rooms': [atriumCommon],",
+        "    '/api/buildings/SHSSC/rooms': [southClassroom],",
+        "    '/api/buildings/Noyce/rooms': [noyceClassroom],",
+        "  };",
+        "  replaceFetch(t, async (path, options) => {",
+        "    calls.push(path);",
+        "    assert.ok(options.method === undefined || options.method === 'GET');",
+        "    assert.equal(options.cache, 'no-store');",
+        "    assert.equal(options.credentials, 'same-origin');",
+        "    assert.equal(options.headers['X-CSRF-TOKEN'], undefined);",
+        "    if (path === '/api/buildings') return jsonResponse(campusBuildings);",
+        "    assert.ok(Object.hasOwn(roomResponses, path), `Unexpected endpoint: ${path}`);",
+        "    return jsonResponse(roomResponses[path]);",
+        "  });",
+        "",
+        "  const result = await loadCampus();",
+        "",
+        "  assert.equal(result.source, 'api');",
+        "  assert.deepEqual(result.rooms, [",
+        "    northCommon,",
+        "    northClassroom,",
+        "    atriumCommon,",
+        "    southClassroom,",
+        "    noyceClassroom,",
+        "  ]);",
+        "  assert.deepEqual(",
+        "    result.buildings.find((building) => building.name === 'HSSC'),",
+        "    {",
+        "      name: 'HSSC',",
+        "      room_count: 4,",
+        "      open_count: 2,",
+        "    },",
+        "  );",
+        "  assert.equal(",
+        "    result.buildings.some((building) => /^(N|A|S)HSSC$/.test(building.name)),",
+        "    false,",
+        "  );",
+        "  assert.deepEqual(calls, [",
+        "    '/api/buildings',",
+        "    '/api/buildings/NHSSC/rooms',",
+        "    '/api/buildings/AHSSC/rooms',",
+        "    '/api/buildings/SHSSC/rooms',",
+        "    '/api/buildings/Noyce/rooms',",
+        "  ]);",
+        "  // JRC is no longer offered, so its rooms are never requested.",
+        "  assert.equal(calls.includes('/api/buildings/JRC/rooms'), false);",
+        "});"
+      ],
+      "citedIn": [
+        {
+          "slug": "domain-specific-architecture",
+          "title": "Domain-specific architecture",
+          "section": "competencies"
+        }
+      ]
+    },
+    {
+      "id": "campus-floor-test",
+      "kind": "Code and documentation",
+      "title": "api.test.js · lines 148–182",
+      "origin": "https://github.com/grinnell-csc324-fall-2026/room-reserve/blob/de3e60bd38188dd84d4d7efd6f106c2a9fdfd72f/frontend/tests/api.test.js#L148-L182",
+      "facts": [
+        {
+          "label": "File",
+          "value": "frontend/tests/api.test.js"
+        },
+        {
+          "label": "Revision",
+          "value": "de3e60bd38188dd84d4d7efd6f106c2a9fdfd72f"
+        }
+      ],
+      "first": 148,
+      "lines": [
+        "test('HSSC filtering includes Common Rooms while keeping their original building identity', () => {",
+        "  const rooms = [northCommon, northClassroom, atriumCommon, southClassroom];",
+        "  const commonRooms = rooms.filter(",
+        "    (room) => matchesBuilding(room.building, 'HSSC') && room.type === 'Common Room',",
+        "  );",
+        "",
+        "  assert.deepEqual(commonRooms, [northCommon, atriumCommon]);",
+        "  assert.equal(commonRooms[0].building, 'NHSSC');",
+        "  assert.equal(commonRooms[1].building, 'AHSSC');",
+        "  assert.equal(displayBuildingName('NHSSC'), 'HSSC');",
+        "  assert.equal(displayBuildingName('AHSSC'), 'HSSC');",
+        "  assert.equal(displayBuildingName('SHSSC'), 'HSSC');",
+        "  assert.equal(displayBuildingName('HSSC'), 'HSSC');",
+        "  assert.equal(matchesBuilding('SHSSC', 'All'), true);",
+        "  assert.equal(matchesBuilding('Noyce', 'HSSC'), false);",
+        "  assert.deepEqual(getBuildingFloors('HSSC', rooms), [1, 2, 3]);",
+        "  assert.deepEqual(getBuildingFloors('HSSC', []), [1, 2, 3]);",
+        "});",
+        "",
+        "test('an empty implemented inventory remains empty rather than substituting sample rooms', async (t) => {",
+        "  singleBuildingResponses(t, []);",
+        "",
+        "  const result = await loadCampus();",
+        "",
+        "  assert.equal(result.source, 'api');",
+        "  assert.deepEqual(result.rooms, []);",
+        "  assert.deepEqual(",
+        "    result.buildings.find((building) => building.name === 'HSSC'),",
+        "    {",
+        "      name: 'HSSC',",
+        "      room_count: 0,",
+        "      open_count: 0,",
+        "    },",
+        "  );",
+        "});"
+      ],
+      "citedIn": [
+        {
+          "slug": "domain-specific-architecture",
+          "title": "Domain-specific architecture",
+          "section": "competencies"
+        }
+      ]
+    },
+    {
+      "id": "campus-empty-condition",
+      "kind": "Code and documentation",
+      "title": "App.jsx · lines 335–356",
+      "origin": "https://github.com/grinnell-csc324-fall-2026/room-reserve/blob/de3e60bd38188dd84d4d7efd6f106c2a9fdfd72f/frontend/src/App.jsx#L335-L356",
+      "facts": [
+        {
+          "label": "File",
+          "value": "frontend/src/App.jsx"
+        },
+        {
+          "label": "Revision",
+          "value": "de3e60bd38188dd84d4d7efd6f106c2a9fdfd72f"
+        }
+      ],
+      "first": 335,
+      "lines": [
+        "  const floorHasNoInventory =",
+        "    tab === 'find' &&",
+        "    filters.floor !== 'All' &&",
+        "    !query.trim() &&",
+        "    !rooms.some(",
+        "      (room) =>",
+        "        matchesBuilding(room.building, filters.building) && room.floor === Number(filters.floor),",
+        "    );",
+        "  const filteredRooms = rooms.filter((room) => {",
+        "    const matchesSearch =",
+        "      `${room.room_number} ${room.building} ${displayBuildingName(room.building)} ${room.type} ${floorLabel(room.floor)}`",
+        "        .toLowerCase()",
+        "        .includes(query.trim().toLowerCase());",
+        "    if (tab === 'saved') return saved.includes(room.room_id) && matchesSearch;",
+        "    return (",
+        "      matchesSearch &&",
+        "      matchesBuilding(room.building, filters.building) &&",
+        "      (filters.floor === 'All' || room.floor === Number(filters.floor)) &&",
+        "      (filters.type === 'All' || room.type === filters.type) &&",
+        "      (!filters.openOnly || room.status === 'Open')",
+        "    );",
+        "  });"
+      ],
+      "citedIn": [
+        {
+          "slug": "domain-specific-architecture",
+          "title": "Domain-specific architecture",
+          "section": "competencies"
+        }
+      ]
+    },
+    {
+      "id": "campus-empty-copy",
+      "kind": "Code and documentation",
+      "title": "App.jsx · lines 741–769",
+      "origin": "https://github.com/grinnell-csc324-fall-2026/room-reserve/blob/de3e60bd38188dd84d4d7efd6f106c2a9fdfd72f/frontend/src/App.jsx#L741-L769",
+      "facts": [
+        {
+          "label": "File",
+          "value": "frontend/src/App.jsx"
+        },
+        {
+          "label": "Revision",
+          "value": "de3e60bd38188dd84d4d7efd6f106c2a9fdfd72f"
+        }
+      ],
+      "first": 741,
+      "lines": [
+        "                <EmptyState",
+        "                  icon={tab === 'saved' ? Bookmark : Search}",
+        "                  title={",
+        "                    tab === 'saved'",
+        "                      ? query",
+        "                        ? 'No saved rooms found'",
+        "                        : 'No saved rooms'",
+        "                      : floorHasNoInventory",
+        "                        ? 'No rooms listed for this floor'",
+        "                        : 'No rooms found'",
+        "                  }",
+        "                  action={",
+        "                    floorHasNoInventory",
+        "                      ? undefined",
+        "                      : tab === 'saved'",
+        "                        ? 'Browse rooms'",
+        "                        : 'Clear search & filters'",
+        "                  }",
+        "                  onAction={() => {",
+        "                    changeTab('find');",
+        "                    resetFilters();",
+        "                  }}",
+        "                >",
+        "                  {tab === 'saved' && !query",
+        "                    ? 'Use the bookmark button on a room to save it.'",
+        "                    : floorHasNoInventory",
+        "                      ? 'Room information for this floor has not been added yet.'",
+        "                      : 'Try another room number, building, or set of filters.'}",
+        "                </EmptyState>"
+      ],
+      "citedIn": [
+        {
+          "slug": "domain-specific-architecture",
+          "title": "Domain-specific architecture",
+          "section": "competencies"
+        }
+      ]
+    },
+    {
+      "id": "clock-cancellation",
+      "kind": "Code and documentation",
+      "title": "api.test.js · lines 249–278",
+      "origin": "https://github.com/grinnell-csc324-fall-2026/room-reserve/blob/de3e60bd38188dd84d4d7efd6f106c2a9fdfd72f/frontend/tests/api.test.js#L249-L278",
+      "facts": [
+        {
+          "label": "File",
+          "value": "frontend/tests/api.test.js"
+        },
+        {
+          "label": "Revision",
+          "value": "de3e60bd38188dd84d4d7efd6f106c2a9fdfd72f"
+        }
+      ],
+      "first": 249,
+      "lines": [
+        "test('an already canceled request never reaches the API', async (t) => {",
+        "  let calls = 0;",
+        "  replaceFetch(t, async () => {",
+        "    calls += 1;",
+        "    return jsonResponse(campusBuildings);",
+        "  });",
+        "  const controller = new AbortController();",
+        "  const reason = new Error('Canceled by caller');",
+        "  controller.abort(reason);",
+        "",
+        "  await assert.rejects(loadCampus({ signal: controller.signal }), (error) => error === reason);",
+        "  assert.equal(calls, 0);",
+        "});",
+        "",
+        "test('canceling an active request aborts its fetch and preserves the caller reason', async (t) => {",
+        "  const controller = new AbortController();",
+        "  const reason = new Error('Caller navigated away');",
+        "  let fetchSignal;",
+        "  replaceFetch(t, (_path, { signal }) => {",
+        "    fetchSignal = signal;",
+        "    return new Promise((_resolve, reject) => {",
+        "      signal.addEventListener('abort', () => reject(signal.reason), { once: true });",
+        "    });",
+        "  });",
+        "  const request = loadCampus({ signal: controller.signal });",
+        "  controller.abort(reason);",
+        "",
+        "  await assert.rejects(request, (error) => error === reason);",
+        "  assert.equal(fetchSignal.aborted, true);",
+        "});"
+      ],
+      "citedIn": [
+        {
+          "slug": "testing-technologies",
+          "title": "Testing technologies",
+          "section": "competencies"
+        }
+      ]
+    },
+    {
+      "id": "clock-signup",
+      "kind": "Code and documentation",
+      "title": "api.test.js · lines 365–395",
+      "origin": "https://github.com/grinnell-csc324-fall-2026/room-reserve/blob/de3e60bd38188dd84d4d7efd6f106c2a9fdfd72f/frontend/tests/api.test.js#L365-L395",
+      "facts": [
+        {
+          "label": "File",
+          "value": "frontend/tests/api.test.js"
+        },
+        {
+          "label": "Revision",
+          "value": "de3e60bd38188dd84d4d7efd6f106c2a9fdfd72f"
+        }
+      ],
+      "first": 365,
+      "lines": [
+        "test('sign-up waits longer than other requests, because the server sends an email first', async (t) => {",
+        "  t.mock.timers.enable({ apis: ['setTimeout'] });",
+        "  replaceGlobal(t, 'document', { value: { cookie: '' } });",
+        "  // A server that never answers: each request ends only when its timer aborts it.",
+        "  replaceFetch(",
+        "    t,",
+        "    (path, { signal }) =>",
+        "      new Promise((resolve, reject) => {",
+        "        signal.addEventListener('abort', () => reject(signal.reason), { once: true });",
+        "      }),",
+        "  );",
+        "  const outcome = (promise) =>",
+        "    promise.then(",
+        "      () => 'answered',",
+        "      (failure) => failure.message,",
+        "    );",
+        "  let signUpFinished = false;",
+        "  const loggingIn = outcome(login(account.email, password));",
+        "  const signingUp = outcome(register(account.email, password)).finally(() => {",
+        "    signUpFinished = true;",
+        "  });",
+        "",
+        "  t.mock.timers.tick(4_000);",
+        "  assert.equal(await loggingIn, 'The request timed out. Try again.');",
+        "  // setImmediate is not faked, so this lets every pending promise settle first.",
+        "  await new Promise((resolve) => setImmediate(resolve));",
+        "  assert.equal(signUpFinished, false);",
+        "",
+        "  t.mock.timers.tick(16_000);",
+        "  assert.equal(await signingUp, 'The request timed out. Try again.');",
+        "});"
+      ],
+      "citedIn": [
+        {
+          "slug": "testing-technologies",
+          "title": "Testing technologies",
+          "section": "competencies"
+        }
+      ]
+    },
+    {
+      "id": "clock-controller",
+      "kind": "Code and documentation",
+      "title": "apiRequest.js · lines 21–47",
+      "origin": "https://github.com/grinnell-csc324-fall-2026/room-reserve/blob/de3e60bd38188dd84d4d7efd6f106c2a9fdfd72f/frontend/src/lib/apiRequest.js#L21-L47",
+      "facts": [
+        {
+          "label": "File",
+          "value": "frontend/src/lib/apiRequest.js"
+        },
+        {
+          "label": "Revision",
+          "value": "de3e60bd38188dd84d4d7efd6f106c2a9fdfd72f"
+        }
+      ],
+      "first": 21,
+      "lines": [
+        "function abortReason(signal) {",
+        "  return signal.reason ?? new DOMException('The request was aborted.', 'AbortError');",
+        "}",
+        "",
+        "export async function withApiTimeout(signal, run, timeoutMs = API_TIMEOUT_MS) {",
+        "  if (signal?.aborted) throw abortReason(signal);",
+        "",
+        "  const controller = new AbortController();",
+        "  const abort = () => controller.abort(abortReason(signal));",
+        "  signal?.addEventListener('abort', abort, { once: true });",
+        "  const timer = setTimeout(() => {",
+        "    controller.abort(new DOMException('API request timed out.', 'TimeoutError'));",
+        "  }, timeoutMs);",
+        "",
+        "  try {",
+        "    const result = await run(controller.signal);",
+        "    if (controller.signal.aborted) throw abortReason(controller.signal);",
+        "    return result;",
+        "  } catch (failure) {",
+        "    if (controller.signal.aborted) throw abortReason(controller.signal);",
+        "    controller.abort();",
+        "    throw failure;",
+        "  } finally {",
+        "    clearTimeout(timer);",
+        "    signal?.removeEventListener('abort', abort);",
+        "  }",
+        "}"
+      ],
+      "citedIn": [
+        {
+          "slug": "testing-technologies",
+          "title": "Testing technologies",
+          "section": "competencies"
+        }
+      ]
+    },
+    {
+      "id": "clock-register",
+      "kind": "Code and documentation",
+      "title": "auth.js · lines 14–28",
+      "origin": "https://github.com/grinnell-csc324-fall-2026/room-reserve/blob/de3e60bd38188dd84d4d7efd6f106c2a9fdfd72f/frontend/src/lib/auth.js#L14-L28",
+      "facts": [
+        {
+          "label": "File",
+          "value": "frontend/src/lib/auth.js"
+        },
+        {
+          "label": "Revision",
+          "value": "de3e60bd38188dd84d4d7efd6f106c2a9fdfd72f"
+        }
+      ],
+      "first": 14,
+      "lines": [
+        "// Signing up waits while the server emails the code, which can take a few",
+        "// seconds. This is longer than the backend's 15-second mail timeout, so a",
+        "// failed email shows the server's own message instead of \"timed out\".",
+        "const SIGN_UP_TIMEOUT_MS = 20_000;",
+        "",
+        "// Step 1 of signing up: the server emails a 6-digit code to the Grinnell",
+        "// address and replies with that address. No account exists yet.",
+        "export async function register(email, password) {",
+        "  const { email: sentTo } = await requestApi('/api/auth/register', {",
+        "    method: 'POST',",
+        "    body: { email, password },",
+        "    timeoutMs: SIGN_UP_TIMEOUT_MS,",
+        "  });",
+        "  return sentTo;",
+        "}"
+      ],
+      "citedIn": [
+        {
+          "slug": "testing-technologies",
+          "title": "Testing technologies",
+          "section": "competencies"
+        }
+      ]
+    },
+    {
+      "id": "accessible-map-labels",
+      "kind": "Code and documentation",
+      "title": "CampusMap.jsx · lines 27–42",
+      "origin": "https://github.com/grinnell-csc324-fall-2026/room-reserve/blob/de3e60bd38188dd84d4d7efd6f106c2a9fdfd72f/frontend/src/components/CampusMap.jsx#L27-L42",
+      "facts": [
+        {
+          "label": "File",
+          "value": "frontend/src/components/CampusMap.jsx"
+        },
+        {
+          "label": "Revision",
+          "value": "de3e60bd38188dd84d4d7efd6f106c2a9fdfd72f"
+        }
+      ],
+      "first": 27,
+      "lines": [
+        "        {/* In accessibility mode each building also gets its name, so color is not",
+        "            the only clue. Screen readers already hear the names from the buttons. */}",
+        "        {accessibilityMode && (",
+        "          <>",
+        "            <span className=\"campus-map-label campus-map-label-hssc\" aria-hidden=\"true\">",
+        "              HSSC",
+        "            </span>",
+        "            <span className=\"campus-map-label campus-map-label-noyce\" aria-hidden=\"true\">",
+        "              Noyce",
+        "            </span>",
+        "          </>",
+        "        )}",
+        "      </div>",
+        "      {/* The same switch as on the Rooms tab. */}",
+        "      <AccessibilityToggle on={accessibilityMode} onChange={onAccessibilityChange} />",
+        "    </section>"
+      ],
+      "citedIn": [
+        {
+          "slug": "accessible-design",
+          "title": "Accessible design",
+          "section": "competencies"
+        }
+      ]
+    },
+    {
+      "id": "accessible-map-focus",
+      "kind": "Code and documentation",
+      "title": "styles.css · lines 1146–1150",
+      "origin": "https://github.com/grinnell-csc324-fall-2026/room-reserve/blob/de3e60bd38188dd84d4d7efd6f106c2a9fdfd72f/frontend/src/styles.css#L1146-L1150",
+      "facts": [
+        {
+          "label": "File",
+          "value": "frontend/src/styles.css"
+        },
+        {
+          "label": "Revision",
+          "value": "de3e60bd38188dd84d4d7efd6f106c2a9fdfd72f"
+        }
+      ],
+      "first": 1146,
+      "lines": [
+        ".campus-map-hssc:focus-visible,",
+        ".campus-map-noyce:focus-visible {",
+        "  /* A pattern remains visible inside the clipped area, where an outer outline can't. */",
+        "  background: repeating-linear-gradient(135deg, #fff9 0 3px, transparent 3px 12px), #91372982;",
+        "}"
+      ],
+      "citedIn": [
+        {
+          "slug": "accessible-design",
+          "title": "Accessible design",
+          "section": "competencies"
+        }
+      ]
+    },
+    {
+      "id": "accessible-room-card",
+      "kind": "Code and documentation",
+      "title": "RoomList.jsx · lines 17–45",
+      "origin": "https://github.com/grinnell-csc324-fall-2026/room-reserve/blob/de3e60bd38188dd84d4d7efd6f106c2a9fdfd72f/frontend/src/components/RoomList.jsx#L17-L45",
+      "facts": [
+        {
+          "label": "File",
+          "value": "frontend/src/components/RoomList.jsx"
+        },
+        {
+          "label": "Revision",
+          "value": "de3e60bd38188dd84d4d7efd6f106c2a9fdfd72f"
+        }
+      ],
+      "first": 17,
+      "lines": [
+        "          <article className={`room-row room-row-${room.status.toLowerCase()}`} key={room.room_id}>",
+        "            <button",
+        "              className=\"room-main\"",
+        "              onClick={() => onSelect(room)}",
+        "              aria-label={`View room ${room.room_number}, ${room.building}, ${floorLabel(room.floor)}, ${room.status}`}",
+        "            >",
+        "              <span className=\"room-indicator\" aria-hidden=\"true\" />",
+        "              <span className=\"room-copy\">",
+        "                <span className=\"room-name\">",
+        "                  {room.room_number}",
+        "                  <span className=\"room-type\">{room.type}</span>",
+        "                </span>",
+        "                <span className=\"room-location\">",
+        "                  {room.building}",
+        "                  <span>·</span>",
+        "                  {floorLabel(room.floor)}",
+        "                </span>",
+        "              </span>",
+        "              <span className=\"room-summary\">",
+        "                <StatusBadge status={room.status} />",
+        "              </span>",
+        "            </button>",
+        "            <button",
+        "              className={`icon-button save-button ${isSaved ? 'is-saved' : ''}`}",
+        "              onClick={() => onSave(room)}",
+        "              aria-label={`${isSaved ? 'Unsave' : 'Save'} room ${room.room_number}`}",
+        "              aria-pressed={isSaved}",
+        "              disabled={savePending}",
+        "            >"
+      ],
+      "citedIn": [
+        {
+          "slug": "accessible-design",
+          "title": "Accessible design",
+          "section": "competencies"
+        }
+      ]
+    },
+    {
+      "id": "risk-definitions",
+      "kind": "Code and documentation",
+      "title": "THREAT_MODEL.md · lines 117–129",
+      "origin": "https://github.com/grinnell-csc324-fall-2026/room-reserve/blob/de3e60bd38188dd84d4d7efd6f106c2a9fdfd72f/backend/THREAT_MODEL.md#L117-L129",
+      "facts": [
+        {
+          "label": "File",
+          "value": "backend/THREAT_MODEL.md"
+        },
+        {
+          "label": "Revision",
+          "value": "de3e60bd38188dd84d4d7efd6f106c2a9fdfd72f"
+        }
+      ],
+      "first": 117,
+      "lines": [
+        "**Status:**",
+        "- **mitigated** when a named test fails without the defense",
+        "- **partly** when there is a defense but it has gaps",
+        "- **open** when there is no defense yet",
+        "- **accepted** when the risk is left on purpose",
+        "",
+        "**Risk** is what is left *after* the defense: its likelihood × impact.",
+        "",
+        "| | Low impact | Medium impact | High impact |",
+        "| --- | --- | --- | --- |",
+        "| **High likelihood** (anyone can script it) | Medium | High | High |",
+        "| **Medium likelihood** (a student or someone nearby, with some effort) | Low | Medium | High |",
+        "| **Low likelihood** (needs rare access, timing or luck) | Low | Low | Medium |"
+      ],
+      "citedIn": [
+        {
+          "slug": "security",
+          "title": "Security",
+          "section": "competencies"
+        }
+      ]
+    },
+    {
+      "id": "role-controls",
+      "kind": "Code and documentation",
+      "title": "App.jsx · lines 124–143",
+      "origin": "https://github.com/grinnell-csc324-fall-2026/room-reserve/blob/de3e60bd38188dd84d4d7efd6f106c2a9fdfd72f/frontend/src/App.jsx#L124-L143",
+      "facts": [
+        {
+          "label": "File",
+          "value": "frontend/src/App.jsx"
+        },
+        {
+          "label": "Revision",
+          "value": "de3e60bd38188dd84d4d7efd6f106c2a9fdfd72f"
+        }
+      ],
+      "first": 124,
+      "lines": [
+        "      {stale && (",
+        "        <p className=\"inline-note\" role=\"status\">",
+        "          Showing last fetched availability.",
+        "        </p>",
+        "      )}",
+        "      {account?.is_admin === true && (",
+        "        <RoomStatusControls",
+        "          key={`${room.room_id}:${room.status}`}",
+        "          room={room}",
+        "          stale={stale}",
+        "          onStatusChange={(status) => onStatusChange(room, status)}",
+        "          pending={statusPending}",
+        "        />",
+        "      )}",
+        "      {account && account.is_admin !== true && reservationControls}",
+        "      {!account && (",
+        "        <button className=\"primary-button room-status-submit\" type=\"button\" onClick={onLogin}>",
+        "          Log in to reserve this room",
+        "        </button>",
+        "      )}"
+      ],
+      "citedIn": [
+        {
+          "slug": "security",
+          "title": "Security",
+          "section": "competencies"
+        }
+      ]
+    },
+    {
+      "id": "role-client-test",
+      "kind": "Code and documentation",
+      "title": "api.test.js · lines 525–529",
+      "origin": "https://github.com/grinnell-csc324-fall-2026/room-reserve/blob/de3e60bd38188dd84d4d7efd6f106c2a9fdfd72f/frontend/tests/api.test.js#L525-L529",
+      "facts": [
+        {
+          "label": "File",
+          "value": "frontend/tests/api.test.js"
+        },
+        {
+          "label": "Revision",
+          "value": "de3e60bd38188dd84d4d7efd6f106c2a9fdfd72f"
+        }
+      ],
+      "first": 525,
+      "lines": [
+        "test('updateRoomStatus preserves a forbidden response for regular users', async (t) => {",
+        "  const message = \"Only admins can change a room's status\";",
+        "  replaceFetch(t, async () => jsonResponse({ error: message }, 403));",
+        "  await assert.rejects(updateRoomStatus(1, 'Taken'), { message, status: 403 });",
+        "});"
+      ],
+      "citedIn": [
+        {
+          "slug": "security",
+          "title": "Security",
+          "section": "competencies"
+        }
+      ]
+    },
+    {
+      "id": "role-state-test",
+      "kind": "Code and documentation",
+      "title": "test_app.py · lines 1887–1888",
+      "origin": "https://github.com/grinnell-csc324-fall-2026/room-reserve/blob/de3e60bd38188dd84d4d7efd6f106c2a9fdfd72f/backend/tests/test_app.py#L1887-L1888",
+      "facts": [
+        {
+          "label": "File",
+          "value": "backend/tests/test_app.py"
+        },
+        {
+          "label": "Revision",
+          "value": "de3e60bd38188dd84d4d7efd6f106c2a9fdfd72f"
+        }
+      ],
+      "first": 1887,
+      "lines": [
+        "                self.assert_json_error(response, 403, \"Only admins can change a room's status\")",
+        "        self.assertEqual(self.all_rooms_in_db(), before)"
+      ],
+      "citedIn": [
+        {
+          "slug": "security",
+          "title": "Security",
+          "section": "competencies"
+        }
+      ]
+    },
+    {
+      "id": "booking-conflict",
+      "kind": "Code and documentation",
+      "title": "App.jsx · lines 468–483",
+      "origin": "https://github.com/grinnell-csc324-fall-2026/room-reserve/blob/de3e60bd38188dd84d4d7efd6f106c2a9fdfd72f/frontend/src/App.jsx#L468-L483",
+      "facts": [
+        {
+          "label": "File",
+          "value": "frontend/src/App.jsx"
+        },
+        {
+          "label": "Revision",
+          "value": "de3e60bd38188dd84d4d7efd6f106c2a9fdfd72f"
+        }
+      ],
+      "first": 468,
+      "lines": [
+        "  const changeReservation = async (roomId, action) => {",
+        "    const signal = accountRequests.current?.signal;",
+        "    if (!signal || signal.aborted || authLoading || reservationPending) return;",
+        "    setReservationError(null);",
+        "    try {",
+        "      await action();",
+        "    } catch (error) {",
+        "      if (signal.aborted) return;",
+        "      if (error.status === 401) handleExpiry();",
+        "      else {",
+        "        setReservationError({ roomId, message: error.message });",
+        "        if (error.status === 409) {",
+        "          refresh();",
+        "          refreshReservation();",
+        "        }",
+        "      }"
+      ],
+      "citedIn": [
+        {
+          "slug": "medium-scale-abstraction",
+          "title": "Medium-scale abstraction"
+        }
+      ]
+    },
+    {
+      "id": "signup-gate",
+      "kind": "Code and documentation",
+      "title": "LoginPage.jsx · lines 64–79",
+      "origin": "https://github.com/grinnell-csc324-fall-2026/room-reserve/blob/de3e60bd38188dd84d4d7efd6f106c2a9fdfd72f/frontend/src/components/LoginPage.jsx#L64-L79",
+      "facts": [
+        {
+          "label": "File",
+          "value": "frontend/src/components/LoginPage.jsx"
+        },
+        {
+          "label": "Revision",
+          "value": "de3e60bd38188dd84d4d7efd6f106c2a9fdfd72f"
+        }
+      ],
+      "first": 64,
+      "lines": [
+        "    const passwordError = creating",
+        "      ? passwordProblems(password)[0]",
+        "      : !password && 'Enter your password.';",
+        "    if (passwordError) {",
+        "      setError(passwordError);",
+        "      return;",
+        "    }",
+        "",
+        "    if (creating) {",
+        "      runAction(async () => {",
+        "        const sentTo = await onRegister(email, password);",
+        "        setWaiting({ email: sentTo, password });",
+        "      });",
+        "      return;",
+        "    }",
+        "    runAction(() => onLogin(email, password));"
+      ],
+      "citedIn": [
+        {
+          "slug": "testing-strategies",
+          "title": "Testing strategies"
+        }
+      ]
+    },
+    {
+      "id": "login-departure",
+      "kind": "Code and documentation",
+      "title": "App.jsx · lines 212–217",
+      "origin": "https://github.com/grinnell-csc324-fall-2026/room-reserve/blob/de3e60bd38188dd84d4d7efd6f106c2a9fdfd72f/frontend/src/App.jsx#L212-L217",
+      "facts": [
+        {
+          "label": "File",
+          "value": "frontend/src/App.jsx"
+        },
+        {
+          "label": "Revision",
+          "value": "de3e60bd38188dd84d4d7efd6f106c2a9fdfd72f"
+        }
+      ],
+      "first": 212,
+      "lines": [
+        "  const openAccount = useCallback((message = '') => {",
+        "    setAccountMessage(message);",
+        "    setSelectedRoom(null);",
+        "    setTab('account');",
+        "    scrollToTop();",
+        "  }, []);"
+      ],
+      "citedIn": [
+        {
+          "slug": "evaluation",
+          "title": "Evaluation"
+        }
+      ]
+    },
+    {
+      "id": "login-return",
+      "kind": "Code and documentation",
+      "title": "App.jsx · lines 383–391",
+      "origin": "https://github.com/grinnell-csc324-fall-2026/room-reserve/blob/de3e60bd38188dd84d4d7efd6f106c2a9fdfd72f/frontend/src/App.jsx#L383-L391",
+      "facts": [
+        {
+          "label": "File",
+          "value": "frontend/src/App.jsx"
+        },
+        {
+          "label": "Revision",
+          "value": "de3e60bd38188dd84d4d7efd6f106c2a9fdfd72f"
+        }
+      ],
+      "first": 383,
+      "lines": [
+        "  const closeAccount = () => {",
+        "    const previous = previousTab.current;",
+        "    setTab((current) => (current === 'account' ? previous : current));",
+        "  };",
+        "",
+        "  const submitAccount = async (action, email, secret) => {",
+        "    await action(email, secret);",
+        "    closeAccount();",
+        "  };"
+      ],
+      "citedIn": [
+        {
+          "slug": "evaluation",
+          "title": "Evaluation"
+        }
+      ]
+    },
+    {
+      "id": "review-server",
+      "kind": "Code and documentation",
+      "title": "passwords.py · lines 38–56",
+      "origin": "https://github.com/grinnell-csc324-fall-2026/room-reserve/blob/c510b68dcf096da47f9cb6879a941fe266552c1b/backend/src/passwords.py#L38-L56",
+      "facts": [
+        {
+          "label": "File",
+          "value": "backend/src/passwords.py"
+        },
+        {
+          "label": "Revision",
+          "value": "c510b68dcf096da47f9cb6879a941fe266552c1b"
+        }
+      ],
+      "first": 38,
+      "lines": [
+        "def password_problem(password):",
+        "    \"\"\"Return what is wrong with a new password as a short message, or None if it",
+        "    follows the rules. Only the first problem is reported, so the message stays short.\"\"\"",
+        "    low, high = PASSWORD_LENGTH",
+        "    if not low <= len(password) <= high:",
+        "        return f\"Password must be {low}-{high} characters\"",
+        "    # Only visible English keyboard characters: no spaces, tabs, emoji or",
+        "    # letters from other alphabets (those can look alike and are hard to type).",
+        "    if any(not (char.isascii() and char.isprintable()) or char == \" \" for char in password):",
+        "        return \"Password can only use letters, numbers and symbols (no spaces)\"",
+        "    if not any(char.islower() for char in password):",
+        "        return \"Password needs a lowercase letter\"",
+        "    if not any(char.isupper() for char in password):",
+        "        return \"Password needs an uppercase letter\"",
+        "    if not any(char.isdigit() for char in password):",
+        "        return \"Password needs a number\"",
+        "    if not any(char in SYMBOLS for char in password):",
+        "        return \"Password needs a symbol, like ! @ # or -\"",
+        "    return None"
+      ],
+      "citedIn": [
+        {
+          "slug": "collaboration",
+          "title": "Collaboration"
+        }
+      ]
+    },
+    {
+      "id": "review-client",
+      "kind": "Code and documentation",
+      "title": "LoginPage.jsx · lines 56–64",
+      "origin": "https://github.com/grinnell-csc324-fall-2026/room-reserve/blob/30bf78d3f641780967b992d0c92569a33cb71bac/frontend/src/components/LoginPage.jsx#L56-L64",
+      "facts": [
+        {
+          "label": "File",
+          "value": "frontend/src/components/LoginPage.jsx"
+        },
+        {
+          "label": "Revision",
+          "value": "30bf78d3f641780967b992d0c92569a33cb71bac"
+        }
+      ],
+      "first": 56,
+      "lines": [
+        "    const passwordError = creating",
+        "      ? passwordProblems(password)[0]",
+        "      : !password && 'Enter your password.';",
+        "    if (passwordError) {",
+        "      setError(passwordError);",
+        "      return;",
+        "    }",
+        "",
+        "    runAction(() => (creating ? onRegister : onLogin)(username, password));"
+      ],
+      "citedIn": [
+        {
+          "slug": "collaboration",
+          "title": "Collaboration"
+        }
+      ]
+    },
+    {
+      "id": "pr-24",
+      "kind": "Pull requests",
+      "title": "PR #24 · Require stronger passwords on sign-up",
+      "origin": "https://github.com/grinnell-csc324-fall-2026/room-reserve/pull/24",
+      "facts": [
+        {
+          "label": "Author",
+          "value": "mitchydev"
+        },
+        {
+          "label": "Branch",
+          "value": "mitch/password-rules"
+        },
+        {
+          "label": "Merged (UTC)",
+          "value": "2026-11-19T01:35:07Z"
+        }
+      ],
+      "files": [
+        "backend/README.md",
+        "backend/src/app.py",
+        "backend/src/passwords.py",
+        "backend/tests/test_app.py"
+      ],
+      "citedIn": [
+        {
+          "slug": "collaboration",
+          "title": "Collaboration"
         }
       ]
     }

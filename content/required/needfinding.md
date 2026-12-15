@@ -16,6 +16,10 @@ I had been asking how crowded a building was. My participant sometimes *wanted* 
 
 Our team also observed students searching HSSC and interviewed them afterward. One participant looked for quiet, enclosed space and described spending 10–20 minutes searching before exams. The two accounts gave me a reason to show individual room choices and let students judge suitability themselves. My participant also wanted information less than an hour old, which made the age of a room report part of its usefulness.
 
+## How I used that finding
+
+I now separate the age of the data from the age of the observation. [A successful refresh](../../evidence/index.html#quality-refresh) tells me when the app fetched a record. It cannot tell me when somebody last looked inside the room. On a follow-up visit, I would ask a student to decide whether to walk over using those two timestamps separately. That would show which one actually affects the decision.
+
 ## Project evidence
 
 - [My interview and Sophie persona · `dox/needfinding.pdf`, pp. 7–8](../../evidence/index.html#needfinding-p7-8)

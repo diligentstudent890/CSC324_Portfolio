@@ -1,0 +1,40 @@
+// Run in frontend/tests/ with Node 25.9.0 using node --test tests/deadlines.test.mjs
+// Temporary, local checks by Codex. Requests stay inside the test process.
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { loadCampus } from '../src/lib/api.js';
+import { register } from '../src/lib/auth.js';
+import { withApiTimeout } from '../src/lib/apiRequest.js';
+
+for (const [name, run, deadline] of [
+  ['inventory', () => loadCampus(), 4_000],
+  ['registration', () => register('fixture@example.invalid', 'fixture'), 20_000],
+]) {
+  test(name + ' only expires at its configured deadline', async (t) => {
+    t.mock.timers.enable({ apis: ['setTimeout'] });
+    let signal;
+    t.mock.method(globalThis, 'fetch', (_, options) => {
+      signal = options.signal;
+      return new Promise((_, reject) =>
+        signal.addEventListener('abort', () => reject(signal.reason), { once: true }));
+    });
+    const timedOut = assert.rejects(run(), /timed out/);
+    t.mock.timers.tick(deadline - 1);
+    assert.equal(signal.aborted, false);
+    t.mock.timers.tick(1);
+    assert.equal(signal.aborted, true);
+    await timedOut;
+  });
+}
+
+test('the deadline does not abort work after a successful reply', async (t) => {
+  t.mock.timers.enable({ apis: ['setTimeout'] });
+  let observed;
+  const result = await withApiTimeout(undefined, async (signal) => {
+    observed = signal;
+    return 'done';
+  });
+  assert.equal(result, 'done');
+  t.mock.timers.tick(4_001);
+  assert.equal(observed.aborted, false);
+});

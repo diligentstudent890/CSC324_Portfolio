@@ -1,7 +1,7 @@
 +++
 title = "Quality"
 category = "Engineering"
-weight = 4
+weight = 8
 +++
 
 ## How much can a student trust “Open”?
@@ -54,9 +54,11 @@ The [parallel requests](../../evidence/index.html#frontend-src-lib-api-js-de3e60
 | Backend behavior | 193 tests passed with MySQL 8.4. [Coverage settings](../../evidence/index.html#quality-coverage) require 100% for `backend/src`, with explicit exclusions. The measured 703 statements and 144 branches exclude the separate database package. |
 | Agreement with a specification | The [Lean workflow](../../evidence/index.html#quality-proof) regenerates the sign-up decision table. [Python tests](../../evidence/index.html#quality-model-check) make 330 comparisons across 198 rows, including the exact instant of expiry. This checks one decision rule. Database timing and delivery of email still need integration checks. |
 | Local checks | [Mitch’s backend script](../../evidence/index.html#quality-local-checks) runs the tests, coverage, Ruff, type checks and dependency checks with one command. It reports skipped proofs if Lean is missing. The CI proof job closes that gap. Strict type checking currently covers two modules. |
-| Review and maintenance | [A failing build after PR #29](../../evidence/index.html#run-46995771806) caught a stale import and an assumption that Noyce was empty. [PR #30](../../evidence/index.html#pr-30) restored the build. A dedicated empty fixture would keep the test independent of future campus changes. |
+| Review and maintenance | [A failing build after PR #29](../../evidence/index.html#run-46995771806) caught a stale import. The repair also addressed a test that assumed Noyce was empty. [PR #30](../../evidence/index.html#pr-30) restored the build. A dedicated empty fixture would keep the test independent of future campus changes. |
 
 ## What to fix first
+
+If I were making the case for my work, I would start with the room-count regression. I can explain why the screen was wrong, point to a test that recreates the disagreement and show which layer now owns the decision. I would apply that same standard first to booking consistency. A delayed list can be refreshed. A partially saved booking can leave two students acting on conflicting information.
 
 1. **Make a booking one database transaction.** The [route](../../evidence/index.html#quality-booking-route) saves the claim before a [separate commit](../../evidence/index.html#quality-room-counter) changes the status and building count. A failure in between could leave a held room marked Open. Move all three writes into one transaction and interrupt it in a test. After rollback, the holder, status and count should all match their starting values.
 2. **Keep healthy buildings current.** Repeat the Noyce failure with the [same nine rooms](../../evidence/files/filter-rooms.json). N1120 should update to Taken immediately while Noyce alone shows its last successful sync. Then fail one HSSC wing and verify that the other two never appear as a complete building.

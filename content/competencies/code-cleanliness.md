@@ -53,6 +53,8 @@ One finding mattered to the reservation flow. The name `record_daily_reset(at)` 
 
 ## Where the checks still fall short
 
+The most useful distinction for me was what I could safely let a tool fix. Prettier could restore the path constant without changing its value. A warning about `refresh` required me to inspect when React attaches and removes the listeners. I would want a reviewer to see that decision even if the code already looked consistent.
+
 A clean format check and a successful build can coexist with stale event handlers. The next step for the shared frontend workflow is to run the local hook checks on pull requests, then add a test that mounts, unmounts and remounts the campus hook. A single window focus event should trigger exactly one refresh after the second mount. That would catch a listener left behind by the first mount.
 
 ## Project evidence

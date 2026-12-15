@@ -16,9 +16,11 @@ My task asked participants to point to where they would look for a saved room on
 
 ## What we learned
 
-My design recommendation was to put Saved in the middle of the bottom navigation, where a returning user could reach it with a thumb. Our write-up ties that recommendation to the comparison with similar apps.
+The [early sketch](../../evidence/index.html#prototyping1-p1) showed a way to mark individual rooms, but its main navigation emphasized the map and list. I realized the two halves of a bookmark feature answer different questions. A star tells me how to keep this room. It does very little to tell me where to find it tomorrow.
 
-A separate team question concerned the effort students would accept when reporting a room. In the digital walkthrough, participants were willing to scan a QR code, confirm the room and optionally enter an end time. They resisted a required login. That result gave us a concrete limit for the proposed reporting flow: someone standing at the door should be able to finish with a scan and a confirmation. Whether students would keep reporting rooms over time remained open.
+Comparing similar apps led me to recommend a persistent Saved destination in the middle of the bottom bar. That placement gives it the same importance as Rooms and Map. The prototype helped me choose what to build. I would use an unprompted return visit to find out whether that choice actually works.
+
+A separate team question concerned the effort students would accept when reserving a room. In the digital walkthrough, participants were willing to scan a QR code, confirm the room and optionally enter an end time. They resisted a required login. That result gave us a concrete limit for the proposed reservation flow: someone standing at the door should be able to finish with a scan and a confirmation. Whether students would remember to release a room when they left was still open.
 
 ## Project evidence
 

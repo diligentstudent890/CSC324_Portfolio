@@ -23,6 +23,12 @@ server: {
 | Flask startup · Mitch | The backend calculates the root from `__file__`, adds `db/src` to the import path and changes to the root before importing the query module. [`backend/src/app.py` at `ecf6d84`, lines 9–23](../../evidence/index.html#backend-src-app-py-ecf6d84-l9-23) |
 | Automated build and deployment handoff | GitHub Actions runs the Vite production build. The output is `dist/`. The production host must forward `/api` to Flask. [Workflow, lines 34–43](../../evidence/index.html#github-workflows-frontend-yml-de3e60b-l18-43) · [My frontend README, lines 22–29](../../evidence/index.html#frontend-readme-md-248dc74-l22-29) |
 
+## How I isolated the failure
+
+A successful Vite build told me that the browser code could be bundled. It said nothing about whether Python could load the query module. Running the import check separately reproduced the failure before Flask handled a request, which let me rule out the browser proxy as its cause. I could give Mitch a failing command and the two paths involved without adding a frontend workaround for a backend startup problem.
+
+I also learned to separate building from deploying. The workflow produces the frontend bundle. The development proxy disappears from that bundle, so the host still has to forward API requests. My release check would load a real room through the deployed address and confirm the response reaches the same list I tested locally.
+
 ## Project evidence
 
 - [Vite development server · port and API proxy](../../evidence/index.html#frontend-vite-config-js-de3e60b-l4-13)

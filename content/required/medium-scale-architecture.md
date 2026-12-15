@@ -18,6 +18,12 @@ Our HSSC room lookup uses a three-tier client–server architecture. [Component 
 
 I included all three HSSC floors in the frontend requirements and specified that the client should use our existing room API. Codex implemented the request, validation and grouping logic and ran the frontend checks. [My integration commit `248dc74`](../../evidence/index.html#commit-248dc74b4573)
 
+## How I decided which layer should change
+
+A request for HSSC gave me a practical test of the boundaries. Myles’s query can look up a wing using its stored name, and Mitch’s route can return the same records to any client. Combining those wings into one choice is a decision about how a student navigates. Keeping that decision in the client let me change the picker without changing the tables or asking the API to recognize an extra building.
+
+The trade-off is that one screen depends on several responses. I could see the cost when [a simulated failure in Noyce](../../competencies/quality/index.html#one-failed-building-can-affect-the-whole-campus) delayed an HSSC update. I would keep the three layers and narrow the unit of refresh to one displayed building.
+
 **Frontend request** · `frontend/src/lib/api.js`, lines 73–80
 
 ```js

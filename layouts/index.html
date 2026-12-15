@@ -2,7 +2,10 @@
 <section class="hero">
   <p class="eyebrow">CSC 324 / Software Design and Development</p>
   <h1>Campus Heatmap<span>Portfolio</span></h1>
-  <p class="byline">Brian He</p>
+  <div class="hero-byline">
+    <p class="byline">Brian He</p>
+    {{ with site.GetPage "/reflection" }}<a href="{{ .RelPermalink | replaceRE "/$" "/index.html" }}">{{ .Title }} <span aria-hidden="true">→</span></a>{{ end }}
+  </div>
 </section>
 {{ range site.Sections.ByWeight }}
 <section>

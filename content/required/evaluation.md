@@ -6,7 +6,9 @@ weight = 8
 
 ## Prototype study records
 
-**Study materials** · One week, physical and digital prototypes. We developed the physical prototype together. Mitch Paiva drew most of the digital prototype. [Group study report, pp. 1–2](../../evidence/index.html#csc-324-heatmap-research-questions-p1-2)
+I evaluated whether someone returning to the prototype could find a room they had saved. I gave participants the goal and asked them to point to their first choice without naming a control. Myles used a walkthrough for a different question. He wanted to see which steps people would accept to reserve a room. The pointing task made navigation the focus, while the walkthrough gave participants a chance to object to a specific step.
+
+We worked with physical and digital prototypes over one week. We developed the physical prototype together. Mitch Paiva drew most of the digital prototype. [Group study report, pp. 1–2](../../evidence/index.html#csc-324-heatmap-research-questions-p1-2)
 
 | Researcher and task | Result or design decision in the study report |
 | --- | --- |
@@ -22,6 +24,12 @@ const ITEMS = [
   { id: 'map', label: 'Map', accessibleLabel: 'Map view', icon: Map },
 ];
 ```
+
+## What I would change and measure
+
+The reaction to login gave me a concrete concern about the working app. A signed-out student can choose a room, but [opening the account view clears the selection](../../evidence/index.html#login-departure). After sign-in the [return handler](../../evidence/index.html#login-return) restores the tab. Asking someone to locate the room again adds work precisely where participants were already reluctant to continue.
+
+I would carry the room ID through sign-in, refresh its availability and ask for confirmation before reserving. I would compare the current and revised flows by recording how many students return to the intended room without help, where they stop and how many repeat a search. For Saved, I would give a returning student the same goal on the working app and record their first tap. That would test my placement recommendation separately from the team’s reservation findings.
 
 ## Project evidence
 

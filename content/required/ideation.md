@@ -18,6 +18,10 @@ My teammates used two other techniques. In the World's Worst Idea exercise, putt
 - **Make the search short.** Let a student narrow the list by floor, room type and open status. These choices mirror the decisions students were already making as they crossed HSSC from wing to wing.
 - **Show how recent the information is.** A last-updated time helps a student decide whether to trust the trip. For a student-reported version, a quick correction at the door and a way to expire old reports are also design requirements. QR check-in and automatic expiry were proposals in the mind map. The implemented list shows filters, room status and refresh information.
 
+## Why I chose the room finder
+
+I compared the ideas by asking what Sophie could do immediately after opening each one. A forecast could suggest a quieter hour, and a friends map could tell her who was nearby. Neither gave her group a particular room to try. The room finder could answer that question with one building’s inventory, so I could test the most important part of the idea before asking anyone to share their location.
+
 ## Project evidence
 
 - [My mind map and candidate designs · `dox/needfinding.pdf`, p. 9](../../evidence/index.html#needfinding-p9)

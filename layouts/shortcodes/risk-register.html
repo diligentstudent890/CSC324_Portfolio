@@ -1,0 +1,20 @@
+{{- $items := resources.Get "risk-register.json" | transform.Unmarshal -}}
+<div class="risk-register">
+  {{ range uniq (apply $items "index" "." "impact") }}
+    {{ $group := where $items "impact" . }}
+    <details>
+      <summary>{{ . }} <span>({{ len $group }})</span></summary>
+      <dl>
+        {{ range $group }}
+        <dt>{{ .id }} · {{ .threat }}</dt>
+        <dd>
+          <div><strong>Actor</strong> · {{ .actor }}</div>
+          <div><strong>Asset</strong> · {{ .asset }}</div>
+          <div><strong>{{ .risk }} residual risk</strong> · {{ .state }}</div>
+          <p>{{ .handling }}</p>
+        </dd>
+        {{ end }}
+      </dl>
+    </details>
+  {{ end }}
+</div>
