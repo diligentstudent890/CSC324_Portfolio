@@ -1,0 +1,33 @@
+Room Reserve | Historical replay | 2026-12-18 | Codex
+Isolated Git snapshots, temporary SQLite files, injected Node fetch responses.
+The negative summary used for the frontend is a synthetic input.
+
+STARTUP
+248dc74 import and GET probe, exit 1
+ModuleNotFoundError: No module named 'db'
+ecf6d84 import and GET probe, exit 0
+database relative to repo: room-reserve.db
+query module: db/src/queries.py
+/api/buildings 200 rows 5
+/api/buildings/NHSSC/rooms 200 rows 27
+
+COUNTS
+d0fa6fe before first update: Open, stored=1, observed=1
+  Taken stored 0 open rows 0
+  Locked stored -1 open rows 0
+  Open stored 0 open rows 1
+  correct transitions: 7 of 9. Mismatches: [['Taken', 'Locked'], ['Locked', 'Taken']]
+e12dc8f before first update: Open, stored=1, observed=1
+  Taken stored 0 open rows 0
+  Locked stored 0 open rows 0
+  Open stored 1 open rows 1
+  correct transitions: 9 of 9. Mismatches: []
+73a5d48 before first update: Open, stored=1, observed=1
+  Taken stored 0 open rows 0
+  Locked stored 0 open rows 0
+  Open stored 1 open rows 1
+  correct transitions: 9 of 9. Mismatches: []
+
+INVENTORY
+d0fa6fe {"paths":["/api/buildings"],"source":"demo","rows":15,"summary":null}
+248dc74 {"paths":["/api/buildings","/api/buildings/NHSSC/rooms"],"source":"api","rows":1,"summary":[{"name":"HSSC","room_count":1,"open_count":1}]}

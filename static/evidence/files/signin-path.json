@@ -1,0 +1,23 @@
+{
+  "revision": "de3e60bd38188dd84d4d7efd6f106c2a9fdfd72f",
+  "tested": "2026-12-18",
+  "runBy": "Codex",
+  "method": "Local React production bundle with Playwright and simulated API responses. No human participants.",
+  "scenario": "Open N1120, use the login action, simulate successful login and inspect the visible room list before reopening the room.",
+  "observed": {
+    "signed": true,
+    "requests": [
+      "GET /api/auth/me",
+      "GET /api/buildings",
+      "GET /api/buildings/NHSSC/rooms",
+      "GET /api/buildings/AHSSC/rooms",
+      "GET /api/buildings/SHSSC/rooms",
+      "GET /api/buildings/Noyce/rooms",
+      "POST /api/auth/login",
+      "GET /api/reservation",
+      "GET /api/saved"
+    ],
+    "dialogAfterLogin": 0,
+    "roomCard": true
+  }
+}

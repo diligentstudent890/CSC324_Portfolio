@@ -1,0 +1,1 @@
+{"browser":{"browserName":"chromium","isolated":true,"launchOptions":{"channel":"chrome","headless":true},"contextOptions":{"viewport":{"width":390,"height":844},"deviceScaleFactor":2,"hasTouch":true,"isMobile":true,"reducedMotion":"reduce","locale":"en-US"}}}

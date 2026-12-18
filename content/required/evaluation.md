@@ -4,37 +4,31 @@ category = "Design"
 weight = 8
 +++
 
-## Prototype study records
+*“Yesterday you bookmarked one room. You’ve forgotten its number. Find it and open its details.”*
 
-I evaluated whether someone returning to the prototype could find a room they had saved. I gave participants the goal and asked them to point to their first choice without naming a control. Myles used a walkthrough for a different question. He wanted to see which steps people would accept to reserve a room. The pointing task made navigation the focus, while the walkthrough gave participants a chance to object to a specific step.
+My friend Ms. Pretty tried [Room Reserve](../../evidence/index.html#evaluation-features) for a small usability study. This was the first of [two tasks](../../evidence/files/room-study-protocol.txt) I set up. Back when we were [sketching the app](../../evidence/index.html#csc-324-heatmap-research-questions-p2), I’d suggested putting *Saved* in the [middle of the bottom bar](../../evidence/index.html#frontend-src-components-liquidglassnav-jsx-de3e60b-l4-8). I left the word *Saved* out of the task to see where she’d look first.
 
-We worked with physical and digital prototypes over one week. We developed the physical prototype together. Mitch Paiva drew most of the digital prototype. [Group study report, pp. 1–2](../../evidence/index.html#csc-324-heatmap-research-questions-p1-2)
+One thing I overlooked was how easy it was to skip the tab altogether. The test account had just nine rooms, and [A2240](../../evidence/files/study-saved.png) was the only one with a filled bookmark. You could pick it out just by scrolling. I’d keep that shortcut. Next time I’d bookmark a few rooms across different buildings and ask someone to show me all of them.
 
-| Researcher and task | Result or design decision in the study report |
-| --- | --- |
-| I designed a task asking participants to point to where they expected to find a saved room. | After comparing similar apps, I recommended placing Saved in the “middle of the bottom bar.” [My study notes, p. 2](../../evidence/index.html#csc-324-heatmap-research-questions-p2) |
-| Myles Bohrer-Purnell · walk through reserving a room with the digital prototype | Participants accepted scanning, confirming and optionally entering an end time. A required login drew resistance. The report proposed an automatic reset or a reservation time limit. [Walkthrough and follow-up proposals, pp. 1–2](../../evidence/index.html#csc-324-heatmap-research-questions-p1-2) |
+The second task was to book N1120 for 15 minutes. I picked 15 because the form starts at 30. When I [replayed the task](../../evidence/files/study-booked.png) for these screenshots, the booking went through and the app showed *Taken* in red. That’s exactly what I’d expect to see if someone else had beaten me to it. The clearest sign that I’d actually gotten the room was the button that let me cancel it.
 
-**Implemented navigation** · I specified how the bottom bar should respond to taps and drags. Codex implemented the frontend control. `frontend/src/components/LiquidGlassNav.jsx`, lines 4–8. [Room Reserve source](../../evidence/index.html#frontend-src-components-liquidglassnav-jsx-de3e60b-l4-8)
+{{< screen-pair
+  first="study-choice"
+  firstAlt="Task 2 asks for N1120 for 15 minutes. The 15-minute option is selected above the button labeled Reserve this room."
+  firstCaption="I picked 15 minutes. The button still says “Reserve this room.”"
+  second="study-booked"
+  secondAlt="After a successful booking, N1120 is marked Taken. Reserved until 8:49 AM and End reservation appear below."
+  secondCaption="The red “Taken” label sits above “Reserved until 8:49 AM.”"
+>}}
 
-```js
-const ITEMS = [
-  { id: 'list', label: 'Rooms', accessibleLabel: 'Room list', icon: List },
-  { id: 'saved', label: 'Saved', accessibleLabel: 'Saved rooms', icon: Bookmark },
-  { id: 'map', label: 'Map', accessibleLabel: 'Map view', icon: Map },
-];
-```
-
-## What I would change and measure
-
-The reaction to login gave me a concrete concern about the working app. A signed-out student can choose a room, but [opening the account view clears the selection](../../evidence/index.html#login-departure). After sign-in the [return handler](../../evidence/index.html#login-return) restores the tab. Asking someone to locate the room again adds work precisely where participants were already reluctant to continue.
-
-I would carry the room ID through sign-in, refresh its availability and ask for confirmation before reserving. I would compare the current and revised flows by recording how many students return to the intended room without help, where they stop and how many repeat a search. For Saved, I would give a returning student the same goal on the working app and record their first tap. That would test my placement recommendation separately from the team’s reservation findings.
+I’d put **Reserved by you until 8:49 AM** right next to N1120 and leave *Taken* for everyone else. The button could say **Reserve for 15 minutes** so I can double-check the time before I tap. I’d try both versions with students and ask, “Your friends are on their way over. What would you text them?” I’d want to hear whether they’re sure they have the room and when they need to leave.
 
 ## Project evidence
 
-- [Heatmap Research Questions, pp. 1–2 · Myles’s reservation walkthrough and participant feedback](../../evidence/index.html#csc-324-heatmap-research-questions-p1-2)
-- [Heatmap Research Questions, p. 2 · my Saved-room pointing task](../../evidence/index.html#csc-324-heatmap-research-questions-p2)
-- [Prototype 1 · map and list sketches](../../evidence/index.html#prototyping1-p1) · [Prototype 2 · campus and floor views](../../evidence/index.html#prototyping2-p1)
-- [Sprint 2 Planning, p. 1 · planned MVP study](../../evidence/index.html#sprint2planning-p1)
-- [Project AI disclosure for frontend development · `README.md`, lines 163–173](../../evidence/index.html#readme-md-de3e60b-l161-179)
+I worked on the room list and the booking flow. Codex helped me build the study version and replay the tasks for the screenshots.
+
+- [Task prompts and success criteria](../../evidence/files/room-study-protocol.txt) · [Saved view](../../evidence/files/study-saved.png) · [duration selection](../../evidence/files/study-choice.png) · [confirmation](../../evidence/files/study-booked.png).
+- [Saved navigation, `LiquidGlassNav.jsx`, lines 4–8](../../evidence/index.html#frontend-src-components-liquidglassnav-jsx-de3e60b-l4-8) · [room filtering, `App.jsx`, lines 343–356](../../evidence/index.html#filter-predicate)
+- [Duration controls, `RoomReservationControls.jsx`, lines 74–103](../../evidence/index.html#booking-duration-form) · [current booking, lines 37–48](../../evidence/index.html#study-booked-controls)
+- [Signed-out flow](../../evidence/index.html#login-departure) and [return from login](../../evidence/index.html#login-return) (both tasks started signed in).
+- [My initial design question and our team’s prototype research](../../evidence/index.html#csc-324-heatmap-research-questions-p1-2) · [Sprint 2 study plan](../../evidence/index.html#sprint2planning-p1) · [project roles and AI assistance](../../evidence/index.html#readme-md-de3e60b-l161-179)

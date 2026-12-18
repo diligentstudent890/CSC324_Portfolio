@@ -339,6 +339,10 @@
         {
           "slug": "medium-scale-architecture",
           "title": "Medium-scale architecture"
+        },
+        {
+          "slug": "infrastructure",
+          "title": "Infrastructure"
         }
       ]
     },
@@ -427,6 +431,10 @@
           "slug": "quality",
           "title": "Quality",
           "section": "competencies"
+        },
+        {
+          "slug": "collaboration",
+          "title": "Collaboration"
         }
       ]
     },
@@ -1804,6 +1812,10 @@
           "slug": "quality",
           "title": "Quality",
           "section": "competencies"
+        },
+        {
+          "slug": "testing-infrastructure",
+          "title": "Testing infrastructure"
         }
       ]
     },
@@ -1966,6 +1978,10 @@
         {
           "slug": "testing-infrastructure",
           "title": "Testing infrastructure"
+        },
+        {
+          "slug": "collaboration",
+          "title": "Collaboration"
         }
       ]
     },
@@ -2008,6 +2024,10 @@
         {
           "slug": "collaboration",
           "title": "Collaboration"
+        },
+        {
+          "slug": "testing-infrastructure",
+          "title": "Testing infrastructure"
         }
       ]
     },
@@ -2124,10 +2144,6 @@
       "pdfLabel": "Open original PDF · 1 page",
       "citedIn": [
         {
-          "slug": "evaluation",
-          "title": "Evaluation"
-        },
-        {
           "slug": "prototyping",
           "title": "Prototyping"
         }
@@ -2161,10 +2177,6 @@
       "pdf": "files/prototyping2.pdf#page=1",
       "pdfLabel": "Open original PDF · 1 page",
       "citedIn": [
-        {
-          "slug": "evaluation",
-          "title": "Evaluation"
-        },
         {
           "slug": "prototyping",
           "title": "Prototyping"
@@ -3124,6 +3136,10 @@
           "slug": "code-cleanliness",
           "title": "Code cleanliness",
           "section": "competencies"
+        },
+        {
+          "slug": "medium-scale-abstraction",
+          "title": "Medium-scale abstraction"
         }
       ]
     },
@@ -3493,6 +3509,10 @@
           "slug": "user-interface-design",
           "title": "User interface design",
           "section": "competencies"
+        },
+        {
+          "slug": "evaluation",
+          "title": "Evaluation"
         }
       ]
     },
@@ -3811,6 +3831,10 @@
           "slug": "quality",
           "title": "Quality",
           "section": "competencies"
+        },
+        {
+          "slug": "medium-scale-abstraction",
+          "title": "Medium-scale abstraction"
         }
       ]
     },
@@ -4440,6 +4464,11 @@
         {
           "slug": "medium-scale-abstraction",
           "title": "Medium-scale abstraction"
+        },
+        {
+          "slug": "advanced-testing-strategies",
+          "title": "Advanced testing strategies",
+          "section": "competencies"
         }
       ]
     },
@@ -4481,6 +4510,10 @@
         {
           "slug": "testing-strategies",
           "title": "Testing strategies"
+        },
+        {
+          "slug": "collaboration",
+          "title": "Collaboration"
         }
       ]
     },
@@ -4656,6 +4689,1083 @@
         {
           "slug": "collaboration",
           "title": "Collaboration"
+        }
+      ]
+    },
+    {
+      "id": "reservation-banner",
+      "kind": "Code and documentation",
+      "title": "App.jsx · de3e60b · lines 573–581",
+      "origin": "https://github.com/grinnell-csc324-fall-2026/room-reserve/blob/de3e60bd38188dd84d4d7efd6f106c2a9fdfd72f/frontend/src/App.jsx#L573-L581",
+      "facts": [
+        {
+          "label": "File",
+          "value": "frontend/src/App.jsx"
+        },
+        {
+          "label": "Revision",
+          "value": "de3e60bd38188dd84d4d7efd6f106c2a9fdfd72f"
+        }
+      ],
+      "first": 573,
+      "lines": [
+        "            <CurrentReservation",
+        "              reservation={reservation}",
+        "              room={reservedRoom}",
+        "              pending={reservationPending || authLoading}",
+        "              error={reservationError?.roomId === reservedRoomId ? reservationError?.message : ''}",
+        "              onEnd={handleEndReservation}",
+        "              onViewRoom={setSelectedRoom}",
+        "            />",
+        "            {account && reservationLoadError && ("
+      ],
+      "citedIn": [
+        {
+          "slug": "medium-scale-abstraction",
+          "title": "Medium-scale abstraction"
+        }
+      ]
+    },
+    {
+      "id": "ci-old-node",
+      "kind": "Code and documentation",
+      "title": "node.js.yml · 248dc74 · lines 22–31",
+      "origin": "https://github.com/grinnell-csc324-fall-2026/room-reserve/blob/248dc74b457346cb23b80d923e831015e871b838/.github/workflows/node.js.yml#L22-L31",
+      "facts": [
+        {
+          "label": "File",
+          "value": ".github/workflows/node.js.yml"
+        },
+        {
+          "label": "Revision",
+          "value": "248dc74b457346cb23b80d923e831015e871b838"
+        }
+      ],
+      "first": 22,
+      "lines": [
+        "    steps:",
+        "    - uses: actions/checkout@v4",
+        "    - name: Use Node.js ${{ matrix.node-version }}",
+        "      uses: actions/setup-node@v4",
+        "      with:",
+        "        node-version: ${{ matrix.node-version }}",
+        "        cache: 'npm'",
+        "    - run: npm ci",
+        "    - run: npm run build --if-present",
+        "    - run: npm test"
+      ],
+      "citedIn": [
+        {
+          "slug": "testing-infrastructure",
+          "title": "Testing infrastructure"
+        }
+      ]
+    },
+    {
+      "id": "ci-root-package",
+      "kind": "Code and documentation",
+      "title": "package.json · 248dc74 · lines 1–8",
+      "origin": "https://github.com/grinnell-csc324-fall-2026/room-reserve/blob/248dc74b457346cb23b80d923e831015e871b838/package.json#L1-L8",
+      "facts": [
+        {
+          "label": "File",
+          "value": "package.json"
+        },
+        {
+          "label": "Revision",
+          "value": "248dc74b457346cb23b80d923e831015e871b838"
+        }
+      ],
+      "first": 1,
+      "lines": [
+        "{",
+        "  \"name\": \"room-reserve\",",
+        "  \"version\": \"1.0.0\",",
+        "  \"description\": \"\",",
+        "  \"main\": \"index.js\",",
+        "  \"scripts\": {",
+        "    \"test\": \"echo \\\"Error: no test specified\\\" && exit 1\"",
+        "  },"
+      ],
+      "citedIn": [
+        {
+          "slug": "testing-infrastructure",
+          "title": "Testing infrastructure"
+        }
+      ]
+    },
+    {
+      "id": "ci-front-fix",
+      "kind": "Code and documentation",
+      "title": "frontend.yml · 6338215 · lines 14–47",
+      "origin": "https://github.com/grinnell-csc324-fall-2026/room-reserve/blob/633821542badb7d8ce1d6f3bb5001df45b038143/.github/workflows/frontend.yml#L14-L47",
+      "facts": [
+        {
+          "label": "File",
+          "value": ".github/workflows/frontend.yml"
+        },
+        {
+          "label": "Revision",
+          "value": "633821542badb7d8ce1d6f3bb5001df45b038143"
+        }
+      ],
+      "first": 14,
+      "lines": [
+        "defaults:",
+        "  run:",
+        "    working-directory: frontend",
+        "",
+        "jobs:",
+        "  frontend:",
+        "    runs-on: ubuntu-latest",
+        "    strategy:",
+        "      matrix:",
+        "        # The two Node versions still supported (LTS) as of late 2026.",
+        "        node-version: [22.x, 24.x]",
+        "    steps:",
+        "      - uses: actions/checkout@v5",
+        "",
+        "      - uses: actions/setup-node@v5",
+        "        with:",
+        "          node-version: ${{ matrix.node-version }}",
+        "          cache: npm",
+        "          cache-dependency-path: frontend/package-lock.json",
+        "",
+        "      # A clean install of exactly the versions in package-lock.json.",
+        "      - name: Install",
+        "        run: npm ci",
+        "",
+        "      - name: Run tests",
+        "        run: npm test",
+        "",
+        "      # Fails if the app does not compile for production.",
+        "      - name: Build",
+        "        run: npm run build",
+        "",
+        "      # Checks the libraries that ship to users against known security holes.",
+        "      - name: Check libraries for known vulnerabilities (npm audit)",
+        "        run: npm audit --omit=dev"
+      ],
+      "citedIn": [
+        {
+          "slug": "testing-infrastructure",
+          "title": "Testing infrastructure"
+        }
+      ]
+    },
+    {
+      "id": "ci-old-seed",
+      "kind": "Code and documentation",
+      "title": "test_app.py · bc2af7c · lines 111–117",
+      "origin": "https://github.com/grinnell-csc324-fall-2026/room-reserve/blob/bc2af7c9455b8fe20756a62a3e8024079d6b57a7/backend/tests/test_app.py#L111-L117",
+      "facts": [
+        {
+          "label": "File",
+          "value": "backend/tests/test_app.py"
+        },
+        {
+          "label": "Revision",
+          "value": "bc2af7c9455b8fe20756a62a3e8024079d6b57a7"
+        }
+      ],
+      "first": 111,
+      "lines": [
+        "    # Fill it with Myles's own seed() and his list of HSSC rooms.",
+        "    sys.path.insert(0, str(REPO / \"db\" / \"src\"))",
+        "    import seed",
+        "    from hssc_rooms import HSSC_ROOMS",
+        "",
+        "    with seed.connect(TEST_DATABASE) as repo:",
+        "        seed.seed(repo, HSSC_ROOMS)"
+      ],
+      "citedIn": [
+        {
+          "slug": "testing-infrastructure",
+          "title": "Testing infrastructure"
+        }
+      ]
+    },
+    {
+      "id": "ci-new-seed",
+      "kind": "Code and documentation",
+      "title": "test_app.py · 4f6e208 · lines 111–117",
+      "origin": "https://github.com/grinnell-csc324-fall-2026/room-reserve/blob/4f6e2088e381284ce13044930d22edbacc3675bb/backend/tests/test_app.py#L111-L117",
+      "facts": [
+        {
+          "label": "File",
+          "value": "backend/tests/test_app.py"
+        },
+        {
+          "label": "Revision",
+          "value": "4f6e2088e381284ce13044930d22edbacc3675bb"
+        }
+      ],
+      "first": 111,
+      "lines": [
+        "    # Fill it with Myles's own seed() and his list of rooms (HSSC and Noyce).",
+        "    sys.path.insert(0, str(REPO / \"db\" / \"src\"))",
+        "    import seed",
+        "    from rooms_list import ROOMS_LIST",
+        "",
+        "    with seed.connect(TEST_DATABASE) as repo:",
+        "        seed.seed(repo, ROOMS_LIST)"
+      ],
+      "citedIn": [
+        {
+          "slug": "testing-infrastructure",
+          "title": "Testing infrastructure"
+        }
+      ]
+    },
+    {
+      "id": "ci-old-empty",
+      "kind": "Code and documentation",
+      "title": "test_app.py · bc2af7c · lines 330–337",
+      "origin": "https://github.com/grinnell-csc324-fall-2026/room-reserve/blob/bc2af7c9455b8fe20756a62a3e8024079d6b57a7/backend/tests/test_app.py#L330-L337",
+      "facts": [
+        {
+          "label": "File",
+          "value": "backend/tests/test_app.py"
+        },
+        {
+          "label": "Revision",
+          "value": "bc2af7c9455b8fe20756a62a3e8024079d6b57a7"
+        }
+      ],
+      "first": 330,
+      "lines": [
+        "    def test_building_with_no_rooms_returns_an_empty_list(self):",
+        "        self.assertEqual(self.rooms_in(\"Noyce\"), [])",
+        "",
+        "    def test_unknown_building_is_a_json_404(self):",
+        "        for name in (\"Nope\", \"HSS\", \"NHSSC2\"):",
+        "            with self.subTest(name=name):",
+        "                response = self.client.get(f\"/api/buildings/{name}/rooms\")",
+        "                self.assert_json_error(response, 404, \"Building not found\")"
+      ],
+      "citedIn": [
+        {
+          "slug": "testing-infrastructure",
+          "title": "Testing infrastructure"
+        }
+      ]
+    },
+    {
+      "id": "ci-new-empty",
+      "kind": "Code and documentation",
+      "title": "test_app.py · 4f6e208 · lines 330–337",
+      "origin": "https://github.com/grinnell-csc324-fall-2026/room-reserve/blob/4f6e2088e381284ce13044930d22edbacc3675bb/backend/tests/test_app.py#L330-L337",
+      "facts": [
+        {
+          "label": "File",
+          "value": "backend/tests/test_app.py"
+        },
+        {
+          "label": "Revision",
+          "value": "4f6e2088e381284ce13044930d22edbacc3675bb"
+        }
+      ],
+      "first": 330,
+      "lines": [
+        "    def test_building_with_no_rooms_returns_an_empty_list(self):",
+        "        self.assertEqual(self.rooms_in(\"JRC\"), [])  # JRC has no rooms in Myles's list yet",
+        "",
+        "    def test_unknown_building_is_a_json_404(self):",
+        "        for name in (\"Nope\", \"HSS\", \"NHSSC2\"):",
+        "            with self.subTest(name=name):",
+        "                response = self.client.get(f\"/api/buildings/{name}/rooms\")",
+        "                self.assert_json_error(response, 404, \"Building not found\")"
+      ],
+      "citedIn": [
+        {
+          "slug": "testing-infrastructure",
+          "title": "Testing infrastructure"
+        }
+      ]
+    },
+    {
+      "id": "ci-noyce-seed",
+      "kind": "Code and documentation",
+      "title": "rooms_list.py · bc2af7c · lines 69–86",
+      "origin": "https://github.com/grinnell-csc324-fall-2026/room-reserve/blob/bc2af7c9455b8fe20756a62a3e8024079d6b57a7/db/src/rooms_list.py#L69-L86",
+      "facts": [
+        {
+          "label": "File",
+          "value": "db/src/rooms_list.py"
+        },
+        {
+          "label": "Revision",
+          "value": "bc2af7c9455b8fe20756a62a3e8024079d6b57a7"
+        }
+      ],
+      "first": 69,
+      "lines": [
+        "    # Noyce",
+        "    ['Noyce', '1021', 1, 'Classroom', 'Open'],",
+        "    ['Noyce', '1022', 1, 'Classroom', 'Open'],",
+        "    ['Noyce', '1023', 1, 'Classroom', 'Open'],",
+        "    ['Noyce', '1245', 1, 'Classroom', 'Open'],",
+        "    ['Noyce', '1302', 1, 'Classroom', 'Open'],",
+        "    ['Noyce', '1531', 1, 'Classroom', 'Open'],",
+        "    ['Noyce', '1612', 1, 'Classroom', 'Open'],",
+        "    ['Noyce', '1822', 1, 'Classroom', 'Open'],",
+        "    ['Noyce', '2021', 2, 'Classroom', 'Open'],",
+        "    ['Noyce', '2022', 2, 'Classroom', 'Open'],",
+        "    ['Noyce', '2024', 2, 'Classroom', 'Open'],",
+        "    ['Noyce', '2132', 2, 'Classroom', 'Open'],  # Chem. discussion room; may be department-scheduled",
+        "    ['Noyce', '2243', 2, 'Classroom', 'Open'],",
+        "    ['Noyce', '2245', 2, 'Classroom', 'Open'],",
+        "    ['Noyce', '2402', 2, 'Classroom', 'Open'],  # Computer classroom",
+        "    ['Noyce', '2510', 2, 'Classroom', 'Open'],",
+        "    ['Noyce', '2517', 2, 'Classroom', 'Open'],"
+      ],
+      "citedIn": [
+        {
+          "slug": "testing-infrastructure",
+          "title": "Testing infrastructure"
+        }
+      ]
+    },
+    {
+      "id": "count-old-update",
+      "kind": "Code and documentation",
+      "title": "queries.py · d0fa6fe · lines 94–107",
+      "origin": "https://github.com/grinnell-csc324-fall-2026/room-reserve/blob/d0fa6fe455bfd7e3634c34a2893696406a662496/db/src/queries.py#L94-L107",
+      "facts": [
+        {
+          "label": "File",
+          "value": "db/src/queries.py"
+        },
+        {
+          "label": "Revision",
+          "value": "d0fa6fe455bfd7e3634c34a2893696406a662496"
+        }
+      ],
+      "first": 94,
+      "lines": [
+        "    current_status = cursor.execute(\"SELECT status FROM room WHERE room_id=?\", (room_id,)).fetchone()[0]",
+        "    room_building = cursor.execute(\"SELECT building FROM room WHERE room_id=?\", (room_id,)).fetchone()[0]",
+        "    building_open_count = cursor.execute(\"SELECT open_count FROM building WHERE name=?\", (room_building,)).fetchone()[0]",
+        "",
+        "    # Update room staus in databse",
+        "    cursor.execute(\"UPDATE room SET status=? WHERE room_id=?\", (new_status, room_id,))",
+        "",
+        "    # If the room is being updated to being open, add to open_count of building or subtract from it if being taken/locked",
+        "    if new_status != current_status:",
+        "        if new_status == 'Open':",
+        "            cursor.execute(\"UPDATE building SET open_count=? WHERE name=?\", (building_open_count+1, room_building,))",
+        "        else:",
+        "            cursor.execute(\"UPDATE building SET open_count=? WHERE name=?\", (building_open_count-1, room_building,))",
+        "    conn.commit()"
+      ],
+      "citedIn": [
+        {
+          "slug": "collaboration",
+          "title": "Collaboration"
+        }
+      ]
+    },
+    {
+      "id": "count-old-validator",
+      "kind": "Code and documentation",
+      "title": "api.js · d0fa6fe · lines 11–30",
+      "origin": "https://github.com/grinnell-csc324-fall-2026/room-reserve/blob/d0fa6fe455bfd7e3634c34a2893696406a662496/frontend/src/lib/api.js#L11-L30",
+      "facts": [
+        {
+          "label": "File",
+          "value": "frontend/src/lib/api.js"
+        },
+        {
+          "label": "Revision",
+          "value": "d0fa6fe455bfd7e3634c34a2893696406a662496"
+        }
+      ],
+      "first": 11,
+      "lines": [
+        "function validateBuildings(value) {",
+        "  if (!Array.isArray(value)) throw new Error('Invalid building response');",
+        "  const names = new Set();",
+        "  return value.map((building) => {",
+        "    if (",
+        "      !building ||",
+        "      typeof building.name !== 'string' ||",
+        "      !building.name.trim() ||",
+        "      !Number.isInteger(building.room_count) ||",
+        "      building.room_count < 0 ||",
+        "      !Number.isInteger(building.open_count) ||",
+        "      building.open_count < 0 ||",
+        "      names.has(building.name)",
+        "    ) {",
+        "      throw new Error('Invalid building record');",
+        "    }",
+        "    names.add(building.name);",
+        "    return building.name;",
+        "  });",
+        "}"
+      ],
+      "citedIn": [
+        {
+          "slug": "collaboration",
+          "title": "Collaboration"
+        }
+      ]
+    },
+    {
+      "id": "count-old-fallback",
+      "kind": "Code and documentation",
+      "title": "api.js · d0fa6fe · lines 103–117",
+      "origin": "https://github.com/grinnell-csc324-fall-2026/room-reserve/blob/d0fa6fe455bfd7e3634c34a2893696406a662496/frontend/src/lib/api.js#L103-L117",
+      "facts": [
+        {
+          "label": "File",
+          "value": "frontend/src/lib/api.js"
+        },
+        {
+          "label": "Revision",
+          "value": "d0fa6fe455bfd7e3634c34a2893696406a662496"
+        }
+      ],
+      "first": 103,
+      "lines": [
+        "    const buildings = names.map((name, index) => ({",
+        "      name,",
+        "      room_count: roomLists[index].length,",
+        "      open_count: roomLists[index].filter((room) => room.status === 'Open').length,",
+        "    }));",
+        "    if (controller.signal.aborted) throw abortReason(controller.signal);",
+        "    return { rooms, buildings, source: 'api' };",
+        "  } catch {",
+        "    controller.abort();",
+        "    if (signal?.aborted) throw abortReason(signal);",
+        "    return {",
+        "      rooms: demoRooms.map((room) => ({ ...room })),",
+        "      buildings: demoBuildings.map((building) => ({ ...building })),",
+        "      source: 'demo',",
+        "    };"
+      ],
+      "citedIn": [
+        {
+          "slug": "collaboration",
+          "title": "Collaboration"
+        }
+      ]
+    },
+    {
+      "id": "count-new-client",
+      "kind": "Code and documentation",
+      "title": "api.js · 248dc74 · lines 85–111",
+      "origin": "https://github.com/grinnell-csc324-fall-2026/room-reserve/blob/248dc74b457346cb23b80d923e831015e871b838/frontend/src/lib/api.js#L85-L111",
+      "facts": [
+        {
+          "label": "File",
+          "value": "frontend/src/lib/api.js"
+        },
+        {
+          "label": "Revision",
+          "value": "248dc74b457346cb23b80d923e831015e871b838"
+        }
+      ],
+      "first": 85,
+      "lines": [
+        "    const names = validateBuildings(await getJson('/api/buildings', controller.signal));",
+        "    const roomLists = await Promise.all(",
+        "      names.map(async (name) => {",
+        "        if (!isBuildingAvailable(name)) return [];",
+        "        const rooms = await getJson(",
+        "          '/api/buildings/' + encodeURIComponent(name) + '/rooms',",
+        "          controller.signal,",
+        "        );",
+        "        return validateRooms(rooms, name);",
+        "      }),",
+        "    );",
+        "    const rooms = roomLists.flat();",
+        "    if (new Set(rooms.map((room) => room.room_id)).size !== rooms.length) {",
+        "      throw new Error('Duplicate room identifiers');",
+        "    }",
+        "",
+        "    // Group HSSC wings only in navigation; room records and API paths keep their raw names.",
+        "    const summaries = new Map();",
+        "    names.forEach((rawName, index) => {",
+        "      const name = displayBuildingName(rawName);",
+        "      const summary = summaries.get(name) ?? { name, room_count: 0, open_count: 0 };",
+        "      summary.room_count += roomLists[index].length;",
+        "      summary.open_count += roomLists[index].filter((room) => room.status === 'Open').length;",
+        "      summaries.set(name, summary);",
+        "    });",
+        "    if (controller.signal.aborted) throw abortReason(controller.signal);",
+        "    return { rooms, buildings: [...summaries.values()], source: 'api' };"
+      ],
+      "citedIn": [
+        {
+          "slug": "collaboration",
+          "title": "Collaboration"
+        }
+      ]
+    },
+    {
+      "id": "count-new-validator",
+      "kind": "Code and documentation",
+      "title": "api.js · 248dc74 · lines 11–26",
+      "origin": "https://github.com/grinnell-csc324-fall-2026/room-reserve/blob/248dc74b457346cb23b80d923e831015e871b838/frontend/src/lib/api.js#L11-L26",
+      "facts": [
+        {
+          "label": "File",
+          "value": "frontend/src/lib/api.js"
+        },
+        {
+          "label": "Revision",
+          "value": "248dc74b457346cb23b80d923e831015e871b838"
+        }
+      ],
+      "first": 11,
+      "lines": [
+        "function validateBuildings(value) {",
+        "  if (!Array.isArray(value)) throw new Error('Invalid building response');",
+        "  const names = new Set();",
+        "  return value.map((building) => {",
+        "    if (",
+        "      !building ||",
+        "      typeof building.name !== 'string' ||",
+        "      !building.name.trim() ||",
+        "      names.has(building.name.toLowerCase())",
+        "    ) {",
+        "      throw new Error('Invalid building record');",
+        "    }",
+        "    names.add(building.name.toLowerCase());",
+        "    return building.name;",
+        "  });",
+        "}"
+      ],
+      "citedIn": [
+        {
+          "slug": "collaboration",
+          "title": "Collaboration"
+        }
+      ]
+    },
+    {
+      "id": "count-new-update",
+      "kind": "Code and documentation",
+      "title": "queries.py · e12dc8f · lines 108–122",
+      "origin": "https://github.com/grinnell-csc324-fall-2026/room-reserve/blob/e12dc8f409ceb790f8eba2156b0fdf397587dc71/db/src/queries.py#L108-L122",
+      "facts": [
+        {
+          "label": "File",
+          "value": "db/src/queries.py"
+        },
+        {
+          "label": "Revision",
+          "value": "e12dc8f409ceb790f8eba2156b0fdf397587dc71"
+        }
+      ],
+      "first": 108,
+      "lines": [
+        "    # Get information on room and building statuses needed for updating",
+        "    current_status = cursor.execute(\"SELECT status FROM room WHERE room_id=?\", (room_id,)).fetchone()[0]",
+        "    room_building = cursor.execute(\"SELECT building FROM room WHERE room_id=?\", (room_id,)).fetchone()[0]",
+        "    building_open_count = cursor.execute(\"SELECT open_count FROM building WHERE name=?\", (room_building,)).fetchone()[0]",
+        "",
+        "    # Update room staus in databse",
+        "    cursor.execute(\"UPDATE room SET status=? WHERE room_id=?\", (new_status, room_id,))",
+        "",
+        "    # If the room is being updated to being open, add to open_count of building or subtract from it if being taken/locked",
+        "    if new_status != current_status and (current_status == 'Open' or new_status == 'Open'):",
+        "        if new_status == 'Open':",
+        "            cursor.execute(\"UPDATE building SET open_count=? WHERE name=?\", (building_open_count+1, room_building,))",
+        "        else:",
+        "            cursor.execute(\"UPDATE building SET open_count=? WHERE name=?\", (building_open_count-1, room_building,))",
+        "    conn.commit()"
+      ],
+      "citedIn": [
+        {
+          "slug": "collaboration",
+          "title": "Collaboration"
+        }
+      ]
+    },
+    {
+      "id": "startup-before",
+      "kind": "Code and documentation",
+      "title": "app.py · 248dc74 · lines 10–28",
+      "origin": "https://github.com/grinnell-csc324-fall-2026/room-reserve/blob/248dc74b457346cb23b80d923e831015e871b838/backend/src/app.py#L10-L28",
+      "facts": [
+        {
+          "label": "File",
+          "value": "backend/src/app.py"
+        },
+        {
+          "label": "Revision",
+          "value": "248dc74b457346cb23b80d923e831015e871b838"
+        }
+      ],
+      "first": 10,
+      "lines": [
+        "USE_MOCK = False",
+        "",
+        "# Put backend/ and the repo root on the import path so the imports below",
+        "# work no matter which folder Flask is started from.",
+        "BACKEND_DIR = os.path.dirname(os.path.abspath(__file__))",
+        "REPO_ROOT = os.path.dirname(BACKEND_DIR)",
+        "sys.path.insert(0, BACKEND_DIR)",
+        "sys.path.insert(0, REPO_ROOT)",
+        "",
+        "if USE_MOCK:",
+        "    import mock_data as data",
+        "else:",
+        "    # db/queries.py opens \"room-reserve.db\" by a relative name, so run from",
+        "    # the repo root where that file lives, whichever folder Flask started in.",
+        "    os.chdir(REPO_ROOT)",
+        "    from db import queries as data",
+        "",
+        "app = Flask(__name__)",
+        "app.json.sort_keys = False  # keep the field order from the agreed JSON shape"
+      ],
+      "citedIn": [
+        {
+          "slug": "infrastructure",
+          "title": "Infrastructure"
+        }
+      ]
+    },
+    {
+      "id": "startup-sqlite",
+      "kind": "Code and documentation",
+      "title": "queries.py · 248dc74 · lines 1–11",
+      "origin": "https://github.com/grinnell-csc324-fall-2026/room-reserve/blob/248dc74b457346cb23b80d923e831015e871b838/db/src/queries.py#L1-L11",
+      "facts": [
+        {
+          "label": "File",
+          "value": "db/src/queries.py"
+        },
+        {
+          "label": "Revision",
+          "value": "248dc74b457346cb23b80d923e831015e871b838"
+        }
+      ],
+      "first": 1,
+      "lines": [
+        "import sqlite3",
+        "",
+        "# Returns list of dicts with building information: {\"name\", \"room_count\", \"open_count\"}",
+        "def get_buildings():",
+        "    # Establish connection to SQLite (.db) file. Will create one if it doesn't already exist!",
+        "    conn = sqlite3.connect('room-reserve.db')",
+        "    # Create a cursor object that can execute SQL commands",
+        "    cursor = conn.cursor()",
+        "",
+        "    # Gets all building entries from .db file",
+        "    building_info = cursor.execute(\"SElECT * FROM building\").fetchall()"
+      ],
+      "citedIn": [
+        {
+          "slug": "infrastructure",
+          "title": "Infrastructure"
+        }
+      ]
+    },
+    {
+      "id": "startup-init",
+      "kind": "Code and documentation",
+      "title": "app.py · ecf6d84 · lines 26–54",
+      "origin": "https://github.com/grinnell-csc324-fall-2026/room-reserve/blob/ecf6d84cb4a8315b641f7bdcba21ca2774ffeea4/backend/src/app.py#L26-L54",
+      "facts": [
+        {
+          "label": "File",
+          "value": "backend/src/app.py"
+        },
+        {
+          "label": "Revision",
+          "value": "ecf6d84cb4a8315b641f7bdcba21ca2774ffeea4"
+        }
+      ],
+      "first": 26,
+      "lines": [
+        "def database_has_data():",
+        "    conn = sqlite3.connect(DB_FILE)",
+        "    try:",
+        "        return conn.execute(\"SELECT COUNT(*) FROM building\").fetchone()[0] > 0",
+        "    except sqlite3.OperationalError:  # the tables do not exist yet",
+        "        return False",
+        "    finally:",
+        "        conn.close()",
+        "",
+        "",
+        "def ensure_database():",
+        "    # First start: build room-reserve.db from schema.sql, then fill it with seed.py.",
+        "    if database_has_data():",
+        "        return",
+        "    conn = sqlite3.connect(DB_FILE)",
+        "    with open(os.path.join(DB_SRC, \"schema.sql\")) as schema:",
+        "        conn.executescript(schema.read())",
+        "    conn.close()",
+        "    try:",
+        "        import seed  # seed.py fills the tables when it is imported",
+        "    except Exception:",
+        "        # Do not leave a half-filled database behind for the next start.",
+        "        os.remove(DB_FILE)",
+        "        raise",
+        "",
+        "",
+        "ensure_database()",
+        "",
+        "app = Flask(__name__)"
+      ],
+      "citedIn": [
+        {
+          "slug": "infrastructure",
+          "title": "Infrastructure"
+        }
+      ]
+    },
+    {
+      "id": "evaluation-features",
+      "kind": "Code and documentation",
+      "title": "README.md · de3e60b · lines 93–111",
+      "origin": "https://github.com/grinnell-csc324-fall-2026/room-reserve/blob/de3e60bd38188dd84d4d7efd6f106c2a9fdfd72f/README.md#L93-L111",
+      "facts": [
+        {
+          "label": "File",
+          "value": "README.md"
+        },
+        {
+          "label": "Revision",
+          "value": "de3e60bd38188dd84d4d7efd6f106c2a9fdfd72f"
+        }
+      ],
+      "first": 93,
+      "lines": [
+        "- **Rooms tab.** Every room and its status. Filter by building, floor, room type or \"Open only\",",
+        "  or search by room name. Tap a room to see its details and reserve it.",
+        "- **Map tab.** A map of campus. Tap HSSC or Noyce to see that building's rooms.",
+        "- **Saved tab.** Rooms you saved with the bookmark button.",
+        "- **Accounts.** Sign up with your @grinnell.edu address. The app emails you a 6-digit code, and",
+        "  your account is made once you type it in. Only Grinnell addresses can sign up or log in.",
+        "- **Reserving.** Once logged in, reserve an open room for 15 minutes to 4 hours. You can hold",
+        "  one room at a time and end your reservation early. Locked rooms can't be reserved.",
+        "- **Admins** can set any room to Open, Taken or Locked.",
+        "- **Accessibility mode.** The button next to the account button, and in the corner of the map,",
+        "  turns on high-contrast colors, bigger text, status icons and patterns that don't depend on",
+        "  telling red from green, a colorblind-safe map, bigger tap targets, a clear focus ring, and no",
+        "  animation. It turns on by itself if your device is set to increase contrast.",
+        "",
+        "# Future Work",
+        "",
+        "- **QR codes** on room doors, to check in without opening the app (an idea from our",
+        "  needfinding and prototype studies).",
+        "- **A heatmap:** color each building on the map by how many of its rooms are open."
+      ],
+      "citedIn": [
+        {
+          "slug": "evaluation",
+          "title": "Evaluation"
+        }
+      ]
+    },
+    {
+      "id": "booking-duration-form",
+      "kind": "Code and documentation",
+      "title": "RoomReservationControls.jsx · de3e60b · lines 74–103",
+      "origin": "https://github.com/grinnell-csc324-fall-2026/room-reserve/blob/de3e60bd38188dd84d4d7efd6f106c2a9fdfd72f/frontend/src/components/RoomReservationControls.jsx#L74-L103",
+      "facts": [
+        {
+          "label": "File",
+          "value": "frontend/src/components/RoomReservationControls.jsx"
+        },
+        {
+          "label": "Revision",
+          "value": "de3e60bd38188dd84d4d7efd6f106c2a9fdfd72f"
+        }
+      ],
+      "first": 74,
+      "lines": [
+        "  return (",
+        "    <form",
+        "      className=\"room-reservation-controls\"",
+        "      aria-label=\"Reserve this room\"",
+        "      aria-busy={pending}",
+        "      onSubmit={(event) => {",
+        "        event.preventDefault();",
+        "        if (!pending) onReserve(minutes);",
+        "      }}",
+        "    >",
+        "      <fieldset disabled={pending}>",
+        "        <legend>How long will you stay?</legend>",
+        "        <div className=\"filter-options reservation-duration-options\">",
+        "          {DURATIONS.map((duration) => (",
+        "            <button",
+        "              key={duration}",
+        "              className={`choice ${minutes === duration ? 'selected' : ''}`}",
+        "              type=\"button\"",
+        "              aria-pressed={minutes === duration}",
+        "              onClick={() => setMinutes(duration)}",
+        "            >",
+        "              {duration} min",
+        "            </button>",
+        "          ))}",
+        "        </div>",
+        "      </fieldset>",
+        "      <button className=\"primary-button\" type=\"submit\" disabled={pending}>",
+        "        {pending ? 'Reserving…' : 'Reserve this room'}",
+        "      </button>",
+        "    </form>"
+      ],
+      "citedIn": [
+        {
+          "slug": "advanced-testing-strategies",
+          "title": "Advanced testing strategies",
+          "section": "competencies"
+        },
+        {
+          "slug": "evaluation",
+          "title": "Evaluation"
+        }
+      ]
+    },
+    {
+      "id": "count-merge",
+      "title": "Integration of the inventory and counter changes · 73a5d48",
+      "kind": "Commits",
+      "origin": "https://github.com/grinnell-csc324-fall-2026/room-reserve/commit/73a5d48be1f40fb1fefb9d4d4785e51f6fb8e4df",
+      "facts": [
+        {
+          "label": "Commit",
+          "value": "73a5d48be1f40fb1fefb9d4d4785e51f6fb8e4df"
+        },
+        {
+          "label": "Parents",
+          "value": "e12dc8f409ceb790f8eba2156b0fdf397587dc71 9d9f8e0628fc50b3787f7463da717bcd7e53c6b5"
+        },
+        {
+          "label": "Subject",
+          "value": "merge with main"
+        }
+      ],
+      "body": "Both 248dc74 and e12dc8f are ancestors of this merge. The [isolated replay](files/integration-replay.txt) checks the two layers independently.",
+      "citedIn": [
+        {
+          "slug": "collaboration",
+          "title": "Collaboration"
+        }
+      ]
+    },
+    {
+      "id": "pw-reservation-route",
+      "kind": "Code and documentation",
+      "title": "Playwright booking suite · lines 35–81",
+      "facts": [
+        {
+          "label": "Target",
+          "value": "React build at de3e60b"
+        },
+        {
+          "label": "File",
+          "value": "Portfolio experiment · booking-browser.js"
+        },
+        {
+          "label": "Run by",
+          "value": "Codex · 18 December 2026"
+        }
+      ],
+      "first": 35,
+      "lines": [
+        "    await page.route('**/api/**', async route => {",
+        "      const request = route.request();",
+        "      const path = new URL(request.url()).pathname;",
+        "      const respond = (status, json) => route.fulfill({ status, json });",
+        "      if (request.method() === 'GET') {",
+        "        if (result.sent.length && (path === '/api/reservation' || path === '/api/buildings'))",
+        "          result.readsAfterPost.push(path);",
+        "        if (path === '/api/auth/me')",
+        "          return respond(200, { email: 'student@example.invalid', is_admin: false });",
+        "        if (path === '/api/saved') return respond(200, { room_ids: [] });",
+        "        if (path === '/api/reservation') return respond(200, { reservation: mine });",
+        "        if (path === '/api/rooms/1') return respond(200, first);",
+        "        if (path === '/api/rooms/5') return respond(200, other);",
+        "        return respond(data[path] ? 200 : 404, data[path] || {});",
+        "      }",
+        "      if (path !== '/api/reservation') return respond(404, {});",
+        "      result.writes.push(request.method());",
+        "      if (request.method() === 'DELETE') {",
+        "        first.status = 'Open';",
+        "        mine = null;",
+        "        return respond(200, { reservation: null, room: first });",
+        "      }",
+        "      if (request.method() !== 'POST') return respond(405, {});",
+        "      const payload = request.postDataJSON();",
+        "      result.sent.push(payload);",
+        "      entered();",
+        "      if (name === 'in flight') await blocked;",
+        "      if (name === 'room conflict') {",
+        "        first.status = 'Taken';",
+        "        return respond(409, { error: 'That room was just reserved by someone else' });",
+        "      }",
+        "      if (name === 'account conflict') {",
+        "        other.status = 'Taken';",
+        "        mine = claim(other, 30);",
+        "        return respond(409, { error: 'You already have a room reserved. End it first.' });",
+        "      }",
+        "      if (name === 'expired login') return respond(401, { error: 'Please log in' });",
+        "      if (name === 'retry' && result.sent.length === 1)",
+        "        return respond(503, { error: 'Temporarily unavailable' });",
+        "      const reservation = claim(first, payload.minutes);",
+        "      const room = { ...first, status: 'Taken' };",
+        "      if (name === 'wrong booking') reservation.room_id = 5;",
+        "      else if (name === 'wrong room') room.room_id = 5;",
+        "      else if (name === 'missing zone') reservation.ends_at = reservation.ends_at.slice(0, -1);",
+        "      else { first.status = 'Taken'; mine = reservation; }",
+        "      return respond(201, { reservation, room });",
+        "    });"
+      ],
+      "body": "[Full script](files/booking-browser.js.txt) · [Run instructions](files/booking-browser-run.txt) · [Test results](files/booking-browser-results.json)",
+      "citedIn": [
+        {
+          "slug": "advanced-testing-strategies",
+          "title": "Advanced testing strategies",
+          "section": "competencies"
+        }
+      ]
+    },
+    {
+      "id": "pw-reservation-assertions",
+      "kind": "Code and documentation",
+      "title": "Playwright booking suite · lines 84–156",
+      "facts": [
+        {
+          "label": "Target",
+          "value": "React build at de3e60b"
+        },
+        {
+          "label": "File",
+          "value": "Portfolio experiment · booking-browser.js"
+        },
+        {
+          "label": "Run by",
+          "value": "Codex · 18 December 2026"
+        }
+      ],
+      "first": 84,
+      "lines": [
+        "      await page.goto(root);",
+        "      await click(page.getByRole('button', { name: /^View room N1120,/ }));",
+        "      await see(submit);",
+        "      if (requested) await click(button(requested + ' min', dialog));",
+        "      const expected = requested || 30;",
+        "      const selected = button(expected + ' min', dialog);",
+        "      check(await selected.getAttribute('aria-pressed') === 'true', 'selection not reflected');",
+        "      if (name === 'cancel from list') await photo('request-15');",
+        "      await click(submit);",
+        "      await Promise.race([started, new Promise((_, reject) =>",
+        "        setTimeout(() => reject(Error('POST missing')), 3500))]);",
+        "      if (name === 'in flight') {",
+        "        const busy = button('Reserving…', dialog);",
+        "        await see(busy);",
+        "        check(await busy.isDisabled() && await selected.isDisabled(), 'active while pending');",
+        "        resume();",
+        "      }",
+        "      const wire = result.sent[0];",
+        "      check(wire.room_id === 1 && wire.minutes === expected,",
+        "        'expected room 1 for ' + expected + ' min, got ' + JSON.stringify(wire));",
+        "      if (name.endsWith('conflict')) {",
+        "        const roomLost = name === 'room conflict';",
+        "        const message = roomLost ? 'That room was just reserved by someone else'",
+        "          : 'You already have a room reserved. End it first.';",
+        "        await see(dialog.getByText(message, { exact: true }));",
+        "        await see(roomLost ? dialog.getByText('Taken', { exact: true })",
+        "          : button('View reserved room', dialog));",
+        "        for (const path of ['/api/buildings', '/api/reservation'])",
+        "          check(result.readsAfterPost.includes(path), 'missing re-read ' + path);",
+        "        check(await submit.count() === 0, 'invalid action still offered');",
+        "        if (roomLost) await photo('booking-conflict');",
+        "        else {",
+        "          await click(button('View reserved room', dialog));",
+        "          await see(dialog.getByText('Room A2240', { exact: true }));",
+        "        }",
+        "      } else if (name === 'expired login') {",
+        "        await see(page.getByText('Your login expired. Please log in again.', { exact: true }));",
+        "        check(await dialog.count() === 0, 'stale booking dialog');",
+        "      } else if (['wrong room', 'wrong booking', 'missing zone'].includes(name)) {",
+        "        await see(dialog.getByText(/invalid reservation/i));",
+        "        check(await submit.isEnabled(), 'retry blocked');",
+        "        check(await dialog.locator('time').count() === 0, 'displayed malformed reservation');",
+        "      } else {",
+        "        if (name === 'retry') {",
+        "          await see(dialog.getByText('Temporarily unavailable', { exact: true }));",
+        "          await click(submit);",
+        "        }",
+        "        await see(button('End reservation', dialog));",
+        "        await see(dialog.getByText('Taken', { exact: true }));",
+        "        check(await dialog.locator('time').getAttribute('datetime') === mine.ends_at, 'wrong end time');",
+        "        if (name === 'cancel from list') {",
+        "          await click(button('Close dialog'));",
+        "          await click(button('End reservation', page.locator('.current-reservation')));",
+        "          await see(page.getByRole('button', { name: /^View room N1120,.*Open$/ }));",
+        "          check(result.writes.join(',') === 'POST,DELETE', 'wrong cancellation sequence');",
+        "          check(await page.locator('.current-reservation').count() === 0, 'stale banner');",
+        "        }",
+        "      }",
+        "      check(result.sent.length === (name === 'retry' ? 2 : 1), 'unexpected POST count');",
+        "      result.passed = true;",
+        "    } catch (error) {",
+        "      result.passed = false;",
+        "      result.reason = error.message.split('\\n')[0];",
+        "    } finally { resume(); }",
+        "  }",
+        "  for (const minutes of [15, 30, 60, 90, 120, 180, 240]) await exercise('choose ' + minutes, minutes);",
+        "  await exercise('default');",
+        "  for (const name of ['in flight', 'cancel from list', 'room conflict', 'account conflict',",
+        "    'expired login', 'retry', 'wrong booking', 'wrong room', 'missing zone']) await exercise(name, 15);",
+        "  await page.unroute('**/api/**');",
+        "  return { browser: await page.evaluate(() => navigator.userAgent),",
+        "    passed: report.filter(r => r.passed).length, total: report.length, cases: report };",
+        "}"
+      ],
+      "body": "[Full script](files/booking-browser.js.txt) · [Run instructions](files/booking-browser-run.txt) · [Test results](files/booking-browser-results.json)",
+      "citedIn": [
+        {
+          "slug": "medium-scale-abstraction",
+          "title": "Medium-scale abstraction"
+        },
+        {
+          "slug": "advanced-testing-strategies",
+          "title": "Advanced testing strategies",
+          "section": "competencies"
+        }
+      ]
+    },
+    {
+      "id": "study-booked-controls",
+      "kind": "Code and documentation",
+      "title": "RoomReservationControls.jsx · current booking · lines 37–48",
+      "origin": "https://github.com/grinnell-csc324-fall-2026/room-reserve/blob/de3e60bd38188dd84d4d7efd6f106c2a9fdfd72f/frontend/src/components/RoomReservationControls.jsx#L37-L48",
+      "facts": [
+        {
+          "label": "File",
+          "value": "frontend/src/components/RoomReservationControls.jsx"
+        },
+        {
+          "label": "Revision",
+          "value": "de3e60bd38188dd84d4d7efd6f106c2a9fdfd72f"
+        }
+      ],
+      "first": 37,
+      "lines": [
+        "  const [minutes, setMinutes] = useState(30);",
+        "",
+        "  if (loading) return null;",
+        "",
+        "  if (reservation?.room_id === room.room_id) {",
+        "    return (",
+        "      <div className=\"room-reservation-controls\">",
+        "        <p>",
+        "          Reserved until <ReservationTime endsAt={reservation.ends_at} />",
+        "        </p>",
+        "        <EndReservationButton pending={pending} onEnd={onEnd} />",
+        "      </div>"
+      ],
+      "citedIn": [
+        {
+          "slug": "evaluation",
+          "title": "Evaluation"
         }
       ]
     }

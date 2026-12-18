@@ -1,0 +1,30 @@
+Room Reserve | Playwright booking suite
+Portfolio experiment, 18 December 2026. Codex wrote and ran the harness for Brian He's frontend.
+Test target: grinnell-csc324-fall-2026/room-reserve, de3e60bd38188dd84d4d7efd6f106c2a9fdfd72f
+Browser: Chrome 159, headless. Mobile viewport 390 x 844, scale 2, reduced motion.
+Tool: @playwright/cli 0.1.26. Browser callbacks are standalone Playwright CLI run-code files.
+Fixtures: data for nine rooms, an authenticated test user and synthetic HTTP responses.
+The script runs outside the project's Node suite and CI.
+
+Reproduce with access to a clean copy of the project, Node/npm and Chrome.
+1. From frontend/, run npm ci, then npm run build.
+2. From frontend/, run python3 -m http.server 48421 --bind 127.0.0.1 --directory dist
+3. Put booking-browser.js.txt, booking-hour-control.js.txt and booking-chrome.json in a separate test directory. Rename the .js.txt files to .js. Run these commands there.
+
+mkdir -p output/playwright
+npx --yes --package=@playwright/cli@0.1.26 playwright-cli -s=booking open http://127.0.0.1:48421/ --config=booking-chrome.json
+npx --yes --package=@playwright/cli@0.1.26 playwright-cli -s=booking run-code --filename=booking-browser.js
+
+4. Inspect passed, total and the per-case records in the returned JSON. The harness gathers all failures before returning. A passing suite requires passed === total. The HTTP 409, 401 and 503 responses are deliberate test cases. Screenshots go into output/playwright.
+
+Optional fault control
+Use a disposable second copy of the same frontend. Change only frontend/src/lib/reservations.js line 31.
+- body: { room_id: roomId, minutes },
++ body: { room_id: roomId, minutes: 60 },
+In the second copy run npm ci, then npm run build -- --base=/control/
+Serve that copy's dist/ as a control/ subdirectory inside the first local server's static directory. The control script targets http://127.0.0.1:48421/control/ and repeats only the seven explicit choices. The expected result is one passing choice (60) and six duration mismatches.
+
+npx --yes --package=@playwright/cli@0.1.26 playwright-cli -s=booking run-code --filename=booking-hour-control.js
+npx --yes --package=@playwright/cli@0.1.26 playwright-cli -s=booking close
+
+Stop the local server. The harness replaces HTTP responses in the browser. No database or email service is needed.

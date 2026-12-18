@@ -4,39 +4,48 @@ category = "Verification"
 weight = 4
 +++
 
-## Local and pull request checks
+## My local tests passed. GitHub couldn’t find the lockfile.
 
-**Local command** · `frontend/package.json`, line 9 · Node’s built-in test runner. [npm scripts](../../evidence/index.html#frontend-package-json-de3e60b-l6-11)
+When I pushed [my inventory change, `248dc74`](../../evidence/index.html#commit-248dc74b4573), GitHub Actions reported a failure while setting up the npm cache, before the runner could check my room-count assertions. In a [local replay of that revision](../../evidence/files/ci-diagnosis.txt) from `frontend/`, all 11 tests passed. The [original workflow](../../evidence/index.html#ci-old-node) ran from the repository root, where there was no npm lockfile and [the test script deliberately exited with code 1](../../evidence/index.html#ci-root-package).
 
-```sh
-cd frontend
-npm test
+**October 29, UTC** · [Run 40799147565, Node 22 job](../../evidence/files/ci-diagnosis.txt)
+
+```text
+Dependencies lock file is not found in /home/runner/work/room-reserve/room-reserve.
 ```
 
-**Build validation** · GitHub Actions runs on pushes and pull requests, with `frontend/` as the working directory. Each Node 22 and 24 job runs `npm ci`, `npm test` and `npm run build`. [`.github/workflows/frontend.yml`, lines 6–16](../../evidence/index.html#github-workflows-frontend-yml-de3e60b-l6-16) and [lines 18–43](../../evidence/index.html#github-workflows-frontend-yml-de3e60b-l18-43)
+I used Codex to [document the directory, lockfile and commands](../../evidence/index.html#frontend-integration-md-248dc74-l31-44). Mitch Paiva maintained the workflow and made [two complementary changes in `6338215`](../../evidence/index.html#commit-633821542bad). The distinction mattered because fixing only the shell’s working directory would still leave the caching action looking in the wrong place.
 
-I used Codex to document the working directory and lockfile that CI needed in [my frontend handoff, lines 31–44](../../evidence/index.html#frontend-integration-md-248dc74-l31-44). Mitch implemented the [workflow change in `6338215`](../../evidence/index.html#commit-633821542bad). My signup changes passed the [frontend check on PR #25](../../evidence/index.html#run-44438493630).
+In [the corrected workflow, lines 14–47](../../evidence/index.html#ci-front-fix), I can trace each setting to a different step.
 
-## The Noyce test fixture
+- **Shell commands.** `defaults.run.working-directory` points to `frontend`. The install, test and build commands now select the React package.
+- **Caching.** `actions/setup-node` uses `cache-dependency-path` to find `frontend/package-lock.json` and calculate its npm cache key.
 
-> the "building with no rooms" test used Noyce, which now has 17 rooms, so it uses JRC instead. — [Mitch Paiva, PR #30](../../evidence/index.html#pr-30)
+## One command locally and on every PR
 
-| Backend validation on `main` | Recorded change |
-| --- | --- |
-| [Failed run after #29](../../evidence/index.html#run-46995771806) | Myles renamed the room list and added Noyce rooms. The tests still imported the old name and used Noyce as their empty-building fixture. [Data change in #29](../../evidence/index.html#pr-29) |
-| [Passing run after #30](../../evidence/index.html#run-47005398389) | Mitch updated the test import and switched the empty-building case to JRC. His PR reports 163 passing backend tests. [Fix in #30](../../evidence/index.html#pr-30) |
+After installing dependencies with `npm ci` in `frontend/`, I run **`npm test`**. The [package script](../../evidence/index.html#frontend-package-json-de3e60b-l6-11) expands to `node --test tests/*.test.js`, so a new matching file joins the suite automatically. On [pushes and pull requests](../../evidence/index.html#github-workflows-frontend-yml-de3e60b-l6-16), each Node 22 and 24 job performs a clean install, runs that same command, builds with Vite and audits production dependencies.
 
-## Where automation saved us time
+On [my signup PR #25](../../evidence/index.html#pr-25), [both jobs passed the same 39 tests and built the app](../../evidence/files/ci-diagnosis.txt). I could now distinguish a broken install, a failing assertion and a compilation failure by the step that stopped.
 
-I can run the entire frontend suite with one command because Node discovers the test files from the package script. The same command runs in both CI jobs after a clean install. That matters when a change works on my laptop because of a package I already have, or when one of the supported Node versions handles a test differently.
+## A second failure exposed two assumptions in our tests
 
-The Noyce incident showed me the value of a failing check even after a merge. The first error named the missing `hssc_rooms` module, so the team could start with the test setup before investigating a room lookup in the app. In the same repair, Mitch moved the empty-building case to JRC. The next run supplied a repeatable check of the repair without asking everyone to reseed a database and search the interface by hand.
+After [PR #29](../../evidence/index.html#pr-29) merged, [backend run 46995771806](../../evidence/index.html#run-46995771806) reported one setup error in 43 tests. The traceback ran from `setUpModule` at line 158 to `build_test_database` at line 114. The team had renamed `hssc_rooms.py` to `rooms_list.py`. Python could no longer import the data needed to populate the test database.
+
+[`backend/tests/test_app.py` before](../../evidence/index.html#ci-old-seed) and [after the repair](../../evidence/index.html#ci-new-seed), lines 114–117
+
+```diff
+-    from hssc_rooms import HSSC_ROOMS
++    from rooms_list import ROOMS_LIST
+
+     with seed.connect(TEST_DATABASE) as repo:
+-        seed.seed(repo, HSSC_ROOMS)
++        seed.seed(repo, ROOMS_LIST)
+```
+
+The traceback saved us from debugging the Flask room route before its tests could even run. Mitch also caught a separate assumption in the [empty-building test](../../evidence/index.html#ci-old-empty). Noyce now had [17 rooms](../../evidence/index.html#ci-noyce-seed). [PR #30](../../evidence/index.html#pr-30) switched that case to JRC, preserving the [difference between a known building with zero rooms and an unknown name that returns 404](../../evidence/index.html#ci-new-empty). The [next run passed 163 tests](../../evidence/index.html#run-47005398389). I would give that test its own empty building so another campus expansion won’t invalidate it.
 
 ## Project evidence
 
-- [package.json · npm test and production build](../../evidence/index.html#frontend-package-json-de3e60b-l6-11)
-- [Frontend workflow · push, pull_request and working directory](../../evidence/index.html#github-workflows-frontend-yml-de3e60b-l6-16) · [Node matrix, clean install, tests and build](../../evidence/index.html#github-workflows-frontend-yml-de3e60b-l18-43)
-- [My signup PR #25](../../evidence/index.html#pr-25) · [frontend PR check](../../evidence/index.html#run-44438493630)
-- [PR #29 · room data rename and Noyce seed](../../evidence/index.html#pr-29) · [failing backend run on main](../../evidence/index.html#run-46995771806)
-- [PR #30 · Mitch’s test fixture changes](../../evidence/index.html#pr-30) · [passing backend run on main](../../evidence/index.html#run-47005398389)
-- [Team disclosure of Claude Code assistance with tests and CI · `README.md`, lines 170–179](../../evidence/index.html#readme-md-de3e60b-l161-179)
+- [Four Actions log excerpts with timestamps](../../evidence/files/ci-diagnosis.txt) · [original frontend failure](../../evidence/index.html#run-40799147565) · [passing PR check](../../evidence/index.html#run-44438493630)
+- [Node matrix and build steps](../../evidence/index.html#github-workflows-frontend-yml-de3e60b-l18-43) · [my CI handoff](../../evidence/index.html#frontend-integration-md-248dc74-l31-44)
+- [Team roles and AI assistance with the frontend, tests and CI](../../evidence/index.html#readme-md-de3e60b-l161-179)

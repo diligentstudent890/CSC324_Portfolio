@@ -1,0 +1,156 @@
+async page => {
+  // Use a local production build. No campus service is contacted.
+  const root = 'http://127.0.0.1:48421/';
+  const fixture = {"/api/buildings":[{"name":"NHSSC","room_count":3,"open_count":2},{"name":"AHSSC","room_count":2,"open_count":1},{"name":"SHSSC","room_count":2,"open_count":1},{"name":"Noyce","room_count":2,"open_count":2}],"/api/buildings/NHSSC/rooms":[{"room_id":1,"building":"NHSSC","room_number":"N1120","floor":1,"type":"Common Room","status":"Open","user_reserved":null},{"room_id":2,"building":"NHSSC","room_number":"N2129","floor":2,"type":"Team Room","status":"Taken","user_reserved":null},{"room_id":3,"building":"NHSSC","room_number":"N3140","floor":3,"type":"Team Room","status":"Open","user_reserved":null}],"/api/buildings/AHSSC/rooms":[{"room_id":4,"building":"AHSSC","room_number":"A1241","floor":1,"type":"Classroom","status":"Locked","user_reserved":null},{"room_id":5,"building":"AHSSC","room_number":"A2240","floor":2,"type":"Team Room","status":"Open","user_reserved":null}],"/api/buildings/SHSSC/rooms":[{"room_id":6,"building":"SHSSC","room_number":"S1312","floor":1,"type":"Team Room","status":"Taken","user_reserved":null},{"room_id":7,"building":"SHSSC","room_number":"S2360","floor":2,"type":"Team Room","status":"Open","user_reserved":null}],"/api/buildings/Noyce/rooms":[{"room_id":8,"building":"Noyce","room_number":"1021","floor":1,"type":"Classroom","status":"Open","user_reserved":null},{"room_id":9,"building":"Noyce","room_number":"2021","floor":2,"type":"Classroom","status":"Open","user_reserved":null}],"/api/rooms/1":{"room_id":1,"building":"NHSSC","room_number":"N1120","floor":1,"type":"Common Room","status":"Open","user_reserved":null},"/api/rooms/2":{"room_id":2,"building":"NHSSC","room_number":"N2129","floor":2,"type":"Team Room","status":"Taken","user_reserved":null},"/api/rooms/3":{"room_id":3,"building":"NHSSC","room_number":"N3140","floor":3,"type":"Team Room","status":"Open","user_reserved":null},"/api/rooms/4":{"room_id":4,"building":"AHSSC","room_number":"A1241","floor":1,"type":"Classroom","status":"Locked","user_reserved":null},"/api/rooms/5":{"room_id":5,"building":"AHSSC","room_number":"A2240","floor":2,"type":"Team Room","status":"Open","user_reserved":null},"/api/rooms/6":{"room_id":6,"building":"SHSSC","room_number":"S1312","floor":1,"type":"Team Room","status":"Taken","user_reserved":null},"/api/rooms/7":{"room_id":7,"building":"SHSSC","room_number":"S2360","floor":2,"type":"Team Room","status":"Open","user_reserved":null},"/api/rooms/8":{"room_id":8,"building":"Noyce","room_number":"1021","floor":1,"type":"Classroom","status":"Open","user_reserved":null},"/api/rooms/9":{"room_id":9,"building":"Noyce","room_number":"2021","floor":2,"type":"Classroom","status":"Open","user_reserved":null}};
+  const report = [];
+  const check = (ok, why) => { if (!ok) throw Error(why); };
+  const button = (name, inView = page) => inView.getByRole('button', { name, exact: true });
+  const dialog = page.getByRole('dialog');
+  const submit = button('Reserve this room', dialog);
+  const see = locator => locator.waitFor({ state: 'visible', timeout: 3500 });
+  const click = locator => locator.click({ timeout: 3500 });
+  const photo = async key => {
+    await page.evaluate(() => document.fonts.ready);
+    await page.screenshot({ path: 'output/playwright/' + key + '.png', animations: 'disabled' });
+  };
+  await page.setViewportSize({ width: 390, height: 844 });
+
+  async function exercise(name, requested) {
+    const result = { name, sent: [], writes: [], readsAfterPost: [] };
+    report.push(result);
+    // Reset the browser document and fake server between cases.
+    await page.goto('about:blank');
+    await page.unroute('**/api/**');
+    const data = JSON.parse(JSON.stringify(fixture));
+    const first = data['/api/buildings/NHSSC/rooms'][0];
+    const other = data['/api/buildings/AHSSC/rooms'][1];
+    let mine = null;
+    let resume, entered;
+    const blocked = new Promise(resolve => { resume = resolve; });
+    const started = new Promise(resolve => { entered = resolve; });
+    const claim = (room, minutes) => ({
+      room_id: room.room_id,
+      ends_at: new Date(Date.now() + minutes * 60000).toISOString()
+    });
+    await page.route('**/api/**', async route => {
+      const request = route.request();
+      const path = new URL(request.url()).pathname;
+      const respond = (status, json) => route.fulfill({ status, json });
+      if (request.method() === 'GET') {
+        if (result.sent.length && (path === '/api/reservation' || path === '/api/buildings'))
+          result.readsAfterPost.push(path);
+        if (path === '/api/auth/me')
+          return respond(200, { email: 'student@example.invalid', is_admin: false });
+        if (path === '/api/saved') return respond(200, { room_ids: [] });
+        if (path === '/api/reservation') return respond(200, { reservation: mine });
+        if (path === '/api/rooms/1') return respond(200, first);
+        if (path === '/api/rooms/5') return respond(200, other);
+        return respond(data[path] ? 200 : 404, data[path] || {});
+      }
+      if (path !== '/api/reservation') return respond(404, {});
+      result.writes.push(request.method());
+      if (request.method() === 'DELETE') {
+        first.status = 'Open';
+        mine = null;
+        return respond(200, { reservation: null, room: first });
+      }
+      if (request.method() !== 'POST') return respond(405, {});
+      const payload = request.postDataJSON();
+      result.sent.push(payload);
+      entered();
+      if (name === 'in flight') await blocked;
+      if (name === 'room conflict') {
+        first.status = 'Taken';
+        return respond(409, { error: 'That room was just reserved by someone else' });
+      }
+      if (name === 'account conflict') {
+        other.status = 'Taken';
+        mine = claim(other, 30);
+        return respond(409, { error: 'You already have a room reserved. End it first.' });
+      }
+      if (name === 'expired login') return respond(401, { error: 'Please log in' });
+      if (name === 'retry' && result.sent.length === 1)
+        return respond(503, { error: 'Temporarily unavailable' });
+      const reservation = claim(first, payload.minutes);
+      const room = { ...first, status: 'Taken' };
+      if (name === 'wrong booking') reservation.room_id = 5;
+      else if (name === 'wrong room') room.room_id = 5;
+      else if (name === 'missing zone') reservation.ends_at = reservation.ends_at.slice(0, -1);
+      else { first.status = 'Taken'; mine = reservation; }
+      return respond(201, { reservation, room });
+    });
+
+    try {
+      await page.goto(root);
+      await click(page.getByRole('button', { name: /^View room N1120,/ }));
+      await see(submit);
+      if (requested) await click(button(requested + ' min', dialog));
+      const expected = requested || 30;
+      const selected = button(expected + ' min', dialog);
+      check(await selected.getAttribute('aria-pressed') === 'true', 'selection not reflected');
+      if (name === 'cancel from list') await photo('request-15');
+      await click(submit);
+      await Promise.race([started, new Promise((_, reject) =>
+        setTimeout(() => reject(Error('POST missing')), 3500))]);
+      if (name === 'in flight') {
+        const busy = button('Reserving…', dialog);
+        await see(busy);
+        check(await busy.isDisabled() && await selected.isDisabled(), 'active while pending');
+        resume();
+      }
+      const wire = result.sent[0];
+      check(wire.room_id === 1 && wire.minutes === expected,
+        'expected room 1 for ' + expected + ' min, got ' + JSON.stringify(wire));
+      if (name.endsWith('conflict')) {
+        const roomLost = name === 'room conflict';
+        const message = roomLost ? 'That room was just reserved by someone else'
+          : 'You already have a room reserved. End it first.';
+        await see(dialog.getByText(message, { exact: true }));
+        await see(roomLost ? dialog.getByText('Taken', { exact: true })
+          : button('View reserved room', dialog));
+        for (const path of ['/api/buildings', '/api/reservation'])
+          check(result.readsAfterPost.includes(path), 'missing re-read ' + path);
+        check(await submit.count() === 0, 'invalid action still offered');
+        if (roomLost) await photo('booking-conflict');
+        else {
+          await click(button('View reserved room', dialog));
+          await see(dialog.getByText('Room A2240', { exact: true }));
+        }
+      } else if (name === 'expired login') {
+        await see(page.getByText('Your login expired. Please log in again.', { exact: true }));
+        check(await dialog.count() === 0, 'stale booking dialog');
+      } else if (['wrong room', 'wrong booking', 'missing zone'].includes(name)) {
+        await see(dialog.getByText(/invalid reservation/i));
+        check(await submit.isEnabled(), 'retry blocked');
+        check(await dialog.locator('time').count() === 0, 'displayed malformed reservation');
+      } else {
+        if (name === 'retry') {
+          await see(dialog.getByText('Temporarily unavailable', { exact: true }));
+          await click(submit);
+        }
+        await see(button('End reservation', dialog));
+        await see(dialog.getByText('Taken', { exact: true }));
+        check(await dialog.locator('time').getAttribute('datetime') === mine.ends_at, 'wrong end time');
+        if (name === 'cancel from list') {
+          await click(button('Close dialog'));
+          await click(button('End reservation', page.locator('.current-reservation')));
+          await see(page.getByRole('button', { name: /^View room N1120,.*Open$/ }));
+          check(result.writes.join(',') === 'POST,DELETE', 'wrong cancellation sequence');
+          check(await page.locator('.current-reservation').count() === 0, 'stale banner');
+        }
+      }
+      check(result.sent.length === (name === 'retry' ? 2 : 1), 'unexpected POST count');
+      result.passed = true;
+    } catch (error) {
+      result.passed = false;
+      result.reason = error.message.split('\n')[0];
+    } finally { resume(); }
+  }
+  for (const minutes of [15, 30, 60, 90, 120, 180, 240]) await exercise('choose ' + minutes, minutes);
+  await exercise('default');
+  for (const name of ['in flight', 'cancel from list', 'room conflict', 'account conflict',
+    'expired login', 'retry', 'wrong booking', 'wrong room', 'missing zone']) await exercise(name, 15);
+  await page.unroute('**/api/**');
+  return { browser: await page.evaluate(() => navigator.userAgent),
+    passed: report.filter(r => r.passed).length, total: report.length, cases: report };
+}

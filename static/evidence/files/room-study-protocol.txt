@@ -1,0 +1,39 @@
+Room Reserve | Usability study protocol
+Brian He | CSC 324 | React build de3e60b
+Study materials prepared with Codex
+
+Research questions
+1. How does a student recover a bookmarked room without knowing its number?
+2. Can the student replace a default duration with a requested duration and tell who holds the booking afterward?
+
+Setup
+Use the Room Reserve interface with local API responses, nine rooms and a simulated account. The only bookmark is A2240. N1120 is Open. Reset the state between tasks and participants. Use the same device and window size within a comparison. Keep anyone who worked on the project in a separate pilot group.
+
+Participation
+Explain that no real room is booked and that participation is voluntary. Obtain agreement before starting. Participants may stop or discard their summary. Collect no names, contact details, real accounts or passwords. Use only summaries that participants agree to share for the course portfolio.
+
+Moderator script
+“We’re evaluating the interface. It’s fine to get stuck. Please try each task on your own. Let me know if you would stop.”
+Read the prompts in order. Avoid naming any control or showing the expected path. Record any help. The first task comes before the booking task to keep the navigation unfamiliar.
+
+Task 1
+“Yesterday you bookmarked one room. You’ve forgotten its number. Find it and open its details.”
+Record the first control used and whether the student opens A2240. Count opening the correct bookmarked room by any route as task success. Record a first choice of Saved separately from success. A direct choice from the room list may be just as effective.
+
+Task 2
+“You need N1120 for 15 minutes. Reserve it for exactly that long.”
+Look for a booking for room ID 1 and 15 minutes. Record the first submitted duration, corrections, any cancellations, requests for help and whether the participant stops. The form initially offers 30 minutes. A corrected attempt is different from success on the first submission.
+
+After each task
+“Did anyone help you?”
+“What did you expect to happen? Where did you hesitate, if anywhere?”
+Ask for permission to retain the anonymous summary after the participant reviews it. Avoid personal details in notes.
+
+Analysis
+For each task, report the number who attempted it, completed unassisted, completed with help or stopped. Use action sequences to explain wrong turns. Time ends at the participant’s completion or stop signal, so interpret it alongside the observed actions. Keep team pilots and automated checks out of participant counts.
+
+Decision rules
+If people open the target via the bookmark in the list, keep that visual cue. If they repeatedly miss both cues, compare alternate labels or placement. If students repeatedly submit 30 when asked for 15, show the duration inside the confirmation button and retest.
+
+Separate sign-in comparison
+The two tasks above start signed in. To examine the login interruption, use separate signed-out sessions. Give both versions the same destination and a test sign-in. Compare the current return-to-list flow with one that remembers the room and checks availability again. Record unassisted return, repeated searches, abandonment and recovery if the room has been taken. Do not combine those observations with the signed-in task results.

@@ -1,0 +1,419 @@
+{
+  "revision": "de3e60bd38188dd84d4d7efd6f106c2a9fdfd72f",
+  "tested": "2026-12-18",
+  "runBy": "Codex",
+  "method": "Local React production bundle with Playwright and simulated API responses. No human participants.",
+  "viewport": [
+    390,
+    844
+  ],
+  "original": {
+    "browser": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+    "passed": 17,
+    "total": 17,
+    "cases": [
+      {
+        "name": "choose 15",
+        "sent": [
+          {
+            "room_id": 1,
+            "minutes": 15
+          }
+        ],
+        "writes": [
+          "POST"
+        ],
+        "readsAfterPost": [
+          "/api/buildings",
+          "/api/reservation"
+        ],
+        "passed": true
+      },
+      {
+        "name": "choose 30",
+        "sent": [
+          {
+            "room_id": 1,
+            "minutes": 30
+          }
+        ],
+        "writes": [
+          "POST"
+        ],
+        "readsAfterPost": [
+          "/api/buildings",
+          "/api/reservation"
+        ],
+        "passed": true
+      },
+      {
+        "name": "choose 60",
+        "sent": [
+          {
+            "room_id": 1,
+            "minutes": 60
+          }
+        ],
+        "writes": [
+          "POST"
+        ],
+        "readsAfterPost": [
+          "/api/buildings",
+          "/api/reservation"
+        ],
+        "passed": true
+      },
+      {
+        "name": "choose 90",
+        "sent": [
+          {
+            "room_id": 1,
+            "minutes": 90
+          }
+        ],
+        "writes": [
+          "POST"
+        ],
+        "readsAfterPost": [
+          "/api/buildings",
+          "/api/reservation"
+        ],
+        "passed": true
+      },
+      {
+        "name": "choose 120",
+        "sent": [
+          {
+            "room_id": 1,
+            "minutes": 120
+          }
+        ],
+        "writes": [
+          "POST"
+        ],
+        "readsAfterPost": [
+          "/api/buildings",
+          "/api/reservation"
+        ],
+        "passed": true
+      },
+      {
+        "name": "choose 180",
+        "sent": [
+          {
+            "room_id": 1,
+            "minutes": 180
+          }
+        ],
+        "writes": [
+          "POST"
+        ],
+        "readsAfterPost": [
+          "/api/buildings",
+          "/api/reservation"
+        ],
+        "passed": true
+      },
+      {
+        "name": "choose 240",
+        "sent": [
+          {
+            "room_id": 1,
+            "minutes": 240
+          }
+        ],
+        "writes": [
+          "POST"
+        ],
+        "readsAfterPost": [
+          "/api/buildings",
+          "/api/reservation"
+        ],
+        "passed": true
+      },
+      {
+        "name": "default",
+        "sent": [
+          {
+            "room_id": 1,
+            "minutes": 30
+          }
+        ],
+        "writes": [
+          "POST"
+        ],
+        "readsAfterPost": [
+          "/api/buildings",
+          "/api/reservation"
+        ],
+        "passed": true
+      },
+      {
+        "name": "in flight",
+        "sent": [
+          {
+            "room_id": 1,
+            "minutes": 15
+          }
+        ],
+        "writes": [
+          "POST"
+        ],
+        "readsAfterPost": [
+          "/api/buildings",
+          "/api/reservation"
+        ],
+        "passed": true
+      },
+      {
+        "name": "cancel from list",
+        "sent": [
+          {
+            "room_id": 1,
+            "minutes": 15
+          }
+        ],
+        "writes": [
+          "POST",
+          "DELETE"
+        ],
+        "readsAfterPost": [
+          "/api/buildings",
+          "/api/reservation",
+          "/api/buildings",
+          "/api/reservation"
+        ],
+        "passed": true
+      },
+      {
+        "name": "room conflict",
+        "sent": [
+          {
+            "room_id": 1,
+            "minutes": 15
+          }
+        ],
+        "writes": [
+          "POST"
+        ],
+        "readsAfterPost": [
+          "/api/buildings",
+          "/api/reservation",
+          "/api/reservation"
+        ],
+        "passed": true
+      },
+      {
+        "name": "account conflict",
+        "sent": [
+          {
+            "room_id": 1,
+            "minutes": 15
+          }
+        ],
+        "writes": [
+          "POST"
+        ],
+        "readsAfterPost": [
+          "/api/buildings",
+          "/api/reservation",
+          "/api/reservation"
+        ],
+        "passed": true
+      },
+      {
+        "name": "expired login",
+        "sent": [
+          {
+            "room_id": 1,
+            "minutes": 15
+          }
+        ],
+        "writes": [
+          "POST"
+        ],
+        "readsAfterPost": [],
+        "passed": true
+      },
+      {
+        "name": "retry",
+        "sent": [
+          {
+            "room_id": 1,
+            "minutes": 15
+          },
+          {
+            "room_id": 1,
+            "minutes": 15
+          }
+        ],
+        "writes": [
+          "POST",
+          "POST"
+        ],
+        "readsAfterPost": [
+          "/api/buildings",
+          "/api/reservation"
+        ],
+        "passed": true
+      },
+      {
+        "name": "wrong booking",
+        "sent": [
+          {
+            "room_id": 1,
+            "minutes": 15
+          }
+        ],
+        "writes": [
+          "POST"
+        ],
+        "readsAfterPost": [],
+        "passed": true
+      },
+      {
+        "name": "wrong room",
+        "sent": [
+          {
+            "room_id": 1,
+            "minutes": 15
+          }
+        ],
+        "writes": [
+          "POST"
+        ],
+        "readsAfterPost": [],
+        "passed": true
+      },
+      {
+        "name": "missing zone",
+        "sent": [
+          {
+            "room_id": 1,
+            "minutes": 15
+          }
+        ],
+        "writes": [
+          "POST"
+        ],
+        "readsAfterPost": [],
+        "passed": true
+      }
+    ]
+  },
+  "controlChange": "reservations.js line 31, set minutes to 60. Repeat the seven explicit durations only.",
+  "control": {
+    "browser": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+    "passed": 1,
+    "total": 7,
+    "cases": [
+      {
+        "name": "choose 15",
+        "sent": [
+          {
+            "room_id": 1,
+            "minutes": 60
+          }
+        ],
+        "writes": [
+          "POST"
+        ],
+        "readsAfterPost": [],
+        "passed": false,
+        "reason": "expected room 1 for 15 min, got {\"room_id\":1,\"minutes\":60}"
+      },
+      {
+        "name": "choose 30",
+        "sent": [
+          {
+            "room_id": 1,
+            "minutes": 60
+          }
+        ],
+        "writes": [
+          "POST"
+        ],
+        "readsAfterPost": [],
+        "passed": false,
+        "reason": "expected room 1 for 30 min, got {\"room_id\":1,\"minutes\":60}"
+      },
+      {
+        "name": "choose 60",
+        "sent": [
+          {
+            "room_id": 1,
+            "minutes": 60
+          }
+        ],
+        "writes": [
+          "POST"
+        ],
+        "readsAfterPost": [
+          "/api/buildings",
+          "/api/reservation"
+        ],
+        "passed": true
+      },
+      {
+        "name": "choose 90",
+        "sent": [
+          {
+            "room_id": 1,
+            "minutes": 60
+          }
+        ],
+        "writes": [
+          "POST"
+        ],
+        "readsAfterPost": [],
+        "passed": false,
+        "reason": "expected room 1 for 90 min, got {\"room_id\":1,\"minutes\":60}"
+      },
+      {
+        "name": "choose 120",
+        "sent": [
+          {
+            "room_id": 1,
+            "minutes": 60
+          }
+        ],
+        "writes": [
+          "POST"
+        ],
+        "readsAfterPost": [],
+        "passed": false,
+        "reason": "expected room 1 for 120 min, got {\"room_id\":1,\"minutes\":60}"
+      },
+      {
+        "name": "choose 180",
+        "sent": [
+          {
+            "room_id": 1,
+            "minutes": 60
+          }
+        ],
+        "writes": [
+          "POST"
+        ],
+        "readsAfterPost": [],
+        "passed": false,
+        "reason": "expected room 1 for 180 min, got {\"room_id\":1,\"minutes\":60}"
+      },
+      {
+        "name": "choose 240",
+        "sent": [
+          {
+            "room_id": 1,
+            "minutes": 60
+          }
+        ],
+        "writes": [
+          "POST"
+        ],
+        "readsAfterPost": [],
+        "passed": false,
+        "reason": "expected room 1 for 240 min, got {\"room_id\":1,\"minutes\":60}"
+      }
+    ]
+  }
+}

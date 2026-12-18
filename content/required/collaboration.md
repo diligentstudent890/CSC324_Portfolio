@@ -4,47 +4,61 @@ category = "Engineering"
 weight = 12
 +++
 
-## Team changes across the frontend boundary
+## Why a locked room could trigger demo data
 
-| Instance | How I worked with my teammates |
-| --- | --- |
-| Room-count bug · [`248dc74`](../../evidence/index.html#commit-248dc74b4573) and [`e12dc8f`](../../evidence/index.html#commit-e12dc8f409ce) | I kept my fix in the client. I used Codex to document the stale database counters and add a regression test. Myles updated the database’s add/remove helpers. [Bug report, `frontend/INTEGRATION.md`, lines 21–25](../../evidence/index.html#frontend-integration-md-248dc74-l21-25) |
-| Reservation PR · [#22](../../evidence/index.html#pr-22) and [#23](../../evidence/index.html#pr-23) | Mitch supplied the backend contract. I specified the student and admin flows, asked Codex to integrate with Mitch’s branch, and approved opening the frontend PR. Codex implemented the hook and tested reservation, cancellation and expiry against Flask. |
-| CI handoff · [failed root run](../../evidence/index.html#run-40799147565) and [`6338215`](../../evidence/index.html#commit-633821542bad) | I left the CI configuration to Mitch. In [my handoff, lines 31–44](../../evidence/index.html#frontend-integration-md-248dc74-l31-44), I used Codex to document where the install command was running and which frontend lockfile to use. Mitch moved the workflow to that directory. |
-| iPhone layout and rollback · [#31](../../evidence/index.html#pr-31) and [#32](../../evidence/index.html#pr-32) | I requested the safe-area change, which Codex implemented across three stylesheets. Mitch reverted the merged change and showed me how to restore it by reverting his PR. |
+I documented a counting bug for Myles Bohrer-Purnell in [`frontend/INTEGRATION.md`, lines 21–25](../../evidence/index.html#frontend-integration-md-248dc74-l21-25). A room changing from Taken to Locked was already unavailable. Our [October SQLite code](../../evidence/index.html#count-old-update) subtracted one anyway. With a single room, I can explain the error by comparing the stored count with the number of rows whose status is Open.
 
-## What needed agreement
+| Status | Open rows | Before | After |
+| --- | ---: | ---: | ---: |
+| Start Open | 1 | 1 | 1 |
+| Mark it Taken | 0 | 0 | 0 |
+| Change Taken to Locked | 0 | −1 | 0 |
+| Reopen it | 1 | 0 | 1 |
 
-The count bug and the CI failure both crossed ownership boundaries. Recalculating a count made my list usable, but another client would still see the stored value. I documented the difference so Myles could address the write path. For CI, a failing root command made working frontend code look broken. My handoff gave Mitch the directory and lockfile needed to run the same check I was using locally.
+**Why I needed to talk to the database owner.** The negative count also explained a surprising symptom in my part of the project. The [old client](../../evidence/index.html#count-old-validator) rejected the entire building response before requesting any rooms. Its [error handler](../../evidence/index.html#count-old-fallback) then substituted demo data. A student could see a perfectly plausible list of rooms that had nothing to do with the current inventory.
 
-The reservation change needed a different kind of coordination. Mitch’s API could legitimately reject a room that still looked open on my screen. I used our separate PRs to keep the responsibilities clear. His route decided the outcome. My client displayed the reason and refreshed both views. Testing against his branch before relying on the merged version was the most useful part of that handoff.
+## Two fixes, one rule
 
-**Room-count regression** · `frontend/tests/api.test.js` at `248dc74`, lines 145–158. The fixture supplies `room_count: 999` and `open_count: -2` alongside one open room. [Original test](../../evidence/index.html#frontend-tests-api-test-js-248dc74-l145-158)
+**My frontend change.** In [`248dc74`](../../evidence/index.html#commit-248dc74b4573), I kept the building names necessary for the request and stopped treating the stored totals as a condition for loading rooms. Codex helped implement the change, document the failing transition and write the regression test. The client already knew how to count rows. My fix let it reach those rows, [check for duplicate IDs and combine the three HSSC wings](../../evidence/index.html#count-new-client) before displaying the totals.
+
+[`frontend/tests/api.test.js`, lines 145–158](../../evidence/index.html#frontend-tests-api-test-js-248dc74-l145-158) · I used deliberately inconsistent input to make it obvious which source the UI believed.
 
 ```js
-const result = await loadCampus();
-
-assert.deepEqual(result.buildings, [{ name: 'HSSC', room_count: 1, open_count: 1 }]);
-assert.deepEqual(result.rooms, [northCommon]);
+path === '/api/buildings'
+  ? [{ name: 'NHSSC', room_count: 999, open_count: -2 }]
+  : [northCommon]
 ```
 
-## iPhone safe-area change and rollback
+With this fixture the old client made one request and returned 15 demo rooms. The revised client also fetched `/api/buildings/NHSSC/rooms` and reported **one HSSC room, one open**. The values `999` and `−2` are test inputs. The negative count in the table came from running the database code.
 
-> Apply iPhone safe-area insets to page content, navigation, notifications, room dialogs, and campus map cropping. — [My PR #31](../../evidence/index.html#pr-31)
+**Myles’s database change.** Other clients could still read the bad total. In [`e12dc8f`](../../evidence/index.html#count-new-update), Myles corrected the write path so that the counter changes only when a room crosses the boundary between Open and unavailable.
 
-> To restore it later, revert this PR instead. — [Mitch Paiva’s note to me in PR #32](../../evidence/index.html#pr-32)
+```python
+if new_status != current_status and (current_status == 'Open' or new_status == 'Open'):
+```
 
-## Reviewing the signup contract across PRs #24 and #25
+Our commits were on parallel branches that came together in [`73a5d48`](../../evidence/index.html#count-merge). For this write-up, Codex [replayed all nine ordered pairs of statuses](../../evidence/files/integration-replay.txt) in temporary databases. Both directions between Taken and Locked failed before the repair. All nine passed after the merge. That check starts from a correct count, so I would still test database initialization separately.
 
-For this portfolio I revisited [Mitch’s merged PR #24](../../evidence/index.html#pr-24) alongside [my PR #25](../../evidence/index.html#pr-25) with Codex. I traced a specific compatibility question. Could a student with an older password still sign in after we tightened the rules for new accounts?
+## Three other handoffs
 
-[The server](../../evidence/index.html#review-server) returns the first unmet rule. My [signup form](../../evidence/index.html#review-client) uses that same ordering while showing the full checklist. The login path checks only that a password was entered. I would keep a regression case for both paths because sharing the signup validator unconditionally would lock existing users out. The browser check in #25 exercised exactly that distinction. This is a retrospective comparison of the merged changes.
+**Handling a lost reservation · [PR #22](../../evidence/index.html#pr-22) and [my PR #23](../../evidence/index.html#pr-23)**
 
-The rollback gave me a second lesson about review. The [tree comparison](../../evidence/files/rollback-comparison.txt) confirms that #32 restored the pre-#31 files exactly. That tells me the scope of the reversal, but it does not settle what looked right on an iPhone. Next time I would include the same phone, orientation and before-and-after screenshots in the review so my teammate and I could compare the same layout.
+A room could still look Open after someone else had booked it. Mitch defined the API errors. I specified separate student and admin controls and wanted the student to see why their request failed. Codex implemented my frontend change and checked booking, cancellation and expiry against Mitch’s branch. Keeping the selected room visible made it possible to explain the conflict where the student had just acted.
+
+**Repairing the build · [my CI handoff](../../evidence/index.html#frontend-integration-md-248dc74-l31-44) and [`6338215`](../../evidence/index.html#commit-633821542bad)**
+
+Mitch’s runner and my shell selected different npm packages. I documented the working directory and lockfile path so he could reproduce the local commands in Actions. He changed both the shell directory and cache lookup. The [check on my signup PR](../../evidence/index.html#run-44438493630) passed on both Node versions.
+
+**Reversing a layout change · [PR #31](../../evidence/index.html#pr-31) and [PR #32](../../evidence/index.html#pr-32)**
+
+I requested an iPhone safe-area change, which Codex implemented across three stylesheets. Mitch reverted it and explained how to restore it. The [tree comparison](../../evidence/files/rollback-comparison.txt) confirms an exact rollback, but the diff alone cannot settle which layout worked better on a phone. Next time I would include matched screenshots on the same device and orientation.
+
+## Reviewing the signup contract after merge
+
+I revisited Mitch’s [PR #24](../../evidence/index.html#pr-24) alongside [my PR #25](../../evidence/index.html#pr-25) with Codex. My review question was whether stricter signup rules could lock out an existing student. The [server](../../evidence/index.html#review-server) returns the first unmet rule. The [client](../../evidence/index.html#review-client) lists unmet rules in the same order, but [only enforces them during signup](../../evidence/index.html#signup-gate). The browser check in #25 confirmed an older password containing spaces could still log in. I would preserve that exact case alongside a signup rejection for the same password.
 
 ## Project evidence
 
-- Room-count bug · [my report](../../evidence/index.html#frontend-integration-md-248dc74-l21-25) · [frontend count calculation](../../evidence/index.html#frontend-src-lib-api-js-248dc74-l101-109) · [regression test with stale counts](../../evidence/index.html#frontend-tests-api-test-js-248dc74-l145-158) · [Myles’s add/remove room counter change](../../evidence/index.html#commit-e12dc8f409ce)
-- Reservation API handoff · [Mitch’s backend PR #22](../../evidence/index.html#pr-22) · [my frontend PR #23 and verification notes](../../evidence/index.html#pr-23)
-- CI working directory · [my handoff](../../evidence/index.html#frontend-integration-md-248dc74-l31-44) · [original root workflow failure](../../evidence/index.html#run-40799147565) · [Mitch’s frontend workflow change](../../evidence/index.html#commit-633821542bad)
-- [Team review rotation · `dox/Sprint2Planning.pdf`, p. 2](../../evidence/index.html#sprint2planning-p2)
+- [My written bug report](../../evidence/index.html#frontend-integration-md-248dc74-l21-25) · [old validation](../../evidence/index.html#count-old-validator) · [revised validation](../../evidence/index.html#count-new-validator) · [grouped totals](../../evidence/index.html#frontend-src-lib-api-js-248dc74-l101-109)
+- [Myles’s commit](../../evidence/index.html#commit-e12dc8f409ce) · [database condition](../../evidence/index.html#count-new-update) · [replay script](../../evidence/files/integration-replay.py.txt) · [results](../../evidence/files/integration-replay.txt)
+- [Failed root workflow](../../evidence/index.html#run-40799147565) · [review assignments](../../evidence/index.html#sprint2planning-p2) · [team contributions and AI assistance](../../evidence/index.html#readme-md-de3e60b-l161-179)

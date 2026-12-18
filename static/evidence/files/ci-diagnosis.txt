@@ -1,0 +1,54 @@
+GitHub Actions | grinnell-csc324-fall-2026/room-reserve
+Selected log lines. Timestamps in UTC. ANSI color escapes and runner annotations removed.
+
+Push 248dc74 | https://github.com/grinnell-csc324-fall-2026/room-reserve/actions/runs/40799147565
+build (22.x) | 2026-10-29T01:14:06.5685271Z Dependencies lock file is not found in /home/runner/work/room-reserve/room-reserve. Supported file patterns: package-lock.json,npm-shrinkwrap.json,yarn.lock
+
+PR 25 at 24ce177 | https://github.com/grinnell-csc324-fall-2026/room-reserve/actions/runs/44438493630
+frontend (22.x) | 2026-11-19T01:39:13.3498362Z Run npm ci
+frontend (22.x) | 2026-11-19T01:39:16.4950966Z Run npm test
+frontend (22.x) | 2026-11-19T01:39:16.8865843Z # pass 39
+frontend (22.x) | 2026-11-19T01:39:16.9001075Z Run npm run build
+frontend (22.x) | 2026-11-19T01:39:20.2266895Z ✓ built in 2.81s
+frontend (24.x) | 2026-11-19T01:39:14.5997312Z Run npm ci
+frontend (24.x) | 2026-11-19T01:39:18.1914166Z Run npm test
+frontend (24.x) | 2026-11-19T01:39:18.7032967Z ℹ pass 39
+frontend (24.x) | 2026-11-19T01:39:18.7375062Z Run npm run build
+frontend (24.x) | 2026-11-19T01:39:23.3313011Z ✓ built in 3.63s
+
+Push after PR 29 | https://github.com/grinnell-csc324-fall-2026/room-reserve/actions/runs/46995771806
+backend | 2026-12-02T23:34:42.6483304Z   File "/home/runner/work/room-reserve/room-reserve/backend/tests/test_app.py", line 158, in setUpModule
+backend | 2026-12-02T23:34:42.6485933Z   File "/home/runner/work/room-reserve/room-reserve/backend/tests/test_app.py", line 114, in build_test_database
+backend | 2026-12-02T23:34:42.6486929Z     from hssc_rooms import HSSC_ROOMS
+backend | 2026-12-02T23:34:42.6487479Z ModuleNotFoundError: No module named 'hssc_rooms'
+backend | 2026-12-02T23:34:42.6488925Z Ran 43 tests in 1.198s
+backend | 2026-12-02T23:34:42.6489186Z FAILED (errors=1)
+backend | 2026-12-02T23:34:42.7010689Z Process completed with exit code 1.
+
+Push after PR 30 | https://github.com/grinnell-csc324-fall-2026/room-reserve/actions/runs/47005398389
+backend | 2026-12-03T00:42:57.4616431Z Ran 163 tests in 16.886s
+backend | 2026-12-03T00:42:57.4617093Z OK
+
+Local replay | Codex | 2026-12-18 | Node 25.9.0 | Git archive of 248dc74 | frontend/ | npm test
+> room-reserve-frontend@1.0.0 test
+> node --test tests/*.test.js
+
+✔ loads all HSSC wings through existing read endpoints and groups their display counts (2.241209ms)
+✔ HSSC filtering includes Common Rooms while keeping their original building identity (0.184209ms)
+✔ an empty implemented inventory remains empty rather than substituting sample rooms (0.257084ms)
+✔ drifting building counters do not prevent loading authoritative room rows (0.170417ms)
+✔ HTTP failures reject instead of substituting inventory (0.729ms)
+✔ network failures reject instead of substituting inventory (0.264583ms)
+✔ malformed room fields reject the whole snapshot (0.206916ms)
+✔ a room attributed to a different building than its endpoint is rejected (0.14525ms)
+✔ duplicate room identifiers across wings reject the whole snapshot (0.156083ms)
+✔ an already canceled request never reaches the API (0.1325ms)
+✔ canceling an active request aborts its fetch and preserves the caller reason (0.193959ms)
+ℹ tests 11
+ℹ suites 0
+ℹ pass 11
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 99.81675

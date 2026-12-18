@@ -4,74 +4,53 @@ category = "Verification"
 weight = 4
 +++
 
-## Would the tests catch a hard-coded hour?
+## Would a 15-minute booking really last 15 minutes?
 
-In [my PR #23](../../evidence/index.html#pr-23), I specified that students could choose 15–240 minutes and that the app should refresh availability after a booking conflict. Codex implemented the frontend client and its Node tests against [Mitch Paiva’s Flask API](../../evidence/index.html#pr-22). The mutation experiment below was a separate Codex run on 15 December 2026.
+One of our [Node tests](../../evidence/index.html#reservation-tests) requested 60 minutes and checked for 60 in the outgoing JSON. A client that always sent an hour could pass that test. I wanted to follow a choice from the student’s tap through the HTTP request to the confirmation on screen.
 
-**Control run** · [52 of 52 frontend tests passed](../../evidence/files/frontend-tests.txt). The [six reservation tests](../../evidence/files/reservation-coverage.txt) executed every line and function in `reservations.js`, with 88.89% branch coverage. Replacing the requested duration with a constant still let all 52 tests pass.
+I specified the duration choices and conflict behavior for [frontend PR #23](../../evidence/index.html#pr-23). Codex implemented the client and wrote and ran this separate **Playwright browser suite** for the portfolio. It exercises the production React build at [`de3e60b`](../../evidence/index.html#commit-de3e60bd3818) in Chrome 159 with a 390 × 844 viewport. The [test script](../../evidence/files/booking-browser.js.txt) supplies account and room responses locally, so the tests can change a room’s status at precisely the moment a student presses Reserve.
 
-```diff
-- body: { room_id: roomId, minutes },
-+ body: { room_id: roomId, minutes: 60 },
-```
+{{< screen-pair
+  first="request-15"
+  firstAlt="N1120 is Open. The duration control shows 15 minutes selected before the student submits."
+  firstCaption="The request test starts with 15 minutes selected in the actual React form."
+  second="booking-conflict"
+  secondAlt="N1120 now shows Taken and explains that someone else reserved the room. The reservation form is gone."
+  secondCaption="In a separate conflict test, the same panel removes the form and explains who got the room."
+>}}
 
-[Client, line 31](../../evidence/index.html#reservation-client) · The [original POST test, lines 550–563](../../evidence/index.html#reservation-tests), requests 60 minutes and expects 60 minutes. Both implementations produce exactly that payload. Sending 15 minutes makes the difference observable.
+## Two ways the same request can fail
 
-## Six changes, one at a time
+In each case I start with N1120 open. Playwright [intercepts the POST](../../evidence/index.html#pw-reservation-route) and records its JSON. The test compares the submitted values with the selection, then checks that the returned timestamp reaches the rendered `time` element. Checking the timestamp alone would miss the hard-coded hour because the fake server calculates its reply from whatever the client sends.
 
-The [test helpers](../../evidence/index.html#reservation-helpers) substitute a controlled `fetch` response and restore the original with `t.after`. That gives the tests two places to look for a mistake, the request leaving the client and the data the client accepts on return. For each row, the script changed one expression in a clean copy and reran the suite. **Caught** means at least one test failed on that change.
-
-| Deliberate change in `reservations.js` | Original 52 | With two extra tests |
-| --- | --- | --- |
-| Line 31 · add one minute | Caught | Caught |
-| Line 31 · always send 60 | Missed | Caught |
-| Line 36 · ignore the returned room’s ID | Caught | Caught |
-| Line 36 · ignore the reservation’s room ID | Missed | Caught |
-| Line 14 · allow a timestamp without a UTC marker | Caught | Caught |
-| Line 45 · accept a reservation after cancellation | Caught | Caught |
-| **Changes detected** | **4 / 6** | **6 / 6** |
-
-**The second miss** · The response contains two room IDs. [Lines 622–623](../../evidence/index.html#reservation-tests) change only `room.room_id`. The other half of the guard can disappear without breaking that test.
+[`booking-browser.js`, lines 101–103](../../evidence/index.html#pw-reservation-assertions)
 
 ```js
-if (validatedReservation.room_id !== roomId || updatedRoom.room_id !== roomId) {
-  throw new Error(INVALID_RESERVATION);
-}
+const wire = result.sent[0];
+check(wire.room_id === 1 && wire.minutes === expected,
+  'expected room 1 for ' + expected + ' min, got ' + JSON.stringify(wire));
 ```
 
-[`frontend/src/lib/reservations.js`, lines 36–38](../../evidence/index.html#reservation-client) · The extra case requests room 1, keeps the returned room at 1 and sets only `reservation.room_id` to 2. Accepting that response would let the room card and the active booking disagree.
+The two `409` cases return the same status but demand different interfaces. When someone else wins N1120, the room must say Taken. When the student already holds A2240, the panel must offer a way to open **that** booking. In both cases the test checks the server message, [both refresh requests](../../evidence/index.html#booking-conflict) and the disappearance of the invalid submit action.
 
-## Two additional checks
+## What the suite caught
 
-```js
-test('reserveRoom sends a 15-minute request unchanged', async (t) => {
-  replaceFetch(t, async (_path, options) => {
-    assert.deepEqual(JSON.parse(options.body), { room_id: 1, minutes: 15 });
-    return jsonResponse({ reservation, room: reservedRoom }, 201);
-  });
-  await reserveRoom(1, 15);
-});
+| Cases | Observable behavior | Pass |
+| --- | --- | ---: |
+| Times and 30 min default | Button selection, outgoing room and minutes, returned time and Taken status agree. | 8/8 |
+| Wait and cancel | A held response disables editing. Cancelling from the list sends DELETE, removes the banner and reopens the room. | 2/2 |
+| Two 409s | Each response leads to the right recovery path. | 2/2 |
+| 401 and 503 | A 401 sends the student to login. A 503 lets them retry successfully. | 2/2 |
+| Invalid replies | A wrong booking ID, a wrong room ID or a missing UTC marker each produces an error with no confirmation time. | 3/3 |
 
-test('reserveRoom rejects a mismatched reservation even if the room matches', async (t) => {
-  replaceFetch(t, async () =>
-    jsonResponse({ reservation: { ...reservation, room_id: 2 }, room: reservedRoom }, 201),
-  );
-  await assert.rejects(reserveRoom(1, 60), /invalid reservation/);
-});
-```
+**17/17 passed on the original build.** To check the strength of the assertions, Codex changed [`reservations.js`, line 31](../../evidence/index.html#reservation-client) to send `minutes: 60` in a temporary build. Of the seven explicit choices, **six failed**. Only the 60-minute case passed. The [recorded payloads](../../evidence/files/booking-browser-results.json) explain every failure.
 
-**Control with both additions** · 54 of 54 passed on unchanged code. These two tests ran in temporary copies only. The six changes were handpicked for this client, so the result applies to those six cases.
-
-**Where I would reuse this check** · My first example tested the most ordinary booking, an hour. It also made the input indistinguishable from a plausible default. For a future extension feature, I would keep the same room and vary the minutes, then keep the same duration and vary the room ID. Each failure would tell me which part of the request the client had lost. A simulated `409` can verify that the client preserves the server’s status and message. Determining which of two simultaneous bookings succeeds requires two sessions against the backend.
+My [earlier mutation experiment](../../evidence/files/reservation-mutations.json) caught four of six selected faults with 52 Node tests and all six after adding two probes. I would keep those fast checks for request validation and use Playwright for changes that cross components, such as extending a booking from one view and ending it from another. A real race between two accounts still needs independent sessions against Flask and MySQL.
 
 ## Project evidence
 
-- [My PR #23 · original 34-test run and browser checks against Flask](../../evidence/index.html#pr-23) · [Team roles and AI assistance](../../evidence/index.html#readme-md-de3e60b-l161-179)
-- [`frontend/src/lib/reservations.js`, lines 1–47](../../evidence/index.html#reservation-client) · [`frontend/tests/api.test.js`, lines 67–86](../../evidence/index.html#reservation-helpers) and [531–631](../../evidence/index.html#reservation-tests)
-- [Mutation results for every run](../../evidence/files/reservation-mutations.json) · [Coverage output](../../evidence/files/reservation-coverage.txt) · [Python script and additional tests](../../evidence/files/reservation-check.py.txt)
-
-**Reproduction** · Python 3, Node 24.22.3, [revision `de3e60b`](../../evidence/index.html#commit-de3e60bd3818). Run from the repository root with the downloaded script and a fresh output directory.
-
-```sh
-python3 reservation-check.py.txt . ./reservation-results
-```
+- [Runnable Playwright script](../../evidence/files/booking-browser.js.txt) · [setup and reproduction steps](../../evidence/files/booking-browser-run.txt) · [original and altered runs](../../evidence/files/booking-browser-results.json)
+- [Chrome configuration](../../evidence/files/booking-chrome.json) · [seven-case control script](../../evidence/files/booking-hour-control.js.txt)
+- [Route handling](../../evidence/index.html#pw-reservation-route) · [browser assertions](../../evidence/index.html#pw-reservation-assertions) · [duration controls](../../evidence/index.html#booking-duration-form) · [API validation](../../evidence/index.html#reservation-client)
+- [Original Node test helpers](../../evidence/index.html#reservation-helpers) · [reservation tests](../../evidence/index.html#reservation-tests) · [coverage](../../evidence/files/reservation-coverage.txt) · [mutation script](../../evidence/files/reservation-check.py.txt)
+- [Mitch’s Flask PR #22](../../evidence/index.html#pr-22) · [team roles and AI assistance](../../evidence/index.html#readme-md-de3e60b-l161-179)

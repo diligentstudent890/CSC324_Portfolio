@@ -4,19 +4,24 @@ category = "Development"
 weight = 1
 +++
 
-## Reservation lifecycle
+## Reserve in the details panel, cancel from the list
 
-I specified how students reserve rooms, which controls only admins can use, and how the app should handle a reservation conflict. Codex implemented the frontend hook and tested the flow against Mitch Paiva’s Flask branch. [My frontend PR #23](../../evidence/index.html#pr-23) · [Backend PR #22](../../evidence/index.html#pr-22) · [Team AI disclosure](../../evidence/index.html#readme-md-de3e60b-l161-179)
+I wanted a student to be able to book N1120, close its details and end the booking from the room list. If the panel owned the booking, closing it would destroy the state the list needed. I specified that flow and the conflict behavior in [my frontend PR #23](../../evidence/index.html#pr-23). Codex implemented the React hook and exercised it against [Mitch Paiva’s Flask branch](../../evidence/index.html#pr-22).
 
-> Refresh availability and the current reservation at expiry. Reconcile conflicts and server-side resets through the existing inventory refresh flow. — [My notes on PR #23](../../evidence/index.html#pr-23)
+## What the two controls share
 
-## Why I put the lifecycle in a hook
+The abstraction I use is **one active reservation for the signed-in student**. [`App.jsx` calls `useReservation` once](../../evidence/index.html#frontend-src-app-jsx-de3e60b-l245-260) and passes its state and actions to the [list banner](../../evidence/index.html#reservation-banner) and the [room panel](../../evidence/index.html#frontend-src-app-jsx-de3e60b-l813-826). Calling the same custom hook independently in each component would reuse the code but create two independent copies of its state.
 
-A booking can end from the room sheet, from the list or simply because time ran out. If each control kept its own idea of the current reservation, I would have to remember to update every copy after every action. I wanted each screen to ask the same three questions. What room do I have, is a change in progress, and can I reserve or end it?
+[`frontend/src/lib/useReservation.js`, lines 103–104](../../evidence/index.html#frontend-src-lib-usereservation-js-de3e60b-l61-105)
 
-The useful part of `useReservation` is what the caller can leave out. Both public operations pass a function to `mutate`. The hook cancels an older read, marks the session busy immediately and checks that the session is still active before applying a reply. The immediate flag matters because two taps can arrive before React redraws a disabled button. I kept the [room-specific conflict message](../../evidence/index.html#booking-conflict) in `App.jsx`, where the selected room is known. A conflict triggers a fresh read of both the list and the booking.
+```js
+reserve: (roomId, minutes) => mutate((options) => reserveRoom(roomId, minutes, options)),
+end: () => mutate(endReservation),
+```
 
-**Shared request handler** · [`frontend/src/lib/useReservation.js`, lines 74–94](../../evidence/index.html#frontend-src-lib-usereservation-js-de3e60b-l61-105)
+The inner function remembers the room and duration. Passing a function lets `mutate` decide **whether and when** to start the request. Calling `reserveRoom` immediately would send the POST before the shared guard could reject a second tap. Cancellation needs no room argument because the server already knows which reservation belongs to this account.
+
+[Same hook, lines 74–94](../../evidence/index.html#frontend-src-lib-usereservation-js-de3e60b-l61-105)
 
 ```js
 async function mutate(request) {
@@ -42,19 +47,20 @@ async function mutate(request) {
 }
 ```
 
-**Public operations** · [`frontend/src/lib/useReservation.js`, lines 103–104](../../evidence/index.html#frontend-src-lib-usereservation-js-de3e60b-l61-105)
+| What could go wrong | Where the hook handles it |
+| --- | --- |
+| Two taps arrive before React redraws the button | `session.pending` changes immediately. `setPending(true)` lets React disable both controls on the next render. |
+| A read started before the POST returns an empty booking afterward | `session.read?.abort()` cancels the read. The [read handler](../../evidence/index.html#frontend-src-lib-usereservation-js-de3e60b-l21-54) checks its signal before replacing the snapshot. |
+| A student signs out while a write is pending | Cleanup aborts the session. The old reply cannot overwrite the next account’s booking. The `finally` block releases the busy flag for a still-active session. |
 
-```js
-reserve: (roomId, minutes) => mutate((options) => reserveRoom(roomId, minutes, options)),
-end: () => mutate(endReservation),
-```
+## Where the abstraction ends
 
-The [room sheet in `frontend/src/App.jsx`, lines 813–826](../../evidence/index.html#frontend-src-app-jsx-de3e60b-l813-826) takes `onReserve`, `onEnd` and a pending flag. The [expiry timer in the hook, lines 61–72](../../evidence/index.html#frontend-src-lib-usereservation-js-de3e60b-l61-105) refreshes both the reservation and room inventory.
+The hook owns the timer that [rereads the booking and room inventory at expiry](../../evidence/index.html#frontend-src-lib-usereservation-js-de3e60b-l61-105). I kept the room-specific error in [`App.jsx`, lines 468–483](../../evidence/index.html#booking-conflict), where I know which panel should show it. A second student on another device can still win the room. The [database decides that race](../../evidence/index.html#quality-claim), and a `409` tells my UI to refresh both views.
+
+In a [Playwright check](../../competencies/advanced-testing-strategies/index.html), Codex held the response open to verify that the duration and submit controls were disabled. A separate check reserved from the panel and cancelled from the list. The banner disappeared and N1120 returned to Open.
 
 ## Project evidence
 
-- [My PR #23 · timed room reservations](../../evidence/index.html#pr-23)
-- [useReservation.js · account changes and cancellation of pending reads](../../evidence/index.html#frontend-src-lib-usereservation-js-de3e60b-l21-54)
-- [useReservation.js · expiry timer, shared mutation handler and public interface](../../evidence/index.html#frontend-src-lib-usereservation-js-de3e60b-l61-105)
-- [App.jsx · hook setup](../../evidence/index.html#frontend-src-app-jsx-de3e60b-l245-260) and [room sheet controls](../../evidence/index.html#frontend-src-app-jsx-de3e60b-l813-826)
-- [Project AI statement and contributor credits](../../evidence/index.html#readme-md-de3e60b-l161-179)
+- [Frontend responsibility and AI assistance](../../evidence/index.html#readme-md-de3e60b-l161-179) · [PR #23 and original integration checks](../../evidence/index.html#pr-23)
+- [`useReservation.js`, lines 21–54](../../evidence/index.html#frontend-src-lib-usereservation-js-de3e60b-l21-54) and [61–105](../../evidence/index.html#frontend-src-lib-usereservation-js-de3e60b-l61-105) · [GET, POST and DELETE client](../../evidence/index.html#reservation-client)
+- [Browser test code](../../evidence/index.html#pw-reservation-assertions) · [Recorded requests and outcomes](../../evidence/files/booking-browser-results.json)

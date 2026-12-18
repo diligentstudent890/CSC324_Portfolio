@@ -1,0 +1,102 @@
+"""Replay historical project behavior in isolated temporary directories.
+Run with a Python environment containing Flask and flask-cors, plus Node 22+.
+Supply a trusted Room Reserve Git checkout with the sprint history.
+"""
+from pathlib import Path
+import json, os, sqlite3, subprocess, sys, tempfile, itertools
+
+repo = Path(sys.argv[1]).resolve()
+def snapshot(folder, rev, names):
+    # Only extract the necessary tracked source files. Never copy an existing DB.
+    files = subprocess.check_output(['git', 'ls-tree', '-r', '--name-only', rev, '--', *names],
+                                   cwd=repo, text=True).splitlines()
+    for file in files:
+        path = folder / file
+        path.parent.mkdir(exist_ok=True, parents=True)
+        path.write_bytes(subprocess.check_output(['git', 'show', rev + ':' + file], cwd=repo))
+
+def evaluate(folder, code):
+    env = os.environ.copy()
+    env.pop('PYTHONPATH', None)
+    return subprocess.run([sys.executable, '-B', '-c', code], cwd=folder, env=env,
+                          capture_output=True, text=True)
+
+def startup(folder, rev):
+    snapshot(folder, rev, ['db/src', 'backend/src'])
+    code = """import app, os
+from pathlib import Path
+print('database relative to repo:', Path('room-reserve.db').resolve().relative_to(Path(app.__file__).resolve().parents[2]))
+print('query module:', Path(app.data.__file__).resolve().relative_to(Path(app.__file__).resolve().parents[2]))
+with app.app.test_client() as client:
+    for path in ['/api/buildings','/api/buildings/NHSSC/rooms']:
+        response = client.get(path)
+        print(path, response.status_code, 'rows', len(response.get_json()))
+        assert response.status_code == 200 and len(response.get_json()) > 0"""
+    probe = evaluate(folder / 'backend/src', code)
+    print(rev, 'import and GET probe, exit', probe.returncode)
+    if rev == '248dc74':
+        print(probe.stderr.splitlines()[-1])
+        assert probe.returncode and "No module named 'db'" in probe.stderr
+    else:
+        assert probe.returncode == 0, probe.stderr
+        print(probe.stdout.strip())
+
+def counts(folder, rev):
+    snapshot(folder, rev, ['db/src'])
+    db = folder / 'room-reserve.db'
+    with sqlite3.connect(db) as conn:
+        conn.executescript((folder/'db/src/schema.sql').read_text())
+        conn.execute("INSERT INTO building VALUES (1, 'NHSSC', 1, 1, 3)")
+        conn.execute("INSERT INTO room VALUES (1, 'NHSSC', 'N1120', 1, 'Common Room', 'Open', NULL)")
+    states = ['Open', 'Taken', 'Locked']
+    misses = []
+    def change(after):
+        p = evaluate(folder, 'from db.src.queries import update_status; update_status(1,' + repr(after) + ')')
+        assert p.returncode == 0, p.stderr
+        with sqlite3.connect(db) as conn:
+            return conn.execute("SELECT open_count,(SELECT count(*) FROM room WHERE status='Open') FROM building").fetchone()
+    print(rev, 'before first update: Open, stored=1, observed=1')
+    for new in ['Taken','Locked','Open']:
+        stored, actual = change(new)
+        print(' ',new, 'stored', stored, 'open rows', actual)
+    for old, new in itertools.product(states, repeat=2):
+        with sqlite3.connect(db) as conn:
+            conn.execute('UPDATE room SET status=?',(old,))
+            conn.execute('UPDATE building SET open_count=?',(int(old == 'Open'),))
+        stored, actual = change(new)
+        if stored != actual:
+            misses.append([old, new])
+    print('  correct transitions:', 9-len(misses), 'of 9. Mismatches:', misses)
+    assert len(misses) == (2 if rev == 'd0fa6fe' else 0)
+
+def inventory(folder, rev):
+    snapshot(folder, rev, ['frontend/src/lib', 'frontend/src/data', 'frontend/package.json'])
+    test = """
+import {loadCampus} from './frontend/src/lib/api.js';
+const paths = [];
+globalThis.fetch = async path => {
+  paths.push(path);
+  const buildings = [{name:'NHSSC',room_count:999,open_count:-2}];
+  const rooms = [{room_id:1,building:'NHSSC',room_number:'N1120',floor:1,
+    type:'Common Room',status:'Open',user_reserved:null}];
+  if (!['/api/buildings','/api/buildings/NHSSC/rooms'].includes(path)) throw Error(path);
+  return Response.json(path === '/api/buildings' ? buildings : rooms);
+};
+const {source,rooms,buildings} = await loadCampus();
+console.log(JSON.stringify({paths,source,rows:rooms.length,summary:source==='api'?buildings:null}));
+"""
+    run = subprocess.check_output(['node', '--input-type=module', '-e',test], cwd=folder,text=True)
+    data = json.loads(run)
+    print(rev, run.strip())
+    if rev == 'd0fa6fe':
+        assert data['source']=='demo' and len(data['paths'])==1
+    else:
+        assert data['summary']==[{'name':'HSSC','room_count':1,'open_count':1}]
+
+for action, versions in [(startup,['248dc74','ecf6d84']),
+                         (counts,['d0fa6fe','e12dc8f','73a5d48']),
+                         (inventory,['d0fa6fe','248dc74'])]:
+    print('\n'+action.__name__.upper())
+    for rev in versions:
+        with tempfile.TemporaryDirectory() as folder:
+            action(Path(folder), rev)
