@@ -343,6 +343,11 @@
         {
           "slug": "infrastructure",
           "title": "Infrastructure"
+        },
+        {
+          "slug": "quality",
+          "title": "Quality",
+          "section": "competencies"
         }
       ]
     },
@@ -3140,6 +3145,11 @@
         {
           "slug": "medium-scale-abstraction",
           "title": "Medium-scale abstraction"
+        },
+        {
+          "slug": "quality",
+          "title": "Quality",
+          "section": "competencies"
         }
       ]
     },
@@ -5518,6 +5528,11 @@
         {
           "slug": "evaluation",
           "title": "Evaluation"
+        },
+        {
+          "slug": "quality",
+          "title": "Quality",
+          "section": "competencies"
         }
       ]
     },
@@ -5766,6 +5781,125 @@
         {
           "slug": "evaluation",
           "title": "Evaluation"
+        }
+      ]
+    },
+    {
+      "id": "quality-startup-guide",
+      "kind": "Code and documentation",
+      "title": "README.md · de3e60b · lines 55–70",
+      "origin": "https://github.com/grinnell-csc324-fall-2026/room-reserve/blob/de3e60bd38188dd84d4d7efd6f106c2a9fdfd72f/README.md#L55-L70",
+      "facts": [
+        {
+          "label": "File",
+          "value": "README.md"
+        },
+        {
+          "label": "Revision",
+          "value": "de3e60bd38188dd84d4d7efd6f106c2a9fdfd72f"
+        }
+      ],
+      "first": 55,
+      "lines": [
+        "**Run it** in two terminals, from the repo root:",
+        "",
+        "```bash",
+        "ROOM_RESERVE_COOKIE_SECURE=0 backend/venv/bin/python backend/src/app.py",
+        "```",
+        "",
+        "```bash",
+        "cd frontend && npm run dev",
+        "```",
+        "",
+        "Then open http://localhost:5173. The website passes `/api` requests on to the backend at",
+        "`127.0.0.1:5000`. (On a Mac, AirPlay Receiver holds `localhost:5000`, so use `127.0.0.1`.)",
+        "",
+        "**Sign-up emails.** With no mail server set up, the 6-digit sign-up code is printed in the",
+        "backend's terminal instead of emailed. To send real emails, see \"Sending the sign-up emails\" in",
+        "[backend/README.md](backend/README.md#sending-the-sign-up-emails)."
+      ],
+      "citedIn": [
+        {
+          "slug": "quality",
+          "title": "Quality",
+          "section": "competencies"
+        }
+      ]
+    },
+    {
+      "id": "quality-usage-guide",
+      "kind": "Code and documentation",
+      "title": "README.md · de3e60b · lines 91–105",
+      "origin": "https://github.com/grinnell-csc324-fall-2026/room-reserve/blob/de3e60bd38188dd84d4d7efd6f106c2a9fdfd72f/README.md#L91-L105",
+      "facts": [
+        {
+          "label": "File",
+          "value": "README.md"
+        },
+        {
+          "label": "Revision",
+          "value": "de3e60bd38188dd84d4d7efd6f106c2a9fdfd72f"
+        }
+      ],
+      "first": 91,
+      "lines": [
+        "# Usage",
+        "",
+        "- **Rooms tab.** Every room and its status. Filter by building, floor, room type or \"Open only\",",
+        "  or search by room name. Tap a room to see its details and reserve it.",
+        "- **Map tab.** A map of campus. Tap HSSC or Noyce to see that building's rooms.",
+        "- **Saved tab.** Rooms you saved with the bookmark button.",
+        "- **Accounts.** Sign up with your @grinnell.edu address. The app emails you a 6-digit code, and",
+        "  your account is made once you type it in. Only Grinnell addresses can sign up or log in.",
+        "- **Reserving.** Once logged in, reserve an open room for 15 minutes to 4 hours. You can hold",
+        "  one room at a time and end your reservation early. Locked rooms can't be reserved.",
+        "- **Admins** can set any room to Open, Taken or Locked.",
+        "- **Accessibility mode.** The button next to the account button, and in the corner of the map,",
+        "  turns on high-contrast colors, bigger text, status icons and patterns that don't depend on",
+        "  telling red from green, a colorblind-safe map, bigger tap targets, a clear focus ring, and no",
+        "  animation. It turns on by itself if your device is set to increase contrast."
+      ],
+      "citedIn": [
+        {
+          "slug": "quality",
+          "title": "Quality",
+          "section": "competencies"
+        }
+      ]
+    },
+    {
+      "id": "quality-frontend-guide",
+      "kind": "Code and documentation",
+      "title": "frontend/README.md · de3e60b · lines 47–56",
+      "origin": "https://github.com/grinnell-csc324-fall-2026/room-reserve/blob/de3e60bd38188dd84d4d7efd6f106c2a9fdfd72f/frontend/README.md#L47-L56",
+      "facts": [
+        {
+          "label": "File",
+          "value": "frontend/README.md"
+        },
+        {
+          "label": "Revision",
+          "value": "de3e60bd38188dd84d4d7efd6f106c2a9fdfd72f"
+        }
+      ],
+      "first": 47,
+      "lines": [
+        "## Current feature scope",
+        "",
+        "- Browse, search, filter, and inspect room availability from the API.",
+        "- Accounts use a Grinnell email. Create account sends a 6-digit code to the @grinnell.edu address, and the account is made once that code is entered (`src/lib/grinnellEmail.js` checks the same address rules as the backend).",
+        "- Bookmark rooms in browser-local storage and return to them through Saved.",
+        "- Refresh manually, on focus/reconnection, and every minute while visible.",
+        "- Hold and slide across Rooms / Saved / Map, then release to select. Taps, clicks, and keyboard activation also work. Canceling a gesture preserves the current page.",
+        "- Map displays a future-release placeholder. Seat counts are omitted.",
+        "- Room details show the current status and Open / Taken / Locked choices with an Update status action. Users report availability directly; there are no duration choices, booking timers, or countdowns.",
+        "- Status choices currently edit a draft only. Saving stays disabled until the backend exposes a status-update endpoint; no browser-local status override or unsupported API call is made."
+      ],
+      "citedIn": [
+        {
+          "slug": "quality",
+          "title": "Quality",
+          "section": "competencies"
         }
       ]
     }

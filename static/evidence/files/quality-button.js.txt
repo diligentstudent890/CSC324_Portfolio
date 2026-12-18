@@ -1,0 +1,52 @@
+async page => {
+  // Local production builds with the existing nine-room fixture and a simulated student.
+  const fixture = {"/api/buildings":[{"name":"NHSSC","room_count":3,"open_count":2},{"name":"AHSSC","room_count":2,"open_count":1},{"name":"SHSSC","room_count":2,"open_count":1},{"name":"Noyce","room_count":2,"open_count":2}],"/api/buildings/NHSSC/rooms":[{"room_id":1,"building":"NHSSC","room_number":"N1120","floor":1,"type":"Common Room","status":"Open","user_reserved":null},{"room_id":2,"building":"NHSSC","room_number":"N2129","floor":2,"type":"Team Room","status":"Taken","user_reserved":null},{"room_id":3,"building":"NHSSC","room_number":"N3140","floor":3,"type":"Team Room","status":"Open","user_reserved":null}],"/api/buildings/AHSSC/rooms":[{"room_id":4,"building":"AHSSC","room_number":"A1241","floor":1,"type":"Classroom","status":"Locked","user_reserved":null},{"room_id":5,"building":"AHSSC","room_number":"A2240","floor":2,"type":"Team Room","status":"Open","user_reserved":null}],"/api/buildings/SHSSC/rooms":[{"room_id":6,"building":"SHSSC","room_number":"S1312","floor":1,"type":"Team Room","status":"Taken","user_reserved":null},{"room_id":7,"building":"SHSSC","room_number":"S2360","floor":2,"type":"Team Room","status":"Open","user_reserved":null}],"/api/buildings/Noyce/rooms":[{"room_id":8,"building":"Noyce","room_number":"1021","floor":1,"type":"Classroom","status":"Open","user_reserved":null},{"room_id":9,"building":"Noyce","room_number":"2021","floor":2,"type":"Classroom","status":"Open","user_reserved":null}],"/api/rooms/1":{"room_id":1,"building":"NHSSC","room_number":"N1120","floor":1,"type":"Common Room","status":"Open","user_reserved":null},"/api/rooms/2":{"room_id":2,"building":"NHSSC","room_number":"N2129","floor":2,"type":"Team Room","status":"Taken","user_reserved":null},"/api/rooms/3":{"room_id":3,"building":"NHSSC","room_number":"N3140","floor":3,"type":"Team Room","status":"Open","user_reserved":null},"/api/rooms/4":{"room_id":4,"building":"AHSSC","room_number":"A1241","floor":1,"type":"Classroom","status":"Locked","user_reserved":null},"/api/rooms/5":{"room_id":5,"building":"AHSSC","room_number":"A2240","floor":2,"type":"Team Room","status":"Open","user_reserved":null},"/api/rooms/6":{"room_id":6,"building":"SHSSC","room_number":"S1312","floor":1,"type":"Team Room","status":"Taken","user_reserved":null},"/api/rooms/7":{"room_id":7,"building":"SHSSC","room_number":"S2360","floor":2,"type":"Team Room","status":"Open","user_reserved":null},"/api/rooms/8":{"room_id":8,"building":"Noyce","room_number":"1021","floor":1,"type":"Classroom","status":"Open","user_reserved":null},"/api/rooms/9":{"room_id":9,"building":"Noyce","room_number":"2021","floor":2,"type":"Classroom","status":"Open","user_reserved":null}};
+  const results = [];
+  await page.setViewportSize({width:390,height:844});
+  for (const [index,variant] of ['original','fixed','selected'].entries()) {
+    await page.goto('about:blank');
+    await page.unroute('**/api/**');
+    const data = JSON.parse(JSON.stringify(fixture));
+    const room = data['/api/buildings/NHSSC/rooms'][0];
+    const posts = [];
+    let mine = null;
+    await page.route('**/api/**', async route => {
+      const req = route.request();
+      const path = new URL(req.url()).pathname;
+      const send = (json,status=200) => route.fulfill({status,json});
+      if (path === '/api/auth/me') return send({email:'student@example.invalid',is_admin:false});
+      if (path === '/api/saved') return send({room_ids:[]});
+      if (path === '/api/reservation' && req.method()==='POST'){
+        const payload=req.postDataJSON();
+        posts.push(payload);
+        room.status='Taken';
+        mine={room_id:room.room_id,ends_at:new Date(Date.now()+payload.minutes*60000).toISOString()};
+        return send({reservation:mine,room},201);
+      }
+      if (path === '/api/reservation') return send({reservation:mine});
+      if (path === '/api/rooms/1') return send(room);
+      if (path in data) return send(data[path]);
+      return send({},404);
+    });
+    await page.goto('http://127.0.0.1:'+(48731+index)+'/');
+    await page.getByRole('button',{name:/^View room N1120,/}).click({timeout:5000});
+    const dialog=page.getByRole('dialog');
+    const submit=dialog.locator('button[type="submit"]');
+    const choice=minutes=>dialog.getByRole('button',{name:minutes+' min',exact:true});
+    if(await choice(30).getAttribute('aria-pressed')!=='true') throw Error('Wrong default');
+    const initial=await submit.innerText();
+    await choice(15).click();
+    if(await choice(15).getAttribute('aria-pressed')!=='true') throw Error('Selection failed');
+    const after=await submit.innerText();
+    await page.evaluate(()=>document.fonts.ready);
+    await page.screenshot({path:'output/playwright/'+variant+'.png',animations:'disabled'});
+    await submit.click();
+    await dialog.getByRole('button',{name:'End reservation'}).waitFor({timeout:5000});
+    const sent=posts.length===1 && posts[0].room_id===1 && posts[0].minutes===15;
+    const matches=sent && initial==='Reserve for 30 minutes' && after==='Reserve for 15 minutes';
+    results.push({variant,initial,afterSelecting15:after,posts,meetsProposedRequirement:matches});
+    if(!sent || matches!==(variant==='selected')) throw Error('Unexpected result');
+  }
+  await page.unroute('**/api/**');
+  return results;
+}

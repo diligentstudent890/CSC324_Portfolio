@@ -4,70 +4,61 @@ category = "Engineering"
 weight = 8
 +++
 
-## How much can a student trust “Open”?
+If a new engineer joined our team tomorrow, I’d ask them to change the red button in the booking form. When I pick 15 minutes for N1120, it should say **Reserve for 15 minutes**. As a student, I’d like one last chance to catch a wrong selection before I tap it.
 
-Room Reserve is strongest at deciding who gets a room. It is weaker at keeping every student’s screen up to date. The database can correctly refuse a second booking while the app still shows a green **Open** badge. For a student about to walk across campus, both decisions matter. That makes a small, supervised pilot the most defensible next step. Wider use would need better recovery from partial failures and stronger tests across the three layers.
+The change took one line of React in a test copy. I’d trust a new teammate to make it on day one. I’d still owe them a better guide to our code and a way to check their work.
 
-**My contribution** · I specified how students reserve rooms, which controls only admins can use, and how the app should handle a reservation conflict. I also documented [why the client groups the three HSSC wings and counts individual rooms](../../evidence/index.html#frontend-integration-md-248dc74-l21-25). Codex helped implement the React client and tests, then prepared this technical review and the browser checks below. [Mitch Paiva and Myles Bohrer-Purnell](../../evidence/index.html#readme-md-de3e60b-l161-179) owned the backend and database respectively. Mitch also maintained CI and used Claude Code for the backend, verification and accessibility work.
+## Where a new teammate would get stuck
 
-## What holds up under pressure
+Our [project README](../../evidence/index.html#readme-md-de3e60b-l14-20) maps the three folders to React, Flask and MySQL. I especially like one detail in the [setup guide](../../evidence/index.html#quality-startup-guide). With email turned off, the sign-up code appears in the backend terminal. A new teammate can make a test account without waiting for someone to help.
 
-**A reservation has one winner.** A student can leave a room card open while someone else books it. Even if the first availability check is out of date, the [database update](../../evidence/index.html#quality-claim) checks the room again as it writes. [A unique constraint](../../evidence/index.html#quality-one-room) also prevents an account from holding two rooms.
+But the [frontend README](../../evidence/index.html#quality-frontend-guide) still says there are no duration choices. The [main README](../../evidence/index.html#quality-usage-guide) says 15 minutes to four hours. I helped build that feature and left the next person with two different answers.
 
-```python
-.where(
-    (room.c.room_id == room_id)
-    & (room.c.status == "Open")
-    & room.c.user_reserved.is_(None)
-)
-.values(user_reserved=account_id, reserved_until=ends_at)
-```
+Searching for “Reserve this room” gets me to [`RoomReservationControls.jsx`, lines 74–103](../../evidence/index.html#booking-duration-form). The form already has the selected `minutes`. Reusing that value for the label leaves [the reservation hook](../../evidence/index.html#frontend-src-lib-usereservation-js-de3e60b-l61-105) and [the API request](../../evidence/index.html#reservation-client) alone. I could review the label myself. If the ticket were to allow ten-minute reservations, I’d bring in Mitch to check the server rules too.
 
-[`backend/src/reservations.py`, lines 88–93](../../evidence/index.html#quality-claim) · In the [stale-read regression test](../../evidence/index.html#quality-stale-read), Alice has room 1 when Bobby’s lookup still says Open. Bobby receives a 409 and Alice keeps the room. The test deliberately substitutes an old read. Running two independent database sessions at the same time remains a separate check.
+{{< screen-pair
+  first="request-15"
+  firstAlt="N1120 with 15 min selected and a button reading Reserve this room."
+  firstCaption="Our submitted version. The selected time appears among seven choices."
+  second="quality-duration"
+  secondAlt="The same room with 15 min selected. The button reads Reserve for 15 minutes."
+  secondCaption="My proposed change in a local copy. The button repeats the time I picked."
+>}}
 
-**The room list can explain its totals.** My [inventory change](../../evidence/index.html#commit-248dc74b4573) kept wing names in the API and grouped them for navigation. [The regression fixture](../../evidence/index.html#quality-counts) supplies a summary of 999 rooms and −2 open alongside one open room. The [client](../../evidence/index.html#frontend-src-lib-api-js-de3e60b-l69-95) checks for duplicate IDs and counts the rows, so the HSSC total agrees with the one room a student can actually select.
+From a clean copy of the frontend, `npm ci`, `npm test` and `npm run build` all worked. But **all 52 tests passed even when the button was wrong.** In a [deliberately broken copy](../../evidence/files/quality-button-control.png), [Playwright recorded](../../evidence/files/quality-handoff.txt) a 15-minute selection and a 15-minute request while the button still said 30. The [Node tests](../../evidence/files/frontend-tests.txt) check the request code. They never render that button.
 
-**Old requests cannot silently replace a newer refresh.** [`useCampus`](../../evidence/index.html#quality-refresh) cancels its previous request and checks which refresh finished before publishing data. [`useReservation`](../../evidence/index.html#frontend-src-lib-usereservation-js-de3e60b-l61-105) also stops a pending read before a booking change and refreshes both views at expiry. Keeping these decisions in hooks gives the list and room dialog a common source of state.
+Before handing this off, I’d replace that outdated paragraph with a short guide tracing one booking from [my form in PR #23](../../evidence/index.html#pr-23) to [Mitch’s API in #22](../../evidence/index.html#pr-22), including who to ask for a review. I’d also run the label check in [GitHub Actions](../../evidence/index.html#github-workflows-frontend-yml-de3e60b-l18-43) so the next person could catch this mistake before review.
 
-## One failed building can affect the whole campus
+## Would I rely on it to find a room? {#one-failed-building-can-affect-the-whole-campus}
 
-In a [controlled Playwright run](../../evidence/files/quality-refresh.json), the three HSSC wings returned successfully and Noyce returned HTTP 503. On first load the app offered a retry and showed no cards. After one successful load, the same failure had a different effect. The client kept the last complete list and showed its sync time.
+I like how easy it is to change plans in Room Reserve. If my group decides to meet elsewhere, I can [cancel from the list](../../evidence/files/booking-browser-results.json) without looking up N1120 again. If someone else books the room while I’m picking a time, the [database catches the conflict](../../evidence/index.html#quality-claim). The [room panel tells me why](../../evidence/files/booking-conflict.png) and removes the button so I don’t keep trying.
+
+I’m less sure I’d walk across campus based on the room list. In a [simulated outage](../../evidence/files/quality-refresh.json), all three HSSC wings responded and N1120 came back **Taken**. Noyce failed to load. That one failure left N1120 marked **Open** in green. The app warned me that the list was old and kept my filter when I retried. Between classes, I’d probably see the green badge first.
 
 {{< screen-pair
   first="quality-offline"
-  firstAlt="The failed refresh shows a warning, an Offline label, and the last known status of N1120 as Open with one open common room."
-  firstCaption="Failed refresh · HSSC returned Taken for N1120. The screen retained the previous Open badge and warned that the data was old."
+  firstAlt="Offline warning above the filtered HSSC list. Room N1120 still says Open and the total says 1 open."
+  firstCaption="Noyce failed to load. The HSSC card still shows the previous result."
   second="quality-recovered"
-  secondAlt="After retrying, N1120 reads Taken. The common room count changes to zero open and the connection indicator reads Connected."
-  secondCaption="Successful retry · The filter stayed selected. N1120 and the open count changed together."
+  secondAlt="With the same Common Room filter, N1120 says Taken and the total is 0 open."
+  secondCaption="After retrying, I can see that there are no open common rooms."
 >}}
 
-The [parallel requests](../../evidence/index.html#frontend-src-lib-api-js-de3e60b-l69-95) prevent a missing wing from looking like an empty floor. They also make Noyce a dependency of every HSSC refresh. A better boundary is one complete result per displayed building. Keep the three HSSC wings together, timestamp each building separately and leave stale buildings out of the live total.
-
-## What the automated checks establish
-
-[All four CI jobs passed on `de3e60b`](../../evidence/files/quality-ci.txt). Each result answers a different question.
-
-| Check | Evidence and limits |
-| --- | --- |
-| Repeatable builds | [Node 22 and 24](../../evidence/index.html#github-workflows-frontend-yml-de3e60b-l18-43) each passed the same 52 tests and built the app from the lockfile. The [local coverage run](../../evidence/files/frontend-tests.txt) reached 96.93% of lines in ten loaded library files. It omitted the React screens and all three hooks. |
-| Backend behavior | 193 tests passed with MySQL 8.4. [Coverage settings](../../evidence/index.html#quality-coverage) require 100% for `backend/src`, with explicit exclusions. The measured 703 statements and 144 branches exclude the separate database package. |
-| Agreement with a specification | The [Lean workflow](../../evidence/index.html#quality-proof) regenerates the sign-up decision table. [Python tests](../../evidence/index.html#quality-model-check) make 330 comparisons across 198 rows, including the exact instant of expiry. This checks one decision rule. Database timing and delivery of email still need integration checks. |
-| Local checks | [Mitch’s backend script](../../evidence/index.html#quality-local-checks) runs the tests, coverage, Ruff, type checks and dependency checks with one command. It reports skipped proofs if Lean is missing. The CI proof job closes that gap. Strict type checking currently covers two modules. |
-| Review and maintenance | [A failing build after PR #29](../../evidence/index.html#run-46995771806) caught a stale import. The repair also addressed a test that assumed Noyce was empty. [PR #30](../../evidence/index.html#pr-30) restored the build. A dedicated empty fixture would keep the test independent of future campus changes. |
-
-## What to fix first
-
-If I were making the case for my work, I would start with the room-count regression. I can explain why the screen was wrong, point to a test that recreates the disagreement and show which layer now owns the decision. I would apply that same standard first to booking consistency. A delayed list can be refreshed. A partially saved booking can leave two students acting on conflicting information.
-
-1. **Make a booking one database transaction.** The [route](../../evidence/index.html#quality-booking-route) saves the claim before a [separate commit](../../evidence/index.html#quality-room-counter) changes the status and building count. A failure in between could leave a held room marked Open. Move all three writes into one transaction and interrupt it in a test. After rollback, the holder, status and count should all match their starting values.
-2. **Keep healthy buildings current.** Repeat the Noyce failure with the [same nine rooms](../../evidence/files/filter-rooms.json). N1120 should update to Taken immediately while Noyce alone shows its last successful sync. Then fail one HSSC wing and verify that the other two never appear as a complete building.
-3. **Test the paths students use.** The [mutation run](../advanced-testing-strategies/index.html) caught four of six changes until two extra tests covered the remaining cases. Bring those tests into CI. Add a browser check for the [three observed focus losses](../../evidence/files/room-navigation.json) so closing a room dialog returns focus to the card that opened it.
-4. **Give Saved rooms one owner in the client.** In the 847-line `App.jsx`, [loading and cancellation](../../evidence/index.html#quality-saved-read) sit far from [saving and removal](../../evidence/index.html#quality-saved-write). Extract them into `useSavedRooms`. Test switching accounts while a save is pending and verify that a late response never changes the new account’s list.
+I’d fix this before adding another building. [`loadCampus`](../../evidence/index.html#frontend-src-lib-api-js-de3e60b-l69-95) waits for every building, and [`useCampus`](../../evidence/index.html#quality-refresh) keeps the last complete list if any request fails. I’d refresh each building independently, keeping HSSC’s three wings together. Then I’d take Noyce offline again. N1120 should say *Taken* as soon as HSSC responds, and only Noyce should show a warning next to its rooms.
 
 ## Project evidence
 
-- [My frontend PR #23](../../evidence/index.html#pr-23) · [Mitch’s backend PR #22](../../evidence/index.html#pr-22) · [Team roles and AI assistance](../../evidence/index.html#readme-md-de3e60b-l161-179)
-- [`frontend/src/lib/useCampus.js`, lines 18–53](../../evidence/index.html#quality-refresh) · [`frontend/tests/api.test.js`, lines 184–207](../../evidence/index.html#quality-counts) · [Recorded browser states and responses](../../evidence/files/quality-refresh.json)
-- [`backend/src/app.py`, lines 344–357](../../evidence/index.html#quality-booking-route) · [`backend/src/reservations.py`, lines 80–97](../../evidence/index.html#quality-claim) · [`db/src/abstractQueries.py`, lines 133–160](../../evidence/index.html#quality-room-counter)
-- [CI run and job IDs, commands and results](../../evidence/files/quality-ci.txt) · [Verification tests, lines 27–58](../../evidence/index.html#quality-model-check) · [Project revision](../../evidence/index.html#commit-de3e60bd3818)
+I designed the student booking flow and [how we count rooms across HSSC](../../evidence/index.html#frontend-integration-md-248dc74-l21-25). [Mitch Paiva handled the backend and CI, and Myles Bohrer-Purnell worked on the database](../../evidence/index.html#readme-md-de3e60b-l161-179). Codex helped implement the frontend, review the code and run the browser experiments. The button changes were tested in temporary copies of [`de3e60b`](../../evidence/index.html#commit-de3e60bd3818).
+
+- [Button experiment and test output](../../evidence/files/quality-handoff.txt) · [Playwright script](../../evidence/files/quality-button.js.txt) · [Browser settings](../../evidence/files/booking-chrome.json) · [Frontend coverage](../../evidence/files/frontend-tests.txt)
+- [Room data](../../evidence/files/filter-rooms.json) · [Refresh results](../../evidence/files/quality-refresh.json) · [Team build results](../../evidence/files/quality-ci.txt)
+
+{{< details summary="More examples I’d walk through with a new engineer" >}}
+
+**Where to make a change.** My [room count fix](../../evidence/index.html#commit-248dc74b4573) has a [test that explains why we count individual rooms](../../evidence/index.html#quality-counts). Saved rooms take more tracing. [Loading bookmarks](../../evidence/index.html#quality-saved-read) and [changing them](../../evidence/index.html#quality-saved-write) live far apart in `App.jsx`. I’d move both into one hook and test switching accounts while a save is pending.
+
+**Which guarantees to preserve.** The [one-room rule](../../evidence/index.html#quality-one-room) and [test for an outdated availability check](../../evidence/index.html#quality-stale-read) protect existing bookings. The [reservation route](../../evidence/index.html#quality-booking-route) and [room count update](../../evidence/index.html#quality-room-counter) still write separately. I’d put both in one transaction and test that an interrupted booking rolls back completely.
+
+**How to check a pull request.** The [backend script](../../evidence/index.html#quality-local-checks) and [coverage settings](../../evidence/index.html#quality-coverage) show what runs locally. The [Lean check](../../evidence/index.html#quality-proof) and [Python comparisons](../../evidence/index.html#quality-model-check) cover sign-up code expiry. For a real example of reading a failure, I’d pair the [broken test setup](../../evidence/index.html#run-46995771806) with [the fix in PR #30](../../evidence/index.html#pr-30).
+
+{{< /details >}}

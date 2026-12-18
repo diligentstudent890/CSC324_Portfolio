@@ -1,0 +1,95 @@
+Room Reserve / A first change to the booking form
+grinnell-csc324-fall-2026/room-reserve at de3e60bd38188dd84d4d7efd6f106c2a9fdfd72f
+File under review: frontend/src/components/RoomReservationControls.jsx, lines 74–103
+Local portfolio exercise run by Codex for Brian He. No change to the submitted app.
+No user study or real reservations. Chrome used local data for nine rooms and a simulated account.
+
+Task
+Show the selected duration on the button and submit that same duration for N1120.
+The initial choice is 30 minutes. Change it to 15, inspect the label, then submit.
+Only the label expression at line 101 changed across the three builds.
+
+Original    {pending ? 'Reserving…' : 'Reserve this room'}
+Fixed text  {pending ? 'Reserving…' : 'Reserve for 30 minutes'}
+Proposed    {pending ? 'Reserving…' : `Reserve for ${minutes} minutes`}
+
+Results
+The original button omits the duration. The second build deliberately shows an incorrect
+duration after a change. The proposed button follows the selected minutes. The request
+was correct in all three builds. The new browser assertion is separate from the Node suite.
+
+ORIGINAL
+ℹ tests 52
+ℹ pass 52
+ℹ fail 0
+✓ built in 959ms
+{
+  "variant": "original",
+  "initial": "Reserve this room",
+  "afterSelecting15": "Reserve this room",
+  "posts": [
+    {
+      "room_id": 1,
+      "minutes": 15
+    }
+  ],
+  "meetsProposedRequirement": false
+}
+
+FIXED
+ℹ tests 52
+ℹ pass 52
+ℹ fail 0
+✓ built in 1.07s
+{
+  "variant": "fixed",
+  "initial": "Reserve for 30 minutes",
+  "afterSelecting15": "Reserve for 30 minutes",
+  "posts": [
+    {
+      "room_id": 1,
+      "minutes": 15
+    }
+  ],
+  "meetsProposedRequirement": false
+}
+
+SELECTED
+ℹ tests 52
+ℹ pass 52
+ℹ fail 0
+✓ built in 913ms
+{
+  "variant": "selected",
+  "initial": "Reserve for 30 minutes",
+  "afterSelecting15": "Reserve for 15 minutes",
+  "posts": [
+    {
+      "room_id": 1,
+      "minutes": 15
+    }
+  ],
+  "meetsProposedRequirement": true
+}
+
+Reproducing the check
+Use three temporary copies of the frontend at the revision above. Leave the first intact.
+Apply the respective line 101 expressions above to the other copies. From each frontend/
+directory run npm ci, npm test, and npm run build. The recorded run used Node 25.9.0 and
+npm 11.12.1, with dependencies installed from the lockfile using npm ci --offline.
+Serve each dist directory locally, each in its own terminal from its frontend directory.
+
+python3 -m http.server 48731 --bind 127.0.0.1 --directory dist   # original
+python3 -m http.server 48732 --bind 127.0.0.1 --directory dist   # fixed text
+python3 -m http.server 48733 --bind 127.0.0.1 --directory dist   # proposed
+
+In a separate folder save quality-button.js.txt as experiment.js and download booking-chrome.json.
+With Chrome installed, run the following commands from that folder.
+
+mkdir -p output/playwright
+npx --yes --package=@playwright/cli@0.1.26 playwright-cli -s=q324 open about:blank --config=booking-chrome.json
+npx --yes --package=@playwright/cli@0.1.26 playwright-cli -s=q324 run-code --filename=experiment.js
+npx --yes --package=@playwright/cli@0.1.26 playwright-cli -s=q324 close
+
+Expect only the proposed label to meet the new requirement. Stop the three local servers.
+This check covers the default and one change in selection. It does not measure student preferences.
